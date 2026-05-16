@@ -1,18 +1,26 @@
+export type ProjectStatus = "live" | "beta" | "building" | "research";
+
 export interface Project {
   id: number;
+  slug: string;
   title: string;
+  tagline: string;
   description: string;
   image: string;
   tech: string[];
   year: string;
   role: string;
-  result: string;
-  status?: "online" | "local" | "building" | "archive";
-  path?: string;
-  port?: number;
+  status: ProjectStatus;
+  audience: string;
+  value: string;
+  stage: string;
+  features: string[];
+  nextSteps: string[];
   links: {
-    github?: string;
-    demo: string | null;
+    detail: string;
+    live?: string;
+    waitlist?: string;
+    docs?: string;
   };
 }
 
@@ -20,6 +28,7 @@ export interface ProjectCategory {
   key: string;
   label: string;
   badge: string;
+  description: string;
   projects: Project[];
 }
 
