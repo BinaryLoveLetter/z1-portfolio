@@ -146,7 +146,7 @@ export default function Projects() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           title="项目中心"
-          description="从本地作品集升级为公开产品目录。这里展示每个项目面向谁、解决什么问题、当前阶段，以及下一步如何体验或申请内测。"
+          description="这里集中展示已经部署的项目和正在打磨的产品。能公开使用的项目会直接提供线上入口，未上线项目保留为进度展示。"
         />
 
         <div className="mb-8 grid grid-cols-1 gap-3 md:grid-cols-3">
