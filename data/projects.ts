@@ -27,7 +27,8 @@ export const projectCategories: ProjectCategory[] = [
         nextSteps: ["确定公开域名", "接入生产环境变量", "梳理首个可演示闭环"],
         links: {
           detail: "/apps/newhuman-hub",
-          waitlist: "#contact",
+          live: "https://newhuman-hub.netlify.app",
+          docs: "https://github.com/BinaryLoveLetter/newhuman-hub",
         },
       },
       {
@@ -50,7 +51,8 @@ export const projectCategories: ProjectCategory[] = [
         nextSteps: ["制作公开产品页", "准备示例项目", "部署可试用 Web 版本"],
         links: {
           detail: "/apps/writ",
-          waitlist: "#contact",
+          live: "https://writ.onrender.com",
+          docs: "https://github.com/BinaryLoveLetter/writ",
         },
       },
       {
@@ -228,6 +230,7 @@ export const projectCategories: ProjectCategory[] = [
         links: {
           detail: "/apps/z1",
           live: "/",
+          docs: "https://github.com/BinaryLoveLetter/z1-portfolio",
         },
       },
       {
@@ -250,7 +253,8 @@ export const projectCategories: ProjectCategory[] = [
         nextSteps: ["确认产品名称", "制作展示截图", "决定是否独立部署"],
         links: {
           detail: "/apps/aihot",
-          waitlist: "#contact",
+          live: "https://aihot.virxact.com",
+          docs: "https://github.com/BinaryLoveLetter/aihot",
         },
       },
       {
