@@ -1,37 +1,33 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import { Quote, Star } from "lucide-react";
-import Image from "next/image";
+import { useSectionInView } from "@/hooks/useSectionInView";
+import { Quote, Star, User } from "lucide-react";
 import { testimonials } from "@/data/testimonials";
 import SectionHeader from "./SectionHeader";
 
 export default function Testimonials() {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+  const [ref, inView] = useSectionInView();
 
   return (
-    <section className="py-20 relative" aria-label="推荐与评价">
+    <section className="py-20 relative" aria-label="用户评价">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          title="推荐与评价"
-          description="来自合作伙伴和同事的真实反馈"
+          title="用户评价"
+          description="来自项目用户的真实反馈"
+          inView={inView}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+        <div ref={ref} className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {testimonials.map((testimonial, index) => (
             <motion.div
-              key={testimonial.name}
-              ref={index === 0 ? ref : undefined}
+              key={`${testimonial.company}-${index}`}
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: index * 0.2 }}
-              className={`bg-card backdrop-blur-sm rounded-xl p-6 border transition-all duration-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.1)] ${
+              className={`bg-card backdrop-blur-sm rounded-xl p-6 border transition-all duration-300 hover:shadow-glow-xl ${
                 index === 0
-                  ? "border-primary/30 md:scale-105 md:shadow-[0_0_30px_rgba(34,211,238,0.1)] hover:border-primary/50"
+                  ? "border-primary/30 md:scale-105 md:shadow-glow-xl hover:border-primary/50"
                   : "border-white/10 hover:border-primary/50"
               }`}
             >
@@ -41,12 +37,16 @@ export default function Testimonials() {
                 </span>
               )}
 
-              <div className="flex items-center gap-1 mb-4">
+              <div
+                className="flex items-center gap-1 mb-4"
+                role="img"
+                aria-label={`${testimonial.rating} 星评分`}
+              >
                 {[...Array(5)].map((_, i) => (
                   <Star
                     key={i}
                     className={`w-4 h-4 ${
-                      i < testimonial.rating
+                      i < Math.min(Math.max(testimonial.rating, 0), 5)
                         ? "fill-primary text-primary"
                         : "fill-white/10 text-white/10"
                     }`}
@@ -62,14 +62,8 @@ export default function Testimonials() {
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-primary/30">
-                  <Image
-                    src={testimonial.avatar}
-                    alt={testimonial.name}
-                    fill
-                    sizes="48px"
-                    className="object-cover"
-                  />
+                <div className="w-12 h-12 rounded-full border-2 border-primary/30 bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <User className="w-6 h-6 text-primary" />
                 </div>
                 <div>
                   <h4 className="text-white font-semibold">

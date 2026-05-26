@@ -3,38 +3,34 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 10, 10, 10;
-  --background-end-rgb: 10, 10, 10;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 10, 10, 10;
-    --background-end-rgb: 10, 10, 10;
-  }
+  --color-primary-rgb: 34 211 238;
+  --color-background: #0a0a0a;
+  --color-primary: #22d3ee;
+  --color-primary-dark: #0ea5e9;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-  background-color: #0a0a0a;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+  color: rgb(255, 255, 255);
+  background: linear-gradient(to bottom, transparent, var(--color-background)) var(--color-background);
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 ::-webkit-scrollbar {
@@ -42,26 +38,26 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: var(--color-background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #22d3ee;
+  background: var(--color-primary);
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0ea5e9;
+  background: var(--color-primary-dark);
 }
 
 *:focus-visible {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
 @layer base {
   ::selection {
-    background-color: rgba(34, 211, 238, 0.3);
+    background-color: rgb(var(--color-primary-rgb) / 0.3);
     color: #ffffff;
   }
 }

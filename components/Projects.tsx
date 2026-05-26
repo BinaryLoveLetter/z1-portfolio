@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo, memo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { useInView } from "react-intersection-observer";
+import { useSectionInView } from "@/hooks/useSectionInView";
 import {
   ArrowRight,
   ExternalLink,
@@ -13,24 +13,12 @@ import {
   UserCircle,
 } from "lucide-react";
 import { projectCategories } from "@/data/projects";
-import { Project, ProjectStatus } from "@/data/types";
+import { Project, projectStatusText, projectStatusClass } from "@/data/types";
 import SectionHeader from "./SectionHeader";
+import SmartLink from "./SmartLink";
 
-const statusText: Record<ProjectStatus, string> = {
-  live: "已上线",
-  beta: "内测中",
-  building: "开发中",
-  research: "研究中",
-};
-
-const statusClass: Record<ProjectStatus, string> = {
-  live: "border-emerald-400/40 bg-emerald-400/10 text-emerald-200",
-  beta: "border-primary/40 bg-primary/10 text-primary",
-  building: "border-amber-300/40 bg-amber-300/10 text-amber-200",
-  research: "border-violet-300/40 bg-violet-300/10 text-violet-200",
-};
-
-const ProjectCard = ({ project }: { project: Project }) => (
+const ProjectCard = memo(function ProjectCard({ project, priority }: { project: Project & { category: string }; priority?: boolean }) {
+  return (
   <motion.article
     layout
     initial={{ opacity: 0, scale: 0.96 }}
@@ -47,6 +35,7 @@ const ProjectCard = ({ project }: { project: Project }) => (
         src={project.image}
         alt={project.title}
         fill
+        priority={priority}
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         className="object-cover group-hover:scale-105 transition-transform duration-300"
       />
@@ -57,10 +46,10 @@ const ProjectCard = ({ project }: { project: Project }) => (
         </span>
         <span
           className={`px-2.5 py-1 backdrop-blur-sm text-xs font-medium rounded-md border ${
-            statusClass[project.status]
+            projectStatusClass[project.status]
           }`}
         >
-          {statusText[project.status]}
+          {projectStatusText[project.status]}
         </span>
       </div>
     </div>
@@ -103,13 +92,13 @@ const ProjectCard = ({ project }: { project: Project }) => (
           <ArrowRight className="h-4 w-4" />
         </Link>
         {project.links.live ? (
-          <Link
+          <SmartLink
             href={project.links.live}
             className="inline-flex items-center gap-2 rounded-md border border-white/10 px-3 py-2 text-sm font-medium text-gray-300 transition-colors hover:border-primary/50 hover:text-primary"
           >
             在线体验
             <ExternalLink className="h-4 w-4" />
-          </Link>
+          </SmartLink>
         ) : (
           <a
             href={project.links.waitlist || "#contact"}
@@ -123,23 +112,28 @@ const ProjectCard = ({ project }: { project: Project }) => (
     </div>
   </motion.article>
 );
+});
 
 export default function Projects() {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+  const [ref, inView] = useSectionInView();
 
   const [activeTab, setActiveTab] = useState<string>("all");
 
-  const allProjects = projectCategories.flatMap((cat) =>
-    cat.projects.map((project) => ({ ...project, category: cat.key }))
+  const allProjects = useMemo(
+    () =>
+      projectCategories.flatMap((cat) =>
+        cat.projects.map((project) => ({ ...project, category: cat.key }))
+      ),
+    []
   );
 
-  const filteredProjects =
-    activeTab === "all"
-      ? allProjects
-      : allProjects.filter((project) => project.category === activeTab);
+  const filteredProjects = useMemo(
+    () =>
+      activeTab === "all"
+        ? allProjects
+        : allProjects.filter((p) => p.category === activeTab),
+    [activeTab, allProjects]
+  );
 
   return (
     <section id="projects" className="py-20 relative" aria-label="项目中心">
@@ -147,13 +141,14 @@ export default function Projects() {
         <SectionHeader
           title="项目中心"
           description="这里集中展示已经部署的项目和正在打磨的产品。能公开使用的项目会直接提供线上入口，未上线项目保留为进度展示。"
+          inView={inView}
         />
 
         <div className="mb-8 grid grid-cols-1 gap-3 md:grid-cols-3">
           {projectCategories.map((cat) => (
             <div
               key={cat.key}
-              className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-4"
+              className="rounded-lg border border-white/10 bg-card px-4 py-4"
             >
               <div className="flex items-center justify-between gap-3">
                 <div>
@@ -184,9 +179,10 @@ export default function Projects() {
         >
           <button
             onClick={() => setActiveTab("all")}
+            aria-pressed={activeTab === "all"}
             className={`px-5 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
               activeTab === "all"
-                ? "bg-primary text-background shadow-[0_0_15px_rgba(34,211,238,0.3)]"
+                ? "bg-primary text-background shadow-glow-md"
                 : "bg-white/5 text-gray-300 border border-white/10 hover:border-primary/50 hover:text-primary"
             }`}
           >
@@ -196,9 +192,10 @@ export default function Projects() {
             <button
               key={cat.key}
               onClick={() => setActiveTab(cat.key)}
+              aria-pressed={activeTab === cat.key}
               className={`px-5 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
                 activeTab === cat.key
-                  ? "bg-primary text-background shadow-[0_0_15px_rgba(34,211,238,0.3)]"
+                  ? "bg-primary text-background shadow-glow-md"
                   : "bg-white/5 text-gray-300 border border-white/10 hover:border-primary/50 hover:text-primary"
               }`}
             >
@@ -212,10 +209,11 @@ export default function Projects() {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
+            {filteredProjects.map((project, index) => (
               <ProjectCard
                 key={`${project.category}-${project.slug}`}
                 project={project}
+                priority={index < 3}
               />
             ))}
           </AnimatePresence>

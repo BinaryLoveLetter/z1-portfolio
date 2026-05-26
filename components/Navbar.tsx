@@ -1,8 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Menu, X, Mail } from "lucide-react";
+
+const SCROLL_THRESHOLD = 20;
+const MOBILE_MENU_ID = "mobile-nav-menu";
 
 const navItems = [
   { name: "关于我", href: "#about" },
@@ -15,43 +18,77 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const scrolledRef = useRef(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      const isScrolled = window.scrollY > SCROLL_THRESHOLD;
+      if (isScrolled !== scrolledRef.current) {
+        scrolledRef.current = isScrolled;
+        setScrolled(isScrolled);
+      }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
-    const observers: IntersectionObserver[] = [];
-    const sectionIds = navItems.map((item) => item.href.replace("#", ""));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { threshold: 0.3, rootMargin: "-80px 0px -50% 0px" }
+    );
 
-    sectionIds.forEach((id) => {
-      const element = document.getElementById(id);
-      if (!element) return;
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveSection(id);
-            }
-          });
-        },
-        { threshold: 0.3, rootMargin: "-80px 0px -50% 0px" }
-      );
-
-      observer.observe(element);
-      observers.push(observer);
+    navItems.forEach((item) => {
+      const section = document.getElementById(item.href.slice(1));
+      if (section) observer.observe(section);
     });
 
-    return () => {
-      observers.forEach((observer) => observer.disconnect());
-    };
+    return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (isOpen) {
+      const firstLink = menuRef.current?.querySelector<HTMLAnchorElement>("a");
+      firstLink?.focus();
+
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === "Escape") {
+          setIsOpen(false);
+          toggleRef.current?.focus();
+        }
+
+        if (e.key === "Tab") {
+          const focusableEls = menuRef.current?.querySelectorAll<HTMLElement>(
+            'a, button, [tabindex]:not([tabindex="-1"])'
+          );
+          if (!focusableEls || focusableEls.length === 0) return;
+
+          const first = focusableEls[0];
+          const last = focusableEls[focusableEls.length - 1];
+
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      };
+
+      document.addEventListener("keydown", handleKeyDown);
+      return () => document.removeEventListener("keydown", handleKeyDown);
+    }
+  }, [isOpen]);
 
   return (
     <nav
@@ -72,7 +109,7 @@ export default function Navbar() {
             className="flex-shrink-0"
           >
             <a
-              href="#"
+              href="/"
               className="text-2xl font-bold text-primary hover:text-primary-light transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background rounded"
             >
               NewHuman
@@ -127,9 +164,11 @@ export default function Navbar() {
               <Mail className="w-3.5 h-3.5" />
             </a>
             <button
+              ref={toggleRef}
               onClick={() => setIsOpen(!isOpen)}
               className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-primary hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-primary transition-all duration-200"
               aria-expanded={isOpen}
+              aria-controls={MOBILE_MENU_ID}
               aria-label={isOpen ? "关闭菜单" : "打开菜单"}
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -140,10 +179,15 @@ export default function Navbar() {
 
       {isOpen && (
         <motion.div
+          ref={menuRef}
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
           className="md:hidden bg-background/95 backdrop-blur-xl border-t border-white/10"
+          id={MOBILE_MENU_ID}
+          role="dialog"
+          aria-modal="true"
+          aria-label="移动端导航菜单"
         >
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             {navItems.map((item) => {

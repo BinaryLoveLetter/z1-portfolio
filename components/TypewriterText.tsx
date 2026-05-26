@@ -9,48 +9,49 @@ interface TypewriterTextProps {
   className?: string;
 }
 
-export default function TypewriterText({ 
-  text, 
-  speed = 100, 
+export default function TypewriterText({
+  text,
+  speed = 100,
   delay = 0,
-  className = "" 
+  className = "",
 }: TypewriterTextProps) {
   const [displayedText, setDisplayedText] = useState("");
-  const [currentIndex, setCurrentIndex] = useState(0);
   const [isTyping, setIsTyping] = useState(false);
 
   useEffect(() => {
-    let timeout: NodeJS.Timeout;
+    let cancelled = false;
+    let typingTimer: ReturnType<typeof setTimeout> | undefined;
 
     const startTyping = () => {
+      if (cancelled) return;
       setIsTyping(true);
-      setCurrentIndex(0);
-      setDisplayedText("");
+      let index = 0;
+
+      const typeNext = () => {
+        if (cancelled) return;
+        if (index < text.length) {
+          setDisplayedText(text.slice(0, index + 1));
+          index++;
+          typingTimer = setTimeout(typeNext, speed);
+        } else {
+          setIsTyping(false);
+        }
+      };
+
+      typingTimer = setTimeout(typeNext, speed);
     };
 
-    if (delay > 0) {
-      timeout = setTimeout(startTyping, delay);
-    } else {
-      startTyping();
-    }
+    setDisplayedText("");
+    setIsTyping(false);
 
-    return () => clearTimeout(timeout);
-  }, [text, delay]);
+    const delayTimer = setTimeout(startTyping, delay);
 
-  useEffect(() => {
-    if (!isTyping) return;
-
-    if (currentIndex < text.length) {
-      const timeout = setTimeout(() => {
-        setDisplayedText((prev) => prev + text[currentIndex]);
-        setCurrentIndex((prev) => prev + 1);
-      }, speed);
-
-      return () => clearTimeout(timeout);
-    } else {
-      setIsTyping(false);
-    }
-  }, [currentIndex, text, speed, isTyping]);
+    return () => {
+      cancelled = true;
+      clearTimeout(delayTimer);
+      clearTimeout(typingTimer);
+    };
+  }, [text, speed, delay]);
 
   return (
     <span className={className}>

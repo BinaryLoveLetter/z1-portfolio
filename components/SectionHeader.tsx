@@ -1,31 +1,25 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
 import { ReactNode } from "react";
 
 interface SectionHeaderProps {
   title: string;
   description: ReactNode;
-  id?: string;
+  inView?: boolean;
 }
 
 export default function SectionHeader({
   title,
   description,
-  id,
+  inView,
 }: SectionHeaderProps) {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+  const show = inView === undefined ? true : inView;
 
   return (
     <motion.div
-      ref={ref}
-      id={id}
       initial={{ opacity: 0, y: 20 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      animate={show ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.8 }}
       className="text-center mb-16"
     >

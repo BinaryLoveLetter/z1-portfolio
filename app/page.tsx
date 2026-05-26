@@ -1,23 +1,21 @@
-"use client";
-
 import dynamic from "next/dynamic";
-import ParticleBackground from "@/components/ParticleBackground";
-import MouseGlow from "@/components/MouseGlow";
 import LoadingScreen from "@/components/LoadingScreen";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ScrollProgress from "@/components/ScrollProgress";
 import BackToTop from "@/components/BackToTop";
+import About from "@/components/About";
+import Skills from "@/components/Skills";
+import Projects from "@/components/Projects";
+import Timeline from "@/components/Timeline";
+import Achievements from "@/components/Achievements";
+import Testimonials from "@/components/Testimonials";
+import Contact from "@/components/Contact";
+import CallToAction from "@/components/CallToAction";
+import Footer from "@/components/Footer";
 
-const About = dynamic(() => import("@/components/About"));
-const Skills = dynamic(() => import("@/components/Skills"));
-const Projects = dynamic(() => import("@/components/Projects"));
-const Timeline = dynamic(() => import("@/components/Timeline"));
-const Achievements = dynamic(() => import("@/components/Achievements"));
-const Testimonials = dynamic(() => import("@/components/Testimonials"));
-const Contact = dynamic(() => import("@/components/Contact"));
-const CallToAction = dynamic(() => import("@/components/CallToAction"));
-const Footer = dynamic(() => import("@/components/Footer"));
+const ParticleBackground = dynamic(() => import("@/components/ParticleBackground"), { ssr: false });
+const MouseGlow = dynamic(() => import("@/components/MouseGlow"), { ssr: false });
 
 export default function Home() {
   return (

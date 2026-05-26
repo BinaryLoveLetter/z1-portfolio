@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useInView } from "react-intersection-observer";
 
 interface CountUpProps {
@@ -22,55 +22,71 @@ export default function CountUp({
   suffix = "",
   className = "",
 }: CountUpProps) {
-  const [count, setCount] = useState(start);
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1,
   });
   const hasStarted = useRef(false);
+  const prevEndRef = useRef(end);
+  const spanRef = useRef<HTMLSpanElement>(null);
+  const rafIdRef = useRef<number>(0);
 
   useEffect(() => {
+    if (end !== prevEndRef.current) {
+      hasStarted.current = false;
+      prevEndRef.current = end;
+    }
+
     if (!inView || hasStarted.current) return;
 
     hasStarted.current = true;
     const startTime = performance.now();
+
+    const easeOutExpo = (x: number) => {
+      return x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+    };
+
+    const formatNumber = (num: number) => {
+      const fixed = num.toFixed(decimals);
+      if (decimals === 0) {
+        return parseInt(fixed).toLocaleString("zh-CN");
+      }
+      return parseFloat(fixed).toLocaleString("zh-CN", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      });
+    };
+
     const animate = (currentTime: number) => {
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
-
-      const easeOutExpo = (x: number) => {
-        return x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
-      };
-
       const currentCount = start + (end - start) * easeOutExpo(progress);
-      setCount(currentCount);
+
+      if (spanRef.current) {
+        spanRef.current.textContent = `${prefix}${formatNumber(currentCount)}${suffix}`;
+      }
 
       if (progress < 1) {
-        requestAnimationFrame(animate);
-      } else {
-        setCount(end);
+        rafIdRef.current = requestAnimationFrame(animate);
+      } else if (spanRef.current) {
+        spanRef.current.textContent = `${prefix}${formatNumber(end)}${suffix}`;
       }
     };
 
-    requestAnimationFrame(animate);
-  }, [inView, start, end, duration]);
+    rafIdRef.current = requestAnimationFrame(animate);
 
-  const formatNumber = (num: number) => {
-    const fixed = num.toFixed(decimals);
-    if (decimals === 0) {
-      return parseInt(fixed).toLocaleString("zh-CN");
-    }
-    return parseFloat(fixed).toLocaleString("zh-CN", {
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals,
-    });
-  };
+    return () => {
+      if (rafIdRef.current) {
+        cancelAnimationFrame(rafIdRef.current);
+      }
+    };
+  }, [inView, start, end, duration, decimals, prefix, suffix]);
 
   return (
     <span ref={ref} className={className}>
-      {prefix}
-      {formatNumber(count)}
-      {suffix}
+      <span ref={spanRef}>
+        {prefix}{start.toLocaleString("zh-CN")}{suffix}
+      </span>
     </span>
   );
 }

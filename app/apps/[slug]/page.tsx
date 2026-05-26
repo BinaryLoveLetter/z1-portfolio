@@ -10,21 +10,9 @@ import {
   Users,
 } from "lucide-react";
 import { allProjects, getProjectBySlug } from "@/data/projects";
-import { ProjectStatus } from "@/data/types";
-
-const statusText: Record<ProjectStatus, string> = {
-  live: "已上线",
-  beta: "内测中",
-  building: "开发中",
-  research: "研究中",
-};
-
-const statusClass: Record<ProjectStatus, string> = {
-  live: "border-emerald-400/40 bg-emerald-400/10 text-emerald-200",
-  beta: "border-primary/40 bg-primary/10 text-primary",
-  building: "border-amber-300/40 bg-amber-300/10 text-amber-200",
-  research: "border-violet-300/40 bg-violet-300/10 text-violet-200",
-};
+import { projectStatusText, projectStatusClass } from "@/data/types";
+import { siteConfig } from "@/data/site";
+import SmartLink from "@/components/SmartLink";
 
 export function generateStaticParams() {
   return allProjects.map((project) => ({ slug: project.slug }));
@@ -39,9 +27,31 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
     };
   }
 
+  const url = `${siteConfig.url}/apps/${params.slug}`;
+
   return {
     title: `${project.title} - NewHuman 项目中心`,
     description: project.description,
+    openGraph: {
+      title: project.title,
+      description: project.description,
+      url,
+      type: "website",
+      images: [
+        {
+          url: project.image,
+          width: 1200,
+          height: 630,
+          alt: project.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.description,
+      images: [project.image],
+    },
   };
 }
 
@@ -85,10 +95,10 @@ export default function ProjectDetailPage({
               <div className="mb-4 flex flex-wrap items-center gap-3">
                 <span
                   className={`rounded-md border px-3 py-1 text-sm font-medium ${
-                    statusClass[project.status]
+                    projectStatusClass[project.status]
                   }`}
                 >
-                  {statusText[project.status]}
+                  {projectStatusText[project.status]}
                 </span>
                 <span className="rounded-md border border-white/10 bg-white/5 px-3 py-1 text-sm text-gray-300">
                   {project.year}
@@ -105,13 +115,13 @@ export default function ProjectDetailPage({
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 {project.links.live ? (
-                  <Link
+                  <SmartLink
                     href={project.links.live}
                     className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-primary-light"
                   >
                     在线体验
                     <ExternalLink className="h-4 w-4" />
-                  </Link>
+                  </SmartLink>
                 ) : (
                   <Link
                     href="/#contact"
@@ -122,12 +132,12 @@ export default function ProjectDetailPage({
                   </Link>
                 )}
                 {project.links.docs && (
-                  <Link
+                  <SmartLink
                     href={project.links.docs}
                     className="inline-flex items-center gap-2 rounded-md border border-white/10 px-4 py-2 text-sm font-medium text-gray-300 transition-colors hover:border-primary/50 hover:text-primary"
                   >
                     查看文档
-                  </Link>
+                  </SmartLink>
                 )}
               </div>
             </div>

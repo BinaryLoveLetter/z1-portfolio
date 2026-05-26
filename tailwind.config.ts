@@ -2,7 +2,6 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
@@ -15,25 +14,13 @@ const config: Config = {
         "primary-dark": "#0ea5e9",
         "primary-light": "#67e8f9",
         card: "rgba(255, 255, 255, 0.05)",
-        "card-hover": "rgba(255, 255, 255, 0.1)",
       },
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic": "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
-      },
-      animation: {
-        "fade-in": "fadeIn 0.5s ease-in-out",
-        "slide-up": "slideUp 0.5s ease-out",
-      },
-      keyframes: {
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-        slideUp: {
-          "0%": { transform: "translateY(20px)", opacity: "0" },
-          "100%": { transform: "translateY(0)", opacity: "1" },
-        },
+      boxShadow: {
+        "glow-sm": "0 0 10px rgba(34, 211, 238, 0.5)",
+        "glow-md": "0 0 15px rgba(34, 211, 238, 0.3)",
+        "glow-lg": "0 0 20px rgba(34, 211, 238, 0.3)",
+        "glow-xl": "0 0 30px rgba(34, 211, 238, 0.1)",
+        "glow-hero": "0 0 20px rgba(34, 211, 238, 0.4)",
       },
     },
   },

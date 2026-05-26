@@ -1,24 +1,17 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import { Github, Linkedin, Twitter, Mail, Send } from "lucide-react";
-import { useState } from "react";
-import { socialLinks } from "@/data/social";
+import { useSectionInView } from "@/hooks/useSectionInView";
+import { Send, Github, Mail } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { socialLinks, socialIconMap } from "@/data/social";
+import { siteConfig } from "@/data/site";
+import { socialIcons, fallbackIconMd } from "./iconMap";
+import GlassCard from "./GlassCard";
 import SectionHeader from "./SectionHeader";
 
-const iconMap: Record<string, React.ReactNode> = {
-  GitHub: <Github className="w-6 h-6" />,
-  LinkedIn: <Linkedin className="w-6 h-6" />,
-  Twitter: <Twitter className="w-6 h-6" />,
-  Email: <Mail className="w-6 h-6" />,
-};
-
 export default function Contact() {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+  const [ref, inView] = useSectionInView();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -30,17 +23,51 @@ export default function Contact() {
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
   >("idle");
+  const [isDemo, setIsDemo] = useState(false);
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    setTimeout(() => {
+    const endpoint = process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT;
+
+    if (!endpoint) {
+      const t1 = setTimeout(() => {
+        setIsSubmitting(false);
+        setIsDemo(true);
+        setSubmitStatus("success");
+        setFormData({ name: "", email: "", message: "" });
+        const t2 = setTimeout(() => {
+          setSubmitStatus("idle");
+          setIsDemo(false);
+        }, 3000);
+        timersRef.current.push(t2);
+      }, 1500);
+      timersRef.current.push(t1);
+      return;
+    }
+
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (!res.ok) throw new Error(`${res.status}`);
+
       setIsSubmitting(false);
       setSubmitStatus("success");
       setFormData({ name: "", email: "", message: "" });
-      setTimeout(() => setSubmitStatus("idle"), 3000);
-    }, 1500);
+      const t3 = setTimeout(() => setSubmitStatus("idle"), 3000);
+      timersRef.current.push(t3);
+    } catch {
+      setIsSubmitting(false);
+      setSubmitStatus("error");
+      const t4 = setTimeout(() => setSubmitStatus("idle"), 3000);
+      timersRef.current.push(t4);
+    }
   };
 
   const handleChange = (
@@ -52,12 +79,20 @@ export default function Contact() {
     });
   };
 
+  useEffect(() => {
+    const currentTimers = timersRef.current;
+    return () => {
+      currentTimers.forEach((t) => clearTimeout(t));
+    };
+  }, []);
+
   return (
     <section id="contact" className="py-20 relative" aria-label="联系我">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           title="联系我"
           description="有项目想法或合作机会？欢迎与我联系"
+          inView={inView}
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -65,8 +100,8 @@ export default function Contact() {
             initial={{ opacity: 0, x: -20 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="bg-card backdrop-blur-sm rounded-xl p-8 border border-white/10"
           >
+            <GlassCard className="p-8" hover={false}>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label
@@ -102,7 +137,7 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
-                  placeholder="your.email@example.com"
+                  placeholder="请输入您的邮箱"
                 />
               </div>
 
@@ -149,15 +184,33 @@ export default function Contact() {
                   animate={{ opacity: 1, y: 0 }}
                   className="text-green-400 text-center text-sm"
                   role="alert"
+                  aria-live="polite"
                 >
-                  消息发送成功！我会尽快回复您。
+                  {isDemo
+                    ? "演示模式：消息未实际发送，仅模拟提交流程"
+                    : "消息发送成功！我会尽快回复您。"}
                 </motion.div>
               )}
 
-              <p className="text-xs text-gray-500 text-center">
-                * 此表单仅用于演示，实际发送功能需要后端支持
-              </p>
+              {submitStatus === "error" && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="text-red-400 text-center text-sm"
+                  role="alert"
+                  aria-live="polite"
+                >
+                  发送失败，请稍后重试或直接通过邮箱联系我。
+                </motion.div>
+              )}
+
+              {!process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT && (
+                <p className="text-sm text-amber-400/80 text-center">
+                  * 此表单当前为演示模式，实际发送功能需要配置后端支持
+                </p>
+              )}
             </form>
+            </GlassCard>
           </motion.div>
 
           <motion.div
@@ -166,7 +219,7 @@ export default function Contact() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="space-y-8"
           >
-            <div className="bg-card backdrop-blur-sm rounded-xl p-8 border border-white/10">
+            <GlassCard className="p-8" hover={false}>
               <h3 className="text-xl font-semibold text-white mb-6">
                 社交媒体
               </h3>
@@ -179,14 +232,14 @@ export default function Contact() {
                     rel="noopener noreferrer"
                     className={`flex items-center gap-3 px-4 py-3 bg-white/5 rounded-lg text-gray-300 ${link.color} transition-colors duration-300 hover:bg-white/10`}
                   >
-                    {iconMap[link.name]}
+                    {socialIcons[socialIconMap[link.name]] || fallbackIconMd}
                     <span>{link.name}</span>
                   </a>
                 ))}
               </div>
-            </div>
+            </GlassCard>
 
-            <div className="bg-card backdrop-blur-sm rounded-xl p-8 border border-white/10">
+            <GlassCard className="p-8" hover={false}>
               <h3 className="text-xl font-semibold text-white mb-4">
                 其他联系方式
               </h3>
@@ -194,7 +247,7 @@ export default function Contact() {
                 <div className="flex items-start gap-3">
                   <Mail className="w-5 h-5 text-primary mt-0.5" />
                   <div>
-                    <p className="text-gray-300">your.email@example.com</p>
+                    <p className="text-gray-300">{siteConfig.email}</p>
                     <p className="text-sm text-gray-500 mt-1">
                       工作日 24 小时内回复
                     </p>
@@ -203,14 +256,14 @@ export default function Contact() {
                 <div className="flex items-start gap-3">
                   <Github className="w-5 h-5 text-primary mt-0.5" />
                   <div>
-                    <p className="text-gray-300">github.com/yourusername</p>
+                    <p className="text-gray-300">{siteConfig.github.replace("https://", "")}</p>
                     <p className="text-sm text-gray-500 mt-1">
                       查看我的开源项目
                     </p>
                   </div>
                 </div>
               </div>
-            </div>
+            </GlassCard>
 
             <div className="bg-gradient-to-r from-primary/10 to-primary-dark/10 rounded-xl p-8 border border-primary/20">
               <h3 className="text-xl font-semibold text-white mb-4">

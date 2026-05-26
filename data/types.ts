@@ -1,5 +1,19 @@
 export type ProjectStatus = "live" | "beta" | "building" | "research";
 
+export const projectStatusText: Record<ProjectStatus, string> = {
+  live: "已上线",
+  beta: "内测中",
+  building: "开发中",
+  research: "研究中",
+};
+
+export const projectStatusClass: Record<ProjectStatus, string> = {
+  live: "border-emerald-400/40 bg-emerald-400/10 text-emerald-200",
+  beta: "border-primary/40 bg-primary/10 text-primary",
+  building: "border-amber-300/40 bg-amber-300/10 text-amber-200",
+  research: "border-violet-300/40 bg-violet-300/10 text-violet-200",
+};
+
 export interface Project {
   id: number;
   slug: string;
@@ -70,21 +84,23 @@ export interface Testimonial {
   name: string;
   role: string;
   company: string;
-  avatar: string;
+  avatar?: string;
   content: string;
   rating: number;
 }
 
-export interface Stat {
+export interface StatData {
   value: number;
   label: string;
   suffix: string;
+  iconKey: string;
 }
 
-export interface Expertise {
+export interface ExpertiseData {
   title: string;
   description: string;
   count: number;
   suffix: string;
   label: string;
+  iconKey: string;
 }

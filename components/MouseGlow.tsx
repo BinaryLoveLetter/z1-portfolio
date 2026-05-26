@@ -1,38 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
+
+const GLOW_COLOR = "rgba(34, 211, 238, 0.15)";
+const GLOW_RADIUS = "600px";
+const GLOW_FADE_EDGE = "40%";
 
 export default function MouseGlow() {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [isVisible, setIsVisible] = useState(false);
+  const glowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const glow = glowRef.current;
+    if (!glow) return;
+
+    let rafId: number;
+
     const handleMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      setIsVisible(true);
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        glow.style.background = `radial-gradient(${GLOW_RADIUS} circle at ${e.clientX}px ${e.clientY}px, ${GLOW_COLOR}, transparent ${GLOW_FADE_EDGE})`;
+      });
     };
 
     const handleMouseLeave = () => {
-      setIsVisible(false);
+      glow.style.background = "none";
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     window.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
+      cancelAnimationFrame(rafId);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseleave", handleMouseLeave);
     };
   }, []);
 
-  return (
-    <div
-      className="fixed inset-0 pointer-events-none z-0"
-      style={{
-        background: isVisible
-          ? `radial-gradient(600px circle at ${position.x}px ${position.y}px, rgba(34, 211, 238, 0.15), transparent 40%)`
-          : "none",
-      }}
-    />
-  );
+  return <div ref={glowRef} className="fixed inset-0 pointer-events-none z-0" aria-hidden="true" />;
 }

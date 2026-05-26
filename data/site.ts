@@ -1,0 +1,21 @@
+export const siteConfig = {
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://lzq0325.icu",
+  name: "NewHuman",
+  title: "NewHuman 项目中心 - 个人网站",
+  description:
+    "个人项目中心，集中展示 AI Agent、Web 平台、桌面工具、写作工具、知识库和多项目集成方案。",
+  github: "https://github.com/BinaryLoveLetter",
+  email: "zhaoqunliu5@gmail.com",
+} as const;
+
+export const stats = [
+  { value: 11, label: "项目", suffix: "+", iconKey: "projects" },
+  { value: 200, label: "AI 作品", suffix: "+", iconKey: "ai-works" },
+  { value: 8, label: "年经验", suffix: "+", iconKey: "experience" },
+] as const;
+
+export const expertiseData = [
+  { title: "AI 艺术创作", description: "Stable Diffusion、Midjourney 等 AI 绘画工具的深度使用与工作流搭建", count: 200, suffix: "+", label: "AI 作品", iconKey: "ai-art" },
+  { title: "Web 全栈开发", description: "Next.js、React、FastAPI 等前后端技术栈的产品级交付", count: 30, suffix: "+", label: "Web 项目", iconKey: "web-fullstack" },
+  { title: "桌面应用开发", description: "Electron、Python 等桌面端工具和应用的构建与发布", count: 15, suffix: "+", label: "桌面应用", iconKey: "desktop-app" },
+] as const;

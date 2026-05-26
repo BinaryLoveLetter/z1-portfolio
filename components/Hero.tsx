@@ -1,29 +1,29 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDown, Code, Image as ImageIcon, Monitor, Download, FileText } from "lucide-react";
+import { ArrowDown } from "lucide-react";
+import { heroStatIcons, fallbackIconSm } from "./iconMap";
 import TypewriterText from "./TypewriterText";
 import CountUp from "./CountUp";
+import { StatData } from "@/data/types";
+import { stats as statsData } from "@/data/site";
 
-const stats = [
-  { icon: <Code className="w-5 h-5" />, value: 50, label: "完成项目", suffix: "+" },
-  { icon: <ImageIcon className="w-5 h-5" />, value: 200, label: "AI 艺术作品", suffix: "+" },
-  { icon: <Monitor className="w-5 h-5" />, value: 8, label: "年经验", suffix: "" },
-];
+interface Stat extends StatData {
+  icon: React.ReactNode;
+}
+
+const stats: Stat[] = statsData.map((s) => ({
+  ...s,
+  icon: heroStatIcons[s.iconKey] || fallbackIconSm,
+}));
 
 export default function Hero() {
   const scrollToProjects = () => {
-    const element = document.getElementById("projects");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
   };
 
   const scrollToContact = () => {
-    const element = document.getElementById("contact");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -90,7 +90,7 @@ export default function Hero() {
         >
           <button
             onClick={scrollToProjects}
-            className="group relative px-8 py-3 bg-primary text-background font-semibold rounded-lg overflow-hidden transition-all duration-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.4)] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+            className="group relative px-8 py-3 bg-primary text-background font-semibold rounded-lg overflow-hidden transition-all duration-300 hover:shadow-glow-hero focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
           >
             <span className="relative z-10 flex items-center gap-2">
               探索我的作品
@@ -98,16 +98,6 @@ export default function Hero() {
             </span>
             <div className="absolute inset-0 bg-primary-dark transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300" />
           </button>
-
-          <a
-            href="/resume.pdf"
-            download
-            className="group flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/20 text-white font-medium rounded-lg hover:border-primary/50 hover:text-primary transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
-          >
-            <FileText className="w-4 h-4" />
-            下载简历
-            <Download className="w-3 h-3 opacity-60" />
-          </a>
 
           <button
             onClick={scrollToContact}

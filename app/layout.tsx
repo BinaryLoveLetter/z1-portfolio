@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { siteConfig } from "@/data/site";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], display: "swap" });
 
-const siteUrl = "https://your-portfolio-url.com";
+const siteUrl = siteConfig.url;
+
+const THEME_COLOR = "#0a0a0a";
 
 export const metadata: Metadata = {
   title: "NewHuman 项目中心 - 个人网站",
@@ -33,21 +36,12 @@ export const metadata: Metadata = {
     description:
       "集中展示 AI Agent、Web 平台、桌面工具、写作工具、知识库和多项目集成方案。",
     siteName: "NewHuman Project Center",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "NewHuman Project Center",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "NewHuman 项目中心 - 个人网站",
     description:
       "集中展示 AI Agent、Web 平台、桌面工具、写作工具、知识库和多项目集成方案。",
-    images: ["/og-image.png"],
   },
   robots: {
     index: true,
@@ -84,15 +78,15 @@ export default function RootLayout({
       "FastAPI",
     ],
     sameAs: [
-      "https://github.com/yourusername",
-      "https://linkedin.com/in/yourusername",
-      "https://twitter.com/yourusername",
+      siteConfig.github,
     ],
   };
 
   return (
     <html lang="zh-CN" className="dark">
       <head>
+        <meta name="theme-color" content={THEME_COLOR} />
+        <meta name="color-scheme" content="dark" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

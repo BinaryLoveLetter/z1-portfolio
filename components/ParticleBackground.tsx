@@ -14,6 +14,13 @@ interface Particle {
 }
 
 const CONNECTION_DISTANCE = 120;
+const MOBILE_BREAKPOINT = 768;
+const MOBILE_PARTICLE_COUNT = 30;
+const DESKTOP_PARTICLE_COUNT = 80;
+const MAX_PARTICLE_AREA = 20000;
+const MAX_LINES_PER_FRAME = 50;
+const MAX_TOTAL_LINES = 200;
+const PRIMARY_COLOR = "34, 211, 238";
 const GRID_SIZE = CONNECTION_DISTANCE;
 
 export default function ParticleBackground() {
@@ -29,14 +36,23 @@ export default function ParticleBackground() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const isMobile = window.innerWidth < 768;
+    const isMobile = window.innerWidth < MOBILE_BREAKPOINT;
     const maxParticles = isMobile
-      ? 30
-      : Math.min(80, Math.floor((window.innerWidth * window.innerHeight) / 20000));
+      ? MOBILE_PARTICLE_COUNT
+      : Math.min(DESKTOP_PARTICLE_COUNT, Math.floor((window.innerWidth * window.innerHeight) / MAX_PARTICLE_AREA));
+
+    let logicalWidth = window.innerWidth;
+    let logicalHeight = window.innerHeight;
 
     const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const dpr = window.devicePixelRatio || 1;
+      logicalWidth = window.innerWidth;
+      logicalHeight = window.innerHeight;
+      canvas.width = logicalWidth * dpr;
+      canvas.height = logicalHeight * dpr;
+      canvas.style.width = `${logicalWidth}px`;
+      canvas.style.height = `${logicalHeight}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     const getGridKey = (x: number, y: number) =>
@@ -72,8 +88,8 @@ export default function ParticleBackground() {
       const particles: Particle[] = [];
 
       for (let i = 0; i < maxParticles; i++) {
-        const x = Math.random() * canvas.width;
-        const y = Math.random() * canvas.height;
+        const x = Math.random() * logicalWidth;
+        const y = Math.random() * logicalHeight;
         particles.push({
           x,
           y,
@@ -91,7 +107,7 @@ export default function ParticleBackground() {
     };
 
     const drawParticles = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, logicalWidth, logicalHeight);
 
       const particles = particlesRef.current;
 
@@ -99,54 +115,51 @@ export default function ParticleBackground() {
         particle.x += particle.vx;
         particle.y += particle.vy;
 
-        if (particle.x < 0 || particle.x > canvas.width) {
+        if (particle.x < 0 || particle.x > logicalWidth) {
           particle.vx = -particle.vx;
         }
-        if (particle.y < 0 || particle.y > canvas.height) {
+        if (particle.y < 0 || particle.y > logicalHeight) {
           particle.vy = -particle.vy;
         }
 
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(34, 211, 238, ${particle.opacity})`;
+        ctx.fillStyle = `rgba(${PRIMARY_COLOR}, ${particle.opacity})`;
         ctx.fill();
       });
 
       buildGrid(particles);
 
-      const drawnPairs = new Set<string>();
       let lineCount = 0;
-      const maxLines = isMobile ? 50 : 200;
+      const maxLines = isMobile ? MAX_LINES_PER_FRAME : MAX_TOTAL_LINES;
 
-      particles.forEach((particle, i) => {
-        if (lineCount >= maxLines) return;
+      for (let i = 0; i < particles.length; i++) {
+        if (lineCount >= maxLines) break;
 
+        const particle = particles[i];
         const neighbors = getNeighborIndices(particle);
 
         for (const j of neighbors) {
           if (j <= i) continue;
 
-          const pairKey = `${i}-${j}`;
-          if (drawnPairs.has(pairKey)) continue;
-          drawnPairs.add(pairKey);
-
           const other = particles[j];
           const dx = particle.x - other.x;
           const dy = particle.y - other.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
+          const distSq = dx * dx + dy * dy;
 
-          if (distance < CONNECTION_DISTANCE) {
+          if (distSq < CONNECTION_DISTANCE * CONNECTION_DISTANCE) {
+            const distance = Math.sqrt(distSq);
             ctx.beginPath();
             ctx.moveTo(particle.x, particle.y);
             ctx.lineTo(other.x, other.y);
-            ctx.strokeStyle = `rgba(34, 211, 238, ${0.15 * (1 - distance / CONNECTION_DISTANCE)})`;
+            ctx.strokeStyle = `rgba(${PRIMARY_COLOR}, ${0.15 * (1 - distance / CONNECTION_DISTANCE)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
             lineCount++;
             if (lineCount >= maxLines) break;
           }
         }
-      });
+      }
 
       animationRef.current = requestAnimationFrame(drawParticles);
     };
@@ -160,10 +173,30 @@ export default function ParticleBackground() {
       createParticles();
     };
 
+    let isPageVisible = true;
+
+    const handleVisibilityChange = () => {
+      isPageVisible = !document.hidden;
+
+      if (isPageVisible) {
+        if (!animationRef.current) {
+          drawParticles();
+        }
+      } else {
+        if (animationRef.current) {
+          cancelAnimationFrame(animationRef.current);
+          animationRef.current = undefined;
+        }
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     window.addEventListener("resize", handleResize);
 
     return () => {
       window.removeEventListener("resize", handleResize);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current);
       }

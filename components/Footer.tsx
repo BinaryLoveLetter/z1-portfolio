@@ -1,11 +1,6 @@
-import { Heart, Github, Linkedin, Twitter } from "lucide-react";
-import { socialLinks } from "@/data/social";
-
-const iconMap: Record<string, React.ReactNode> = {
-  GitHub: <Github className="w-5 h-5" />,
-  LinkedIn: <Linkedin className="w-5 h-5" />,
-  Twitter: <Twitter className="w-5 h-5" />,
-};
+import { Heart } from "lucide-react";
+import { socialLinks, socialIconMap } from "@/data/social";
+import { socialIconsSm, fallbackIconSm } from "./iconMap";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -16,7 +11,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="text-center md:text-left">
             <p className="text-gray-400">
-              © {currentYear} AI & Creative Technologist. All rights reserved.
+              © {currentYear} NewHuman Project Center. All rights reserved.
             </p>
           </div>
 
@@ -38,7 +33,7 @@ export default function Footer() {
                   className={`text-gray-400 ${link.color} transition-colors`}
                   aria-label={link.name}
                 >
-                  {iconMap[link.name]}
+                  {socialIconsSm[socialIconMap[link.name]] || fallbackIconSm}
                 </a>
               ))}
           </div>
