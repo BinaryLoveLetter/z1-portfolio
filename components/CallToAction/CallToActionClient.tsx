@@ -6,7 +6,7 @@ import { Mail, ArrowRight } from "lucide-react";
 
 const CTA_GLOW_COLOR = "rgba(34,211,238,0.08)";
 
-export default function CallToAction() {
+export default function CallToActionClient() {
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.2,

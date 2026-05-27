@@ -2,12 +2,16 @@
 
 import { motion } from "framer-motion";
 import { useSectionInView } from "@/hooks/useSectionInView";
-import { achievementIcons, fallbackIcon } from "./iconMap";
-import GlassCard from "./GlassCard";
-import { achievements } from "@/data/achievements";
-import SectionHeader from "./SectionHeader";
+import { achievementIcons, fallbackIcon } from "../iconMap";
+import GlassCard from "../GlassCard";
+import SectionHeader from "../SectionHeader";
+import { Achievement } from "@/data/types";
 
-export default function Achievements() {
+interface AchievementsClientProps {
+  achievements: Achievement[];
+}
+
+export default function AchievementsClient({ achievements }: AchievementsClientProps) {
   const [ref, inView] = useSectionInView();
 
   return (

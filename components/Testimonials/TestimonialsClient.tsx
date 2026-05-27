@@ -3,10 +3,14 @@
 import { motion } from "framer-motion";
 import { useSectionInView } from "@/hooks/useSectionInView";
 import { Quote, Star, User } from "lucide-react";
-import { testimonials } from "@/data/testimonials";
-import SectionHeader from "./SectionHeader";
+import SectionHeader from "../SectionHeader";
+import { Testimonial } from "@/data/types";
 
-export default function Testimonials() {
+interface TestimonialsClientProps {
+  testimonials: Testimonial[];
+}
+
+export default function TestimonialsClient({ testimonials }: TestimonialsClientProps) {
   const [ref, inView] = useSectionInView();
 
   return (

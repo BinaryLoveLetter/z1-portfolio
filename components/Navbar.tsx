@@ -1,20 +1,26 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { motion } from "framer-motion";
 import { Menu, X, Mail } from "lucide-react";
+import { useLocale } from "@/hooks/useLocale";
 
 const SCROLL_THRESHOLD = 20;
 const MOBILE_MENU_ID = "mobile-nav-menu";
 
-const navItems = [
-  { name: "关于我", href: "#about" },
-  { name: "技能", href: "#skills" },
-  { name: "项目中心", href: "#projects" },
-  { name: "联系", href: "#contact" },
-];
-
 export default function Navbar() {
+  const t = useLocale();
+
+  const navItems = useMemo(
+    () => [
+      { name: t.nav.about, href: "#about" },
+      { name: t.nav.skills, href: "#skills" },
+      { name: t.nav.projects, href: "#projects" },
+      { name: t.nav.contact, href: "#contact" },
+    ],
+    [t]
+  );
+
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -53,7 +59,7 @@ export default function Navbar() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [navItems]);
 
   useEffect(() => {
     if (isOpen) {
@@ -98,7 +104,7 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
       role="navigation"
-      aria-label="主导航"
+      aria-label={t.nav.ariaLabel}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
@@ -152,7 +158,7 @@ export default function Navbar() {
               className="ml-6 inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/30 text-primary text-sm font-medium rounded-lg hover:bg-primary/20 hover:border-primary/50 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
             >
               <Mail className="w-4 h-4" />
-              联系我
+              {t.nav.contactMe}
             </a>
           </div>
 
@@ -169,7 +175,7 @@ export default function Navbar() {
               className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-primary hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-primary transition-all duration-200"
               aria-expanded={isOpen}
               aria-controls={MOBILE_MENU_ID}
-              aria-label={isOpen ? "关闭菜单" : "打开菜单"}
+              aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -187,7 +193,7 @@ export default function Navbar() {
           id={MOBILE_MENU_ID}
           role="dialog"
           aria-modal="true"
-          aria-label="移动端导航菜单"
+          aria-label={t.nav.mobileMenuLabel}
         >
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             {navItems.map((item) => {

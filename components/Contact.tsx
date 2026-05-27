@@ -9,8 +9,10 @@ import { siteConfig } from "@/data/site";
 import { socialIcons, fallbackIconMd } from "./iconMap";
 import GlassCard from "./GlassCard";
 import SectionHeader from "./SectionHeader";
+import { useLocale } from "@/hooks/useLocale";
 
 export default function Contact() {
+  const t = useLocale();
   const [ref, inView] = useSectionInView();
 
   const [formData, setFormData] = useState({
@@ -87,11 +89,11 @@ export default function Contact() {
   }, []);
 
   return (
-    <section id="contact" className="py-20 relative" aria-label="联系我">
+    <section id="contact" className="py-20 relative" aria-label={t.contact.ariaLabel}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          title="联系我"
-          description="有项目想法或合作机会？欢迎与我联系"
+          title={t.contact.sectionTitle}
+          description={t.contact.sectionDescription}
           inView={inView}
         />
 
@@ -108,7 +110,7 @@ export default function Contact() {
                   htmlFor="name"
                   className="block text-sm font-medium text-gray-300 mb-2"
                 >
-                  姓名
+                  {t.contact.nameLabel}
                 </label>
                 <input
                   type="text"
@@ -118,7 +120,7 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
-                  placeholder="您的姓名"
+                  placeholder={t.contact.namePlaceholder}
                 />
               </div>
 
@@ -127,7 +129,7 @@ export default function Contact() {
                   htmlFor="email"
                   className="block text-sm font-medium text-gray-300 mb-2"
                 >
-                  邮箱
+                  {t.contact.emailLabel}
                 </label>
                 <input
                   type="email"
@@ -137,7 +139,7 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
-                  placeholder="请输入您的邮箱"
+                  placeholder={t.contact.emailPlaceholder}
                 />
               </div>
 
@@ -146,7 +148,7 @@ export default function Contact() {
                   htmlFor="message"
                   className="block text-sm font-medium text-gray-300 mb-2"
                 >
-                  消息
+                  {t.contact.messageLabel}
                 </label>
                 <textarea
                   id="message"
@@ -156,7 +158,7 @@ export default function Contact() {
                   required
                   rows={5}
                   className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none"
-                  placeholder="请输入您的消息..."
+                  placeholder={t.contact.messagePlaceholder}
                 />
               </div>
 
@@ -165,15 +167,15 @@ export default function Contact() {
                 disabled={isSubmitting}
                 className="w-full px-6 py-3 bg-primary text-background font-semibold rounded-lg hover:bg-primary-dark transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
               >
-                {isSubmitting ? (
+                    {isSubmitting ? (
                   <>
                     <div className="w-5 h-5 border-2 border-background/30 border-t-background rounded-full animate-spin" />
-                    发送中...
+                    {t.contact.submitting}
                   </>
                 ) : (
                   <>
                     <Send className="w-5 h-5" />
-                    发送消息
+                    {t.contact.submit}
                   </>
                 )}
               </button>
@@ -187,8 +189,8 @@ export default function Contact() {
                   aria-live="polite"
                 >
                   {isDemo
-                    ? "演示模式：消息未实际发送，仅模拟提交流程"
-                    : "消息发送成功！我会尽快回复您。"}
+                    ? t.contact.successDemo
+                    : t.contact.successReal}
                 </motion.div>
               )}
 
@@ -200,13 +202,13 @@ export default function Contact() {
                   role="alert"
                   aria-live="polite"
                 >
-                  发送失败，请稍后重试或直接通过邮箱联系我。
+                  {t.contact.error}
                 </motion.div>
               )}
 
               {!process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT && (
                 <p className="text-sm text-amber-400/80 text-center">
-                  * 此表单当前为演示模式，实际发送功能需要配置后端支持
+                  {t.contact.demoNotice}
                 </p>
               )}
             </form>
@@ -221,7 +223,7 @@ export default function Contact() {
           >
             <GlassCard className="p-8" hover={false}>
               <h3 className="text-xl font-semibold text-white mb-6">
-                社交媒体
+                {t.contact.socialTitle}
               </h3>
               <div className="grid grid-cols-2 gap-4">
                 {socialLinks.map((link) => (
@@ -241,7 +243,7 @@ export default function Contact() {
 
             <GlassCard className="p-8" hover={false}>
               <h3 className="text-xl font-semibold text-white mb-4">
-                其他联系方式
+                {t.contact.contactInfoTitle}
               </h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
@@ -249,7 +251,7 @@ export default function Contact() {
                   <div>
                     <p className="text-gray-300">{siteConfig.email}</p>
                     <p className="text-sm text-gray-500 mt-1">
-                      工作日 24 小时内回复
+                      {t.contact.replyTime}
                     </p>
                   </div>
                 </div>
@@ -258,7 +260,7 @@ export default function Contact() {
                   <div>
                     <p className="text-gray-300">{siteConfig.github.replace("https://", "")}</p>
                     <p className="text-sm text-gray-500 mt-1">
-                      查看我的开源项目
+                      {t.contact.githubLabel}
                     </p>
                   </div>
                 </div>
@@ -267,27 +269,27 @@ export default function Contact() {
 
             <div className="bg-gradient-to-r from-primary/10 to-primary-dark/10 rounded-xl p-8 border border-primary/20">
               <h3 className="text-xl font-semibold text-white mb-4">
-                合作机会
+                {t.contact.collabTitle}
               </h3>
               <p className="text-gray-300 leading-relaxed">
-                我对以下类型的合作项目特别感兴趣：
+                {t.contact.collabDescription}
               </p>
               <ul className="mt-4 space-y-2 text-gray-400">
                 <li className="flex items-start gap-2">
                   <span className="text-primary mt-1.5">•</span>
-                  <span>AI 驱动的创意项目</span>
+                  <span>{t.contact.collabItems[0]}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-primary mt-1.5">•</span>
-                  <span>创新的 Web 应用程序</span>
+                  <span>{t.contact.collabItems[1]}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-primary mt-1.5">•</span>
-                  <span>桌面工具和实用程序</span>
+                  <span>{t.contact.collabItems[2]}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-primary mt-1.5">•</span>
-                  <span>技术咨询和顾问服务</span>
+                  <span>{t.contact.collabItems[3]}</span>
                 </li>
               </ul>
             </div>

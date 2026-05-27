@@ -1,8 +1,10 @@
 import { Heart } from "lucide-react";
 import { socialLinks, socialIconMap } from "@/data/social";
 import { socialIconsSm, fallbackIconSm } from "./iconMap";
+import zhCN from "@/locales/zh-CN";
 
 export default function Footer() {
+  const t = zhCN;
   const currentYear = new Date().getFullYear();
 
   return (
@@ -11,14 +13,14 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="text-center md:text-left">
             <p className="text-gray-400">
-              © {currentYear} NewHuman Project Center. All rights reserved.
+              © {currentYear} {t.footer.copyright}
             </p>
           </div>
 
           <div className="flex items-center gap-2 text-gray-400">
-            <span>Built with</span>
+            <span>{t.footer.builtWith}</span>
             <Heart className="w-4 h-4 text-primary fill-current" />
-            <span>using Vibe Coding</span>
+            <span>{t.footer.using}</span>
           </div>
 
           <div className="flex gap-4">
