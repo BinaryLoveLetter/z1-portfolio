@@ -4,7 +4,7 @@ import { siteConfig, stats, expertiseData } from './site';
 describe('siteConfig', () => {
   it('包含必要的字段', () => {
     expect(siteConfig.url).toBeDefined();
-    expect(siteConfig.name).toBe('NewHuman');
+    expect(siteConfig.name).toBe("BinaryLoveLetter's Blog");
     expect(siteConfig.github).toContain('github.com');
     expect(siteConfig.email).toContain('@');
   });

@@ -1,7 +1,7 @@
 export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://lzq0325.icu",
-  name: "NewHuman",
-  title: "NewHuman 项目中心 - 个人网站",
+  name: "BinaryLoveLetter's Blog",
+  title: "BinaryLoveLetter's Blog - 个人网站",
   description:
     "个人项目中心，集中展示 AI Agent、Web 平台、桌面工具、写作工具、知识库和多项目集成方案。",
   github: "https://github.com/BinaryLoveLetter",

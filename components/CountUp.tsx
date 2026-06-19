@@ -76,9 +76,7 @@ export default function CountUp({
     rafIdRef.current = requestAnimationFrame(animate);
 
     return () => {
-      if (rafIdRef.current) {
-        cancelAnimationFrame(rafIdRef.current);
-      }
+      cancelAnimationFrame(rafIdRef.current);
     };
   }, [inView, start, end, duration, decimals, prefix, suffix]);
 

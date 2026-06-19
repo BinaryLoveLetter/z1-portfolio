@@ -6,20 +6,22 @@ import { achievementIcons, fallbackIcon } from "../iconMap";
 import GlassCard from "../GlassCard";
 import SectionHeader from "../SectionHeader";
 import { Achievement } from "@/data/types";
+import { useLocale } from "@/hooks/useLocale";
 
 interface AchievementsClientProps {
   achievements: Achievement[];
 }
 
 export default function AchievementsClient({ achievements }: AchievementsClientProps) {
+  const t = useLocale();
   const [ref, inView] = useSectionInView();
 
   return (
-    <section className="py-20 relative" aria-label="成就与荣誉">
+    <section className="py-20 relative" aria-label={t.achievements.ariaLabel}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          title="成就与荣誉"
-          description="专业认可与里程碑"
+          title={t.achievements.sectionTitle}
+          description={t.achievements.sectionDescription}
           inView={inView}
         />
 

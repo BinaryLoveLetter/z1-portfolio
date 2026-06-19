@@ -1,300 +1,324 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useSectionInView } from "@/hooks/useSectionInView";
-import { Send, Github, Mail } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
-import { socialLinks, socialIconMap } from "@/data/social";
+import { motion, useReducedMotion } from "framer-motion";
+import { Send } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/data/site";
-import { socialIcons, fallbackIconMd } from "./iconMap";
-import GlassCard from "./GlassCard";
+import { socialLinks } from "@/data/social";
 import SectionHeader from "./SectionHeader";
+import { useSectionInView } from "@/hooks/useSectionInView";
 import { useLocale } from "@/hooks/useLocale";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const NAME_MAX = 50;
+const MESSAGE_MAX = 2000;
+const FIELD_IDS = {
+  name: "contact-name",
+  email: "contact-email",
+  message: "contact-message",
+  messageCounter: "contact-message-counter",
+};
+
+interface FormErrors {
+  name?: string;
+  email?: string;
+  message?: string;
+}
 
 export default function Contact() {
   const t = useLocale();
   const [ref, inView] = useSectionInView();
+  const prefersReducedMotion = useReducedMotion();
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
+  const messageInputRef = useRef<HTMLTextAreaElement>(null);
 
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
   });
-
+  const [formErrors, setFormErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<
-    "idle" | "success" | "error"
-  >("idle");
-  const [isDemo, setIsDemo] = useState(false);
-  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+  const validateForm = useCallback((): boolean => {
+    const errors: FormErrors = {};
 
-    const endpoint = process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT;
-
-    if (!endpoint) {
-      const t1 = setTimeout(() => {
-        setIsSubmitting(false);
-        setIsDemo(true);
-        setSubmitStatus("success");
-        setFormData({ name: "", email: "", message: "" });
-        const t2 = setTimeout(() => {
-          setSubmitStatus("idle");
-          setIsDemo(false);
-        }, 3000);
-        timersRef.current.push(t2);
-      }, 1500);
-      timersRef.current.push(t1);
-      return;
+    if (!formData.name.trim()) {
+      errors.name = t.contact.nameRequired;
+    } else if (formData.name.length > NAME_MAX) {
+      errors.name = t.contact.nameTooLong;
     }
 
+    if (!formData.email.trim()) {
+      errors.email = t.contact.emailRequired;
+    } else if (!EMAIL_REGEX.test(formData.email)) {
+      errors.email = t.contact.emailInvalid;
+    }
+
+    if (!formData.message.trim()) {
+      errors.message = t.contact.messageRequired;
+    } else if (formData.message.length > MESSAGE_MAX) {
+      errors.message = t.contact.messageTooLong;
+    }
+
+    setFormErrors(errors);
+    if (errors.name) {
+      nameInputRef.current?.focus();
+    } else if (errors.email) {
+      emailInputRef.current?.focus();
+    } else if (errors.message) {
+      messageInputRef.current?.focus();
+    }
+
+    return Object.keys(errors).length === 0;
+  }, [formData, t]);
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!validateForm()) return;
+
+    setIsSubmitting(true);
+    const endpoint = process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT || "/api/contact";
+
     try {
-      const res = await fetch(endpoint, {
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim().slice(0, MESSAGE_MAX),
+        }),
       });
+      const data = await response.json().catch(() => null);
 
-      if (!res.ok) throw new Error(`${res.status}`);
+      if (!response.ok) {
+        throw new Error(data?.error || `${response.status}`);
+      }
 
-      setIsSubmitting(false);
       setSubmitStatus("success");
       setFormData({ name: "", email: "", message: "" });
-      const t3 = setTimeout(() => setSubmitStatus("idle"), 3000);
-      timersRef.current.push(t3);
+      setFormErrors({});
     } catch {
-      setIsSubmitting(false);
       setSubmitStatus("error");
-      const t4 = setTimeout(() => setSubmitStatus("idle"), 3000);
-      timersRef.current.push(t4);
+    } finally {
+      setIsSubmitting(false);
+      const timer = setTimeout(() => setSubmitStatus("idle"), 3000);
+      timersRef.current.push(timer);
     }
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = event.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+
+    if (formErrors[name as keyof FormErrors]) {
+      setFormErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
   };
 
   useEffect(() => {
-    const currentTimers = timersRef.current;
+    const timers = timersRef.current;
     return () => {
-      currentTimers.forEach((t) => clearTimeout(t));
+      timers.forEach((timer) => clearTimeout(timer));
     };
   }, []);
 
   return (
-    <section id="contact" className="py-20 relative" aria-label={t.contact.ariaLabel}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="relative py-24 md:py-28" aria-label={t.contact.ariaLabel}>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           title={t.contact.sectionTitle}
           description={t.contact.sectionDescription}
           inView={inView}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
+        <motion.div
+          ref={ref}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+          }
+          className="grid gap-8 lg:grid-cols-[0.7fr_1fr]"
+        >
+          <aside className="rounded-[1.75rem] border border-white/10 bg-white/[0.035] p-2 shadow-glow-md">
+            <div className="h-full rounded-[1.3rem] border border-white/[0.07] bg-card p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+              <h3 className="text-lg font-semibold text-foreground">{t.contact.contactInfoTitle}</h3>
+              <div className="mt-5 space-y-4 text-sm leading-7 text-stone-300/75">
+                <p>
+                  <span className="text-stone-400/70">Email：</span>
+                  <a
+                    className="rounded-sm text-foreground transition-colors hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+                    href={`mailto:${siteConfig.email}`}
+                  >
+                    {siteConfig.email}
+                  </a>
+                </p>
+                <p>
+                  <span className="text-stone-400/70">GitHub：</span>
+                  <a
+                    className="rounded-sm text-foreground transition-colors hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+                    href={siteConfig.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {siteConfig.github.replace("https://", "")}
+                  </a>
+                </p>
+                <p className="rounded-2xl border border-primary/20 bg-primary/10 px-4 py-3 text-primary">
+                  {t.contact.replyTime}
+                </p>
+              </div>
+
+              <div className="mt-8 border-t border-white/10 pt-5">
+                <h4 className="text-sm font-semibold text-foreground">{t.contact.socialTitle}</h4>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {socialLinks.map((link) => (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 text-sm text-stone-300/75 transition-all duration-300 hover:border-primary/30 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+                    >
+                      {link.name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <form
+            onSubmit={handleSubmit}
+            className="rounded-[1.75rem] border border-white/10 bg-white/[0.035] p-2 shadow-glow-lg"
+            noValidate
+            aria-busy={isSubmitting}
           >
-            <GlassCard className="p-8" hover={false}>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium text-gray-300 mb-2"
-                >
-                  {t.contact.nameLabel}
+            <div className="rounded-[1.3rem] border border-white/[0.07] bg-card p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] md:p-6">
+              <div className="grid gap-5 md:grid-cols-2">
+                <label className="block" htmlFor={FIELD_IDS.name}>
+                  <span className="text-sm font-medium text-stone-300/80">{t.contact.nameLabel}</span>
+                  <input
+                    id={FIELD_IDS.name}
+                    ref={nameInputRef}
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    aria-required="true"
+                    aria-invalid={Boolean(formErrors.name)}
+                    aria-describedby={formErrors.name ? `${FIELD_IDS.name}-error` : undefined}
+                    autoComplete="name"
+                    maxLength={NAME_MAX}
+                    className={`mt-2 w-full rounded-2xl border bg-background/50 px-4 py-3 text-sm text-foreground placeholder:text-stone-500 transition-all duration-300 focus:border-primary focus:bg-background/70 focus:outline-none ${
+                      formErrors.name ? "border-red-400/70" : "border-white/10"
+                    }`}
+                    placeholder={t.contact.namePlaceholder}
+                  />
+                  {formErrors.name && (
+                    <span id={`${FIELD_IDS.name}-error`} className="mt-2 block text-sm text-red-300" role="alert">
+                      {formErrors.name}
+                    </span>
+                  )}
                 </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
-                  placeholder={t.contact.namePlaceholder}
-                />
+
+                <label className="block" htmlFor={FIELD_IDS.email}>
+                  <span className="text-sm font-medium text-stone-300/80">{t.contact.emailLabel}</span>
+                  <input
+                    id={FIELD_IDS.email}
+                    ref={emailInputRef}
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    aria-required="true"
+                    aria-invalid={Boolean(formErrors.email)}
+                    aria-describedby={formErrors.email ? `${FIELD_IDS.email}-error` : undefined}
+                    autoComplete="email"
+                    className={`mt-2 w-full rounded-2xl border bg-background/50 px-4 py-3 text-sm text-foreground placeholder:text-stone-500 transition-all duration-300 focus:border-primary focus:bg-background/70 focus:outline-none ${
+                      formErrors.email ? "border-red-400/70" : "border-white/10"
+                    }`}
+                    placeholder={t.contact.emailPlaceholder}
+                  />
+                  {formErrors.email && (
+                    <span id={`${FIELD_IDS.email}-error`} className="mt-2 block text-sm text-red-300" role="alert">
+                      {formErrors.email}
+                    </span>
+                  )}
+                </label>
               </div>
 
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-gray-300 mb-2"
-                >
-                  {t.contact.emailLabel}
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
-                  placeholder={t.contact.emailPlaceholder}
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium text-gray-300 mb-2"
-                >
-                  {t.contact.messageLabel}
-                </label>
+              <label className="mt-5 block" htmlFor={FIELD_IDS.message}>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-sm font-medium text-stone-300/80">{t.contact.messageLabel}</span>
+                  <span id={FIELD_IDS.messageCounter} className="text-xs text-stone-500" aria-live="polite">
+                    {formData.message.length}/{MESSAGE_MAX}
+                  </span>
+                </div>
                 <textarea
-                  id="message"
+                  id={FIELD_IDS.message}
+                  ref={messageInputRef}
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   required
-                  rows={5}
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none"
+                  aria-required="true"
+                  aria-invalid={Boolean(formErrors.message)}
+                  aria-describedby={
+                    formErrors.message
+                      ? `${FIELD_IDS.messageCounter} ${FIELD_IDS.message}-error`
+                      : FIELD_IDS.messageCounter
+                  }
+                  rows={7}
+                  maxLength={MESSAGE_MAX}
+                  className={`mt-2 w-full resize-none rounded-2xl border bg-background/50 px-4 py-3 text-sm text-foreground placeholder:text-stone-500 transition-all duration-300 focus:border-primary focus:bg-background/70 focus:outline-none ${
+                    formErrors.message ? "border-red-400/70" : "border-white/10"
+                  }`}
                   placeholder={t.contact.messagePlaceholder}
                 />
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full px-6 py-3 bg-primary text-background font-semibold rounded-lg hover:bg-primary-dark transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
-              >
-                    {isSubmitting ? (
-                  <>
-                    <div className="w-5 h-5 border-2 border-background/30 border-t-background rounded-full animate-spin" />
-                    {t.contact.submitting}
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-5 h-5" />
-                    {t.contact.submit}
-                  </>
+                {formErrors.message && (
+                  <span id={`${FIELD_IDS.message}-error`} className="mt-2 block text-sm text-red-300" role="alert">
+                    {formErrors.message}
+                  </span>
                 )}
-              </button>
+              </label>
 
-              {submitStatus === "success" && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="text-green-400 text-center text-sm"
-                  role="alert"
-                  aria-live="polite"
+              <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="group inline-flex items-center justify-center gap-3 rounded-full bg-primary py-2 pl-2 pr-6 text-sm font-semibold text-background shadow-glow-sm transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary-light focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background disabled:cursor-not-allowed disabled:opacity-55 active:scale-[0.98]"
                 >
-                  {isDemo
-                    ? t.contact.successDemo
-                    : t.contact.successReal}
-                </motion.div>
-              )}
-
-              {submitStatus === "error" && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="text-red-400 text-center text-sm"
-                  role="alert"
-                  aria-live="polite"
-                >
-                  {t.contact.error}
-                </motion.div>
-              )}
-
-              {!process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT && (
-                <p className="text-sm text-amber-400/80 text-center">
-                  {t.contact.demoNotice}
-                </p>
-              )}
-            </form>
-            </GlassCard>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="space-y-8"
-          >
-            <GlassCard className="p-8" hover={false}>
-              <h3 className="text-xl font-semibold text-white mb-6">
-                {t.contact.socialTitle}
-              </h3>
-              <div className="grid grid-cols-2 gap-4">
-                {socialLinks.map((link) => (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex items-center gap-3 px-4 py-3 bg-white/5 rounded-lg text-gray-300 ${link.color} transition-colors duration-300 hover:bg-white/10`}
-                  >
-                    {socialIcons[socialIconMap[link.name]] || fallbackIconMd}
-                    <span>{link.name}</span>
-                  </a>
-                ))}
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-background/10 transition-transform duration-500 group-hover:translate-x-0.5">
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  {isSubmitting ? t.contact.submitting : t.contact.submit}
+                </button>
+                {submitStatus === "success" && (
+                  <p className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-sm text-emerald-300" role="status" aria-live="polite">
+                    {t.contact.successReal}
+                  </p>
+                )}
+                {submitStatus === "error" && (
+                  <p className="rounded-full border border-red-400/20 bg-red-400/10 px-4 py-2 text-sm text-red-300" role="alert">
+                    {t.contact.error}
+                  </p>
+                )}
               </div>
-            </GlassCard>
-
-            <GlassCard className="p-8" hover={false}>
-              <h3 className="text-xl font-semibold text-white mb-4">
-                {t.contact.contactInfoTitle}
-              </h3>
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-primary mt-0.5" />
-                  <div>
-                    <p className="text-gray-300">{siteConfig.email}</p>
-                    <p className="text-sm text-gray-500 mt-1">
-                      {t.contact.replyTime}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Github className="w-5 h-5 text-primary mt-0.5" />
-                  <div>
-                    <p className="text-gray-300">{siteConfig.github.replace("https://", "")}</p>
-                    <p className="text-sm text-gray-500 mt-1">
-                      {t.contact.githubLabel}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </GlassCard>
-
-            <div className="bg-gradient-to-r from-primary/10 to-primary-dark/10 rounded-xl p-8 border border-primary/20">
-              <h3 className="text-xl font-semibold text-white mb-4">
-                {t.contact.collabTitle}
-              </h3>
-              <p className="text-gray-300 leading-relaxed">
-                {t.contact.collabDescription}
-              </p>
-              <ul className="mt-4 space-y-2 text-gray-400">
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1.5">•</span>
-                  <span>{t.contact.collabItems[0]}</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1.5">•</span>
-                  <span>{t.contact.collabItems[1]}</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1.5">•</span>
-                  <span>{t.contact.collabItems[2]}</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1.5">•</span>
-                  <span>{t.contact.collabItems[3]}</span>
-                </li>
-              </ul>
             </div>
-          </motion.div>
-        </div>
+          </form>
+        </motion.div>
       </div>
     </section>
   );

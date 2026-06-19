@@ -2,8 +2,8 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
 
-const BG_COLOR = "#0a0a0a";
-const PRIMARY_COLOR = "#22d3ee";
+const BG_COLOR = "#080a08";
+const PRIMARY_COLOR = "#6ee7d8";
 
 export const size = {
   width: 32,
@@ -26,10 +26,11 @@ export default function Icon() {
           alignItems: "center",
           justifyContent: "center",
           color: PRIMARY_COLOR,
-          borderRadius: "4px",
+          borderRadius: "8px",
+          border: "1px solid rgba(110,231,216,0.28)",
         }}
       >
-        N
+        B
       </div>
     ),
     {

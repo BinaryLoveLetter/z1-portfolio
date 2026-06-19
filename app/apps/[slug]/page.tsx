@@ -6,6 +6,7 @@ import {
   ArrowRight,
   CheckCircle2,
   ExternalLink,
+  Mail,
   Sparkles,
   Users,
 } from "lucide-react";
@@ -13,6 +14,8 @@ import { allProjects, getProjectBySlug } from "@/data/projects";
 import { projectStatusText, projectStatusClass } from "@/data/types";
 import { siteConfig } from "@/data/site";
 import SmartLink from "@/components/SmartLink";
+import BackToTop from "@/components/BackToTop";
+import zhCN from "@/locales/zh-CN";
 
 export function generateStaticParams() {
   return allProjects.map((project) => ({ slug: project.slug }));
@@ -23,14 +26,14 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
 
   if (!project) {
     return {
-      title: "项目不存在 - NewHuman",
+      title: zhCN.projectDetail.notFoundTitle,
     };
   }
 
   const url = `${siteConfig.url}/apps/${params.slug}`;
 
   return {
-    title: `${project.title} - NewHuman 项目中心`,
+    title: `${project.title} - BinaryLoveLetter's Blog`,
     description: project.description,
     openGraph: {
       title: project.title,
@@ -66,10 +69,45 @@ export default function ProjectDetailPage({
     notFound();
   }
 
+  const t = zhCN;
+  const isSelfLive = project.links.live && project.links.live !== "/";
+
   return (
-    <main className="min-h-screen bg-background text-white">
-      <section className="relative overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 opacity-30">
+    <main className="min-h-screen bg-transparent text-foreground">
+      <nav
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 sm:px-6"
+        role="navigation"
+        aria-label={t.projectDetail.navAriaLabel}
+      >
+        <div className="pointer-events-auto mx-auto mt-4 max-w-6xl rounded-full border border-white/10 bg-background/[0.88] px-3 shadow-glow-md backdrop-blur-xl sm:px-4">
+          <div className="flex h-14 items-center justify-between">
+            <Link
+              href="/"
+              className="rounded-full px-2 py-1 font-display text-sm font-semibold text-foreground transition-colors duration-300 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background sm:text-base"
+            >
+              BinaryLoveLetter
+            </Link>
+            <div className="flex items-center gap-2">
+              <Link
+                href="/#projects"
+                className="hidden rounded-full border border-white/[0.07] bg-white/[0.035] px-4 py-2 text-sm font-medium text-stone-300/80 transition-all duration-300 hover:bg-white/[0.055] hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background sm:inline-flex"
+              >
+                {t.projectDetail.projectCenter}
+              </Link>
+              <Link
+                href="/#contact"
+                className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary transition-all duration-300 hover:border-primary/50 hover:bg-primary/20 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+              >
+                <Mail className="w-4 h-4" aria-hidden="true" />
+                {t.projectDetail.contactMe}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <section className="relative overflow-hidden border-b border-white/10 pt-28 md:pt-36">
+        <div className="absolute inset-0 opacity-[0.22]">
           <Image
             src={project.image}
             alt=""
@@ -78,87 +116,98 @@ export default function ProjectDetailPage({
             sizes="100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/80 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/[0.86] to-background" />
         </div>
+        <div className="absolute inset-x-0 top-24 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
 
         <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-black/30 px-3 py-2 text-sm text-gray-300 transition-colors hover:border-primary/50 hover:text-primary"
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3 py-2 text-sm text-stone-300/80 transition-all duration-300 hover:border-primary/40 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
           >
-            <ArrowLeft className="h-4 w-4" />
-            返回项目中心
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            {t.projectDetail.backToCenter}
           </Link>
 
-          <div className="grid gap-10 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+          <div className="grid gap-10 py-14 lg:grid-cols-[1.08fr_0.92fr] lg:items-end">
             <div>
               <div className="mb-4 flex flex-wrap items-center gap-3">
                 <span
-                  className={`rounded-md border px-3 py-1 text-sm font-medium ${
+                  className={`rounded-full border px-3 py-1 text-sm font-medium ${
                     projectStatusClass[project.status]
                   }`}
                 >
                   {projectStatusText[project.status]}
                 </span>
-                <span className="rounded-md border border-white/10 bg-white/5 px-3 py-1 text-sm text-gray-300">
+                <span className="rounded-full border border-white/10 bg-white/[0.035] px-3 py-1 text-sm text-stone-300/80">
                   {project.year}
                 </span>
               </div>
               <p className="mb-3 text-lg font-medium text-primary">
                 {project.tagline}
               </p>
-              <h1 className="max-w-3xl text-4xl font-bold tracking-normal text-white md:text-6xl">
+              <h1 className="max-w-3xl text-balance font-display text-4xl font-extrabold leading-[1.02] text-foreground md:text-6xl">
                 {project.title}
               </h1>
-              <p className="mt-6 max-w-3xl text-lg leading-8 text-gray-300">
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-stone-300/80">
                 {project.description}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                {project.links.live ? (
+                {isSelfLive ? (
                   <SmartLink
-                    href={project.links.live}
-                    className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-primary-light"
+                    href={project.links.live!}
+                    className="group inline-flex items-center gap-3 rounded-full bg-primary py-2 pl-6 pr-2 text-sm font-semibold text-background shadow-glow-sm transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary-light focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background active:scale-[0.98]"
                   >
-                    在线体验
-                    <ExternalLink className="h-4 w-4" />
+                    {t.projectDetail.liveDemo}
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-background/10 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    </span>
                   </SmartLink>
                 ) : (
                   <Link
                     href="/#contact"
-                    className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-primary-light"
+                    className="group inline-flex items-center gap-3 rounded-full bg-primary py-2 pl-6 pr-2 text-sm font-semibold text-background shadow-glow-sm transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary-light focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background active:scale-[0.98]"
                   >
-                    申请内测
-                    <ArrowRight className="h-4 w-4" />
+                    {t.projectDetail.applyBeta}
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-background/10 transition-transform duration-500 group-hover:translate-x-0.5">
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </span>
                   </Link>
                 )}
                 {project.links.docs && (
                   <SmartLink
                     href={project.links.docs}
-                    className="inline-flex items-center gap-2 rounded-md border border-white/10 px-4 py-2 text-sm font-medium text-gray-300 transition-colors hover:border-primary/50 hover:text-primary"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-5 py-3 text-sm font-semibold text-stone-300/80 transition-all duration-300 hover:border-primary/40 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
                   >
-                    查看文档
+                    {t.projectDetail.viewDocs}
                   </SmartLink>
                 )}
               </div>
             </div>
 
-            <div className="rounded-lg border border-white/10 bg-black/40 p-5 backdrop-blur">
-              <div className="mb-4 text-sm font-medium text-gray-400">
-                产品定位
-              </div>
-              <div className="space-y-4">
-                <div className="flex gap-3">
-                  <Users className="mt-1 h-5 w-5 flex-shrink-0 text-primary" />
-                  <div>
-                    <div className="text-sm text-gray-500">目标用户</div>
-                    <p className="mt-1 text-gray-200">{project.audience}</p>
-                  </div>
+            <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-2 shadow-glow-hero">
+              <div className="rounded-[1.3rem] border border-white/[0.07] bg-card p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                <div className="mb-4 text-sm font-medium text-stone-400/70">
+                  {t.projectDetail.positioning}
                 </div>
-                <div className="flex gap-3">
-                  <Sparkles className="mt-1 h-5 w-5 flex-shrink-0 text-primary" />
-                  <div>
-                    <div className="text-sm text-gray-500">核心价值</div>
-                    <p className="mt-1 text-gray-200">{project.value}</p>
+                <div className="space-y-4">
+                  <div className="flex gap-3">
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-primary/20 bg-primary/10 text-primary">
+                      <Users className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <div className="text-sm text-stone-400/70">{t.projectDetail.targetUser}</div>
+                      <p className="mt-1 leading-7 text-stone-200/90">{project.audience}</p>
+                    </div>
+                  </div>
+                  <div className="flex gap-3 border-t border-white/10 pt-4">
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-primary/20 bg-primary/10 text-primary">
+                      <Sparkles className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <div className="text-sm text-stone-400/70">{t.projectDetail.coreValue}</div>
+                      <p className="mt-1 leading-7 text-stone-200/90">{project.value}</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -167,53 +216,58 @@ export default function ProjectDetailPage({
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-3 lg:px-8">
+      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-20 sm:px-6 lg:grid-cols-3 lg:px-8">
         <div className="lg:col-span-2">
-          <h2 className="text-2xl font-semibold text-white">当前阶段</h2>
-          <p className="mt-4 text-lg leading-8 text-gray-300">{project.stage}</p>
+          <div className="border-t border-white/10 pt-5">
+            <h2 className="text-2xl font-semibold text-foreground">{t.projectDetail.currentStage}</h2>
+            <p className="mt-4 max-w-3xl text-lg leading-8 text-stone-300/80">{project.stage}</p>
+          </div>
 
-          <h2 className="mt-12 text-2xl font-semibold text-white">主要能力</h2>
+          <h2 className="mt-12 text-2xl font-semibold text-foreground">{t.projectDetail.mainCapabilities}</h2>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {project.features.map((feature) => (
               <div
                 key={feature}
-                className="flex items-start gap-3 rounded-lg border border-white/10 bg-white/[0.03] p-4"
+                className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-4 transition-colors duration-300 hover:bg-white/[0.055]"
               >
-                <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary" />
-                <span className="text-gray-300">{feature}</span>
+                <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary" aria-hidden="true" />
+                <span className="text-stone-300/80">{feature}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <aside className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
-          <h2 className="text-xl font-semibold text-white">下一步</h2>
-          <div className="mt-5 space-y-4">
-            {project.nextSteps.map((step, index) => (
-              <div key={step} className="flex gap-3">
-                <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-primary/10 text-sm font-semibold text-primary">
-                  {index + 1}
+        <aside className="rounded-[1.75rem] border border-white/10 bg-white/[0.035] p-2 shadow-glow-md">
+          <div className="rounded-[1.3rem] border border-white/[0.07] bg-card p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+            <h2 className="text-xl font-semibold text-foreground">{t.projectDetail.nextStep}</h2>
+            <div className="mt-5 space-y-4">
+              {project.nextSteps.map((step, index) => (
+                <div key={step} className="flex gap-3">
+                  <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                    {index + 1}
+                  </div>
+                  <p className="pt-1 text-sm leading-6 text-stone-300/80">{step}</p>
                 </div>
-                <p className="pt-1 text-sm leading-6 text-gray-300">{step}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 border-t border-white/10 pt-5">
-            <div className="mb-3 text-sm text-gray-500">技术栈</div>
-            <div className="flex flex-wrap gap-2">
-              {project.tech.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-sm text-gray-300"
-                >
-                  {tech}
-                </span>
               ))}
+            </div>
+
+            <div className="mt-8 border-t border-white/10 pt-5">
+              <div className="mb-3 text-sm text-stone-400/70">{t.projectDetail.techStack}</div>
+              <div className="flex flex-wrap gap-2">
+                {project.tech.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-white/10 bg-white/[0.035] px-2.5 py-1 text-sm text-stone-300/80"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </aside>
       </section>
+      <BackToTop />
     </main>
   );
 }

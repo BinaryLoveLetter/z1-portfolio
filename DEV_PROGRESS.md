@@ -1,7 +1,7 @@
 # Z1 个人网站 - 开发进度
 
 ## 项目信息
-- **技术栈**: Next.js 14 + Tailwind CSS + Framer Motion + TypeScript
+- **技术栈**: Next.js 14.2.30 + Tailwind CSS + Framer Motion + TypeScript + Vitest
 - **开始日期**: 2026-05-27
 - **最后更新**: 2026-05-27
 
@@ -10,7 +10,11 @@
 ### M1: 多维度深度优化 ✅
 - **日期**: 2026-05-27
 - **摘要**: 五轮深度审查，累计修复 64 项问题，覆盖安全、性能、架构、可访问性、数据真实性等维度
-- **修改文件**: 几乎所有组件和数据文件
+- **提交**: de158ae
+
+### M2: 工程化体系搭建 ✅
+- **日期**: 2026-05-27
+- **摘要**: Next.js 升级、SC/C 边界拆分、CI/CD 流水线、测试体系、i18n 准备
 - **提交**: 待提交
 
 ---
@@ -30,9 +34,7 @@
 
 - [ ] 配置 `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` 环境变量以启用真实联系表单提交
 - [ ] 配置 `NEXT_PUBLIC_SITE_URL` 环境变量以覆盖默认域名
-- [ ] 升级 Next.js 14.0.4 → 14.2.x LTS（安全补丁）
-- [ ] 添加测试体系（Vitest + Testing Library）
-- [ ] 配置 CI/CD（GitHub Actions）
+- [ ] 将项目推送到 GitHub 以激活 CI/CD 流水线
 
 ---
 
@@ -41,16 +43,47 @@
 | # | 问题 | 严重度 | 状态 |
 |---|------|--------|------|
 | 1 | 联系表单无后端，演示模式 | 🟡 | 待配置 |
-| 2 | 无测试覆盖 | 🟡 | 待添加 |
-| 3 | Next.js 版本偏旧 | 🟢 | 待升级 |
-| 4 | Testimonials 条件样式未使用 GlassCard | 🟢 | 保持原样 |
-| 5 | 项目详情页较长（240行），可拆分子组件 | 🟢 | 待重构 |
+| 2 | Testimonials 条件样式未使用 GlassCard | 🟢 | 保持原样 |
+| 3 | 项目详情页较长（240行），可拆分子组件 | 🟢 | 待重构 |
+| 4 | i18n 仅完成 3 个示范组件，其余组件待替换 | 🟢 | 待扩展 |
+| 5 | 更多组件可做 SC/C 边界拆分（About/Skills/Projects/Timeline/Contact） | 🟢 | 待扩展 |
 
 ---
 
 ## 变更日志
 
-### 2026-05-27 — 五轮深度优化（64 项）
+### 2026-05-27 — M2: 工程化体系搭建
+
+**1. Next.js 升级 14.0.4 → 14.2.30 LTS**
+- 修复 CVE-2024-56332、CVE-2025-32421 等安全漏洞
+- eslint-config-next 同步升级到 14.2.30
+- 构建通过，零 breaking change
+
+**2. SC/C 边界拆分（3 个组件）**
+- Achievements → index.tsx (Server) + AchievementsClient.tsx (Client)
+- Testimonials → index.tsx (Server) + TestimonialsClient.tsx (Client)
+- CallToAction → index.tsx (Server) + CallToActionClient.tsx (Client)
+- Server Component 零 JS，Client Wrapper 仅含动画逻辑
+
+**3. CI/CD 流水线**
+- 创建 .github/workflows/ci.yml
+- 触发条件：push/PR 到 main 分支
+- 流水线：安装依赖 → Lint → TypeCheck → Build
+- 支持 Node.js 18/20 双版本矩阵
+
+**4. 测试体系**
+- 安装 Vitest + @testing-library/react + @testing-library/jest-dom
+- 配置 vitest.config.ts + vitest.setup.ts
+- 6 个测试文件，21 个测试用例，全部通过
+- 覆盖：site.ts、projects.ts、skills.ts、testimonials.ts、achievements.ts、experiences.ts
+
+**5. i18n 准备**
+- 创建 locales/zh-CN.ts，集中管理所有中文文本
+- 创建 hooks/useLocale.ts，未来切换语言只需修改此 Hook
+- 3 个示范组件已替换：Navbar、Footer、Contact
+- 其余组件的中文文本已在 zh-CN.ts 中预留
+
+### 2026-05-27 — M1: 五轮深度优化（64 项）
 
 **第一轮：安全与基础修复（16 项）**
 - 域名统一为 siteConfig.url，支持环境变量

@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 const siteUrl = siteConfig.url;
 
-const THEME_COLOR = "#0a0a0a";
+const THEME_COLOR = "#080a08";
 
 export const metadata: Metadata = {
-  title: "NewHuman 项目中心 - 个人网站",
+  title: "BinaryLoveLetter's Blog - 个人网站",
   description:
     "个人项目中心，集中展示 AI Agent、Web 平台、桌面工具、写作工具、知识库和多项目集成方案。",
   keywords: [
@@ -25,21 +30,21 @@ export const metadata: Metadata = {
     "FastAPI",
     "个人网站",
   ],
-  authors: [{ name: "NewHuman" }],
-  creator: "NewHuman",
+  authors: [{ name: "BinaryLoveLetter" }],
+  creator: "BinaryLoveLetter",
   metadataBase: new URL(siteUrl),
   openGraph: {
     type: "website",
     locale: "zh_CN",
     url: siteUrl,
-    title: "NewHuman 项目中心 - 个人网站",
+    title: "BinaryLoveLetter's Blog - 个人网站",
     description:
       "集中展示 AI Agent、Web 平台、桌面工具、写作工具、知识库和多项目集成方案。",
-    siteName: "NewHuman Project Center",
+    siteName: "BinaryLoveLetter's Blog",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NewHuman 项目中心 - 个人网站",
+    title: "BinaryLoveLetter's Blog - 个人网站",
     description:
       "集中展示 AI Agent、Web 平台、桌面工具、写作工具、知识库和多项目集成方案。",
   },
@@ -64,7 +69,7 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "NewHuman",
+    name: "BinaryLoveLetter",
     url: siteUrl,
     jobTitle: "AI Product Builder",
     knowsAbout: [
@@ -92,7 +97,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${inter.className} antialiased`}>{children}</body>
+      <body className={`${plusJakarta.variable} font-sans antialiased`}>{children}</body>
     </html>
   );
 }

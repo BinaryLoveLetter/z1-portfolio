@@ -3,19 +3,63 @@
 @tailwind utilities;
 
 :root {
-  --color-primary-rgb: 34 211 238;
-  --color-background: #0a0a0a;
-  --color-primary: #22d3ee;
-  --color-primary-dark: #0ea5e9;
+  --color-primary-rgb: 110 231 216;
+  --color-background: #080a08;
+  --color-primary: #6ee7d8;
+  --color-primary-dark: #14b8a6;
+  --color-accent: #f6c177;
+  --color-rule: rgba(225, 216, 191, 0.13);
+  --ease-out-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body {
-  color: rgb(255, 255, 255);
-  background: linear-gradient(to bottom, transparent, var(--color-background)) var(--color-background);
+  min-height: 100dvh;
+  color: #f5f2ea;
+  background:
+    radial-gradient(ellipse at 16% 0%, rgba(110, 231, 216, 0.12), transparent 34rem),
+    radial-gradient(ellipse at 86% 8%, rgba(246, 193, 119, 0.1), transparent 30rem),
+    linear-gradient(180deg, rgba(16, 23, 21, 0.92) 0%, var(--color-background) 36rem),
+    var(--color-background);
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: tabular-nums;
+}
+
+body::before,
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+}
+
+body::before {
+  opacity: 0.32;
+  background-image:
+    linear-gradient(rgba(245, 242, 234, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 242, 234, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 76%);
+}
+
+body::after {
+  opacity: 0.08;
+  background-image:
+    repeating-radial-gradient(circle at 20% 30%, rgba(245, 242, 234, 0.9) 0 1px, transparent 1px 4px);
+  mix-blend-mode: overlay;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+:where(section[id], input[id], textarea[id]) {
+  scroll-margin-top: 7rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -42,12 +86,12 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-primary);
+  background: #33413c;
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary-dark);
+  background: #52645d;
 }
 
 *:focus-visible {
@@ -57,7 +101,7 @@ html {
 
 @layer base {
   ::selection {
-    background-color: rgb(var(--color-primary-rgb) / 0.3);
+    background-color: rgb(var(--color-primary-rgb) / 0.24);
     color: #ffffff;
   }
 }

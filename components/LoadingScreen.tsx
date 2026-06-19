@@ -2,94 +2,81 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { useLocale } from "@/hooks/useLocale";
 
 const PROGRESS_CAP = 90;
 const PROGRESS_MIN_INCREMENT = 1;
 const PROGRESS_MAX_INCREMENT = 3;
-const MAX_LOAD_WAIT = 3000;
-const FADE_DELAY = 400;
 
 export default function LoadingScreen() {
-  const [loading, setLoading] = useState(true);
+  const t = useLocale();
+  const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
   const barRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef(0);
   const textRef = useRef<HTMLParagraphElement>(null);
-  const fadeTimerRef = useRef<ReturnType<typeof setTimeout>>();
-  const hasCompletedRef = useRef(false);
+  const progressVal = useRef(0);
 
   useEffect(() => {
     let rafId: number;
-    let mounted = true;
+    const cleanup: (() => void)[] = [];
 
     const updateDisplay = (value: number) => {
       const rounded = Math.round(value);
-      if (barRef.current) {
-        barRef.current.style.width = `${rounded}%`;
-      }
-      if (textRef.current) {
-        textRef.current.textContent = `${rounded}%`;
-      }
-      if (mounted) {
-        setProgress(rounded);
-      }
+      if (barRef.current) barRef.current.style.width = `${rounded}%`;
+      if (textRef.current) textRef.current.textContent = `${rounded}%`;
+      setProgress(rounded);
     };
 
     const animate = () => {
-      if (progressRef.current < PROGRESS_CAP) {
-        progressRef.current += Math.random() * PROGRESS_MAX_INCREMENT + PROGRESS_MIN_INCREMENT;
-        progressRef.current = Math.min(progressRef.current, PROGRESS_CAP);
-        updateDisplay(progressRef.current);
+      if (progressVal.current < PROGRESS_CAP) {
+        progressVal.current += Math.random() * PROGRESS_MAX_INCREMENT + PROGRESS_MIN_INCREMENT;
+        progressVal.current = Math.min(progressVal.current, PROGRESS_CAP);
+        updateDisplay(progressVal.current);
         rafId = requestAnimationFrame(animate);
       }
     };
 
     rafId = requestAnimationFrame(animate);
 
-    const handleLoad = () => {
-      if (hasCompletedRef.current) return;
-      hasCompletedRef.current = true;
-
+    const finish = () => {
       cancelAnimationFrame(rafId);
-      progressRef.current = 100;
+      progressVal.current = 100;
       updateDisplay(100);
 
-      fadeTimerRef.current = setTimeout(() => {
-        if (mounted) setLoading(false);
-      }, FADE_DELAY);
+      const id1 = setTimeout(() => setVisible(false), 500);
+      cleanup.push(() => clearTimeout(id1));
+
+      const id2 = setTimeout(() => setVisible(false), 1500);
+      cleanup.push(() => clearTimeout(id2));
     };
 
     if (document.readyState === "complete") {
-      handleLoad();
+      finish();
     } else {
-      window.addEventListener("load", handleLoad);
+      const onLoad = () => finish();
+      window.addEventListener("load", onLoad, { once: true });
+      cleanup.push(() => window.removeEventListener("load", onLoad));
     }
 
-    const maxWait = setTimeout(() => {
-      handleLoad();
-    }, MAX_LOAD_WAIT);
+    const id3 = setTimeout(finish, 3000);
+    cleanup.push(() => clearTimeout(id3));
 
     return () => {
-      mounted = false;
       cancelAnimationFrame(rafId);
-      window.removeEventListener("load", handleLoad);
-      clearTimeout(maxWait);
-      if (fadeTimerRef.current) {
-        clearTimeout(fadeTimerRef.current);
-      }
+      cleanup.forEach((fn) => fn());
     };
   }, []);
 
-  if (!loading) return null;
+  if (!visible) return null;
 
   return (
     <motion.div
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
+      animate={{ opacity: visible ? 1 : 0 }}
       transition={{ duration: 0.5 }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-background"
-      aria-busy={loading}
-      aria-label="页面加载中"
+      aria-busy={visible}
+      aria-label={t.common.loading}
     >
       <div className="text-center">
         <motion.div
@@ -98,8 +85,8 @@ export default function LoadingScreen() {
           transition={{ duration: 0.5 }}
           className="mb-8"
         >
-          <h1 className="text-4xl font-bold text-white mb-2">NewHuman</h1>
-          <p className="text-primary text-sm tracking-widest">
+          <h1 className="text-4xl font-bold text-white mb-2">BinaryLoveLetter</h1>
+          <p className="text-primary text-sm">
             AI & CREATIVE TECHNOLOGIST
           </p>
         </motion.div>
@@ -110,7 +97,7 @@ export default function LoadingScreen() {
           aria-valuenow={progress}
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-label="加载进度"
+          aria-label={t.common.loadingProgress}
         >
           <div
             ref={barRef}

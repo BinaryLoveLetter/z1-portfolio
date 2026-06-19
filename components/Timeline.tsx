@@ -1,124 +1,75 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useSectionInView } from "@/hooks/useSectionInView";
-import { Calendar, MapPin, Trophy } from "lucide-react";
 import { experiences } from "@/data/experiences";
-import GlassCard from "./GlassCard";
 import SectionHeader from "./SectionHeader";
+import { useLocale } from "@/hooks/useLocale";
 
 export default function Timeline() {
+  const t = useLocale();
   const [ref, inView] = useSectionInView();
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-20 relative" aria-label="经历与教育">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative py-24 md:py-28" aria-label={t.timeline.ariaLabel}>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          title="经历与教育"
-          description="我的职业成长之路"
+          title={t.timeline.sectionTitle}
+          description={t.timeline.sectionDescription}
           inView={inView}
         />
 
-        <div className="relative">
-          <div className="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 h-full w-0.5 bg-white/5">
-            <motion.div
-              initial={{ height: 0 }}
-              animate={inView ? { height: "100%" } : { height: 0 }}
-              transition={{ duration: 2, ease: "easeOut" }}
-              className="w-full bg-gradient-to-b from-primary via-primary-dark to-transparent"
-            />
-          </div>
-
-          <div className="space-y-12" role="list">
-            {experiences.map((experience, index) => {
-              const isLeft = index % 2 === 0;
-
-              return (
-                <motion.div
-                  key={experience.title + experience.year}
-                  role="listitem"
-                  initial={{ opacity: 0, x: isLeft ? -50 : 50 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.8, delay: index * 0.2 }}
-                  className={`relative flex items-center ${
-                    isLeft ? "md:justify-start" : "md:justify-end"
-                  }`}
-                >
-                  <div className="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-background z-10 shadow-glow-sm" />
-
-                  <div
-                    className={`w-full pl-8 text-left md:w-5/12 ${
-                      isLeft ? "md:mr-auto md:pl-0 md:pr-0 md:text-right" : "md:ml-auto md:pl-0"
-                    }`}
-                  >
-                    <GlassCard className="p-6 hover:shadow-glow-xl">
-                      <div
-                        className={`flex items-center gap-2 mb-3 ${
-                          isLeft ? "md:justify-end" : ""
-                        }`}
-                      >
-                        <Calendar className="w-4 h-4 text-primary" />
-                        <span className="text-sm text-primary font-medium">
-                          {experience.year}
-                        </span>
-                      </div>
-
-                      <h3 className="text-xl font-semibold text-white mb-2">
-                        {experience.title}
-                      </h3>
-
-                      <div
-                        className={`flex items-center gap-2 mb-3 ${
-                          isLeft ? "md:justify-end" : ""
-                        }`}
-                      >
-                        <MapPin className="w-4 h-4 text-gray-400" />
-                        <span className="text-sm text-gray-400">
-                          {experience.company} · {experience.location}
-                        </span>
-                      </div>
-
-                      <p className="text-gray-300 mb-4 leading-relaxed">
-                        {experience.description}
-                      </p>
-
-                      {experience.achievements.length > 0 && (
-                        <div className="mb-4 space-y-1.5">
-                          {experience.achievements.map((achievement, i) => (
-                            <div
-                              key={i}
-                              className={`flex items-start gap-2 text-sm ${
-                                isLeft ? "md:flex-row-reverse md:text-right" : ""
-                              }`}
-                            >
-                              <Trophy className="w-3.5 h-3.5 text-primary/70 flex-shrink-0 mt-0.5" />
-                              <span className="text-primary/80">{achievement}</span>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-
-                      <div
-                        className={`flex flex-wrap gap-2 ${
-                          isLeft ? "md:justify-end" : ""
-                        }`}
-                      >
-                        {experience.skills.map((skill) => (
-                          <span
-                            key={skill}
-                            className="px-3 py-1 bg-primary/10 text-primary text-sm rounded-md border border-primary/20"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </GlassCard>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
+        <motion.div
+          ref={ref}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+          }
+          className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.035] shadow-glow-md"
+          role="list"
+        >
+          {experiences.map((experience) => (
+            <article
+              key={experience.title + experience.year}
+              role="listitem"
+              className="grid gap-5 border-b border-white/10 px-5 py-7 last:border-b-0 md:grid-cols-[0.22fr_0.38fr_1fr]"
+            >
+              <time className="text-sm text-stone-400/70">{experience.year}</time>
+              <div>
+                <h3 className="text-lg font-semibold text-foreground">{experience.title}</h3>
+                <p className="mt-1 text-sm text-stone-400/70">
+                  {experience.company} · {experience.location}
+                </p>
+              </div>
+              <div>
+                <p className="text-sm leading-7 text-stone-300/80">{experience.description}</p>
+                {experience.achievements.length > 0 && (
+                  <ul className="mt-4 list-disc space-y-2 pl-4 marker:text-primary/70">
+                    {experience.achievements.map((achievement) => (
+                      <li key={achievement} className="text-sm leading-6 text-stone-300/75">
+                        {achievement}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {experience.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-full border border-white/10 bg-white/[0.035] px-2.5 py-1 text-xs text-stone-300/75"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

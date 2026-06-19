@@ -5,20 +5,22 @@ import { useSectionInView } from "@/hooks/useSectionInView";
 import { Quote, Star, User } from "lucide-react";
 import SectionHeader from "../SectionHeader";
 import { Testimonial } from "@/data/types";
+import { useLocale } from "@/hooks/useLocale";
 
 interface TestimonialsClientProps {
   testimonials: Testimonial[];
 }
 
 export default function TestimonialsClient({ testimonials }: TestimonialsClientProps) {
+  const t = useLocale();
   const [ref, inView] = useSectionInView();
 
   return (
-    <section className="py-20 relative" aria-label="用户评价">
+    <section className="py-20 relative" aria-label={t.testimonials.ariaLabel}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          title="用户评价"
-          description="来自项目用户的真实反馈"
+          title={t.testimonials.sectionTitle}
+          description={t.testimonials.sectionDescription}
           inView={inView}
         />
 
@@ -44,7 +46,7 @@ export default function TestimonialsClient({ testimonials }: TestimonialsClientP
               <div
                 className="flex items-center gap-1 mb-4"
                 role="img"
-                aria-label={`${testimonial.rating} 星评分`}
+                aria-label={`${testimonial.rating} ${t.testimonials.starRating}`}
               >
                 {[...Array(5)].map((_, i) => (
                   <Star
