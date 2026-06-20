@@ -26,7 +26,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative overflow-hidden border-b border-white/10 pt-4 sm:pt-8 md:pt-10"
+      className="relative overflow-hidden border-b border-white/10 pt-16 sm:pt-20 md:pt-24 lg:pt-20"
       aria-label={t.hero.ariaLabel}
     >
       <div

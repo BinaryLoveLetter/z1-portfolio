@@ -1,18 +1,19 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { siteConfig } from "@/data/site";
 import zhCN from "@/locales/zh-CN";
 
 export default function NotFound() {
   const t = zhCN;
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-transparent px-4 py-16 text-foreground">
+    <main className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden bg-transparent px-4 py-16 text-foreground">
       <div className="absolute inset-x-0 top-24 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
       <section className="w-full max-w-3xl rounded-[2rem] border border-white/10 bg-white/[0.035] p-2 shadow-glow-lg">
         <div className="rounded-[1.55rem] border border-white/[0.07] bg-card px-6 py-10 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] sm:px-10 sm:py-14">
           <div className="mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-full border border-primary/20 bg-primary/10 text-2xl font-semibold text-primary shadow-glow-sm">
             404
           </div>
-          <p className="mb-3 text-sm font-medium text-primary">BinaryLoveLetter</p>
+          <p className="mb-3 text-sm font-medium text-primary">{siteConfig.name}</p>
           <h1 className="text-balance font-display text-4xl font-extrabold leading-tight text-foreground sm:text-5xl">
             {t.notFound.title}
           </h1>
@@ -26,7 +27,7 @@ export default function NotFound() {
             >
               {t.notFound.backHome}
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-background/10 transition-transform duration-500 group-hover:translate-x-0.5">
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </Link>
             <Link

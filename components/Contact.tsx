@@ -11,6 +11,7 @@ import { useLocale } from "@/hooks/useLocale";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const NAME_MAX = 50;
+const EMAIL_MAX = 254;
 const MESSAGE_MAX = 2000;
 const FIELD_IDS = {
   form: "contact-form",
@@ -49,22 +50,27 @@ export default function Contact() {
 
   const validateForm = useCallback((): boolean => {
     const errors: FormErrors = {};
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
 
-    if (!formData.name.trim()) {
+    if (!trimmedName) {
       errors.name = t.contact.nameRequired;
-    } else if (formData.name.length > NAME_MAX) {
+    } else if (trimmedName.length > NAME_MAX) {
       errors.name = t.contact.nameTooLong;
     }
 
-    if (!formData.email.trim()) {
+    if (!trimmedEmail) {
       errors.email = t.contact.emailRequired;
-    } else if (!EMAIL_REGEX.test(formData.email)) {
+    } else if (trimmedEmail.length > EMAIL_MAX) {
+      errors.email = t.contact.emailTooLong;
+    } else if (!EMAIL_REGEX.test(trimmedEmail)) {
       errors.email = t.contact.emailInvalid;
     }
 
-    if (!formData.message.trim()) {
+    if (!trimmedMessage) {
       errors.message = t.contact.messageRequired;
-    } else if (formData.message.length > MESSAGE_MAX) {
+    } else if (trimmedMessage.length > MESSAGE_MAX) {
       errors.message = t.contact.messageTooLong;
     }
 
@@ -287,6 +293,7 @@ export default function Contact() {
                     autoCorrect="off"
                     enterKeyHint="next"
                     inputMode="email"
+                    maxLength={EMAIL_MAX}
                     spellCheck={false}
                     className={`mt-1.5 min-h-12 w-full rounded-2xl border bg-background/50 px-3.5 py-2.5 text-base text-foreground placeholder:text-stone-500 transition-all duration-300 focus:border-primary focus:bg-background/70 focus:outline-none md:mt-2 md:px-4 md:py-3 md:text-sm ${
                       formErrors.email ? "border-red-400/70" : "border-white/10"
@@ -304,7 +311,7 @@ export default function Contact() {
               <label className="mt-3.5 block md:mt-5" htmlFor={FIELD_IDS.message}>
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-sm font-medium text-stone-300/80">{t.contact.messageLabel}</span>
-                  <span id={FIELD_IDS.messageCounter} className="text-xs text-stone-500" aria-live="polite">
+                  <span id={FIELD_IDS.messageCounter} className="text-xs text-stone-500">
                     {formData.message.length}/{MESSAGE_MAX}
                   </span>
                 </div>
@@ -361,6 +368,7 @@ export default function Contact() {
                   }
                   role={submitStatus === "error" ? "alert" : "status"}
                   aria-live={submitStatus === "error" ? "assertive" : "polite"}
+                  aria-atomic="true"
                 >
                   {submitMessage}
                 </p>

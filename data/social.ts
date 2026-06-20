@@ -5,12 +5,10 @@ export const socialLinks: SocialLink[] = [
   {
     name: "GitHub",
     href: siteConfig.github,
-    color: "hover:text-white",
   },
   {
     name: "Email",
     href: `mailto:${siteConfig.email}`,
-    color: "hover:text-primary",
   },
 ];
 

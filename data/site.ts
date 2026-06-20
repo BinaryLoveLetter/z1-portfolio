@@ -1,9 +1,41 @@
+const DEFAULT_SITE_URL = "https://lzq0325.icu";
+
+export function normalizeSiteUrl(url: string | undefined) {
+  const rawUrl = (url || DEFAULT_SITE_URL).trim();
+
+  try {
+    const parsedUrl = new URL(rawUrl);
+    if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
+      return DEFAULT_SITE_URL;
+    }
+
+    const pathname =
+      parsedUrl.pathname === "/" ? "" : parsedUrl.pathname.replace(/\/+$/, "");
+
+    return `${parsedUrl.origin}${pathname}`;
+  } catch {
+    return DEFAULT_SITE_URL;
+  }
+}
+
 export const siteConfig = {
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://lzq0325.icu",
+  url: normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   name: "BinaryLoveLetter",
   title: "BinaryLoveLetter - 个人网站",
   description:
     "个人项目中心，集中展示 AI Agent、Web 平台、桌面工具、写作工具、知识库和多项目集成方案。",
+  keywords: [
+    "AICG",
+    "AI Agent",
+    "Web 开发",
+    "桌面应用",
+    "项目中心",
+    "React",
+    "Next.js",
+    "Electron",
+    "FastAPI",
+    "个人网站",
+  ],
   github: "https://github.com/BinaryLoveLetter",
   email: "zhaoqunliu5@gmail.com",
 } as const;

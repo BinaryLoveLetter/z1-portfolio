@@ -31,11 +31,24 @@ describe('allProjects', () => {
     });
   });
 
-  it('每个项目有 links.detail', () => {
+  it('项目 slug 不重复', () => {
+    const slugs = allProjects.map((project) => project.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it('每个项目的详情链接和 slug 一致', () => {
     allProjects.forEach((project) => {
-      expect(project.links.detail).toBeDefined();
-      expect(project.links.detail).toContain('/apps/');
+      expect(project.links.detail).toBe(`/apps/${project.slug}`);
     });
+  });
+
+  it('未上线项目有候补联系入口', () => {
+    allProjects
+      .filter((project) => !project.links.live)
+      .forEach((project) => {
+        expect(project.links.waitlist).toBeDefined();
+        expect(project.links.waitlist).toMatch(/^#[a-z0-9-]+$/);
+      });
   });
 });
 

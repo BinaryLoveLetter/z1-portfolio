@@ -27,7 +27,7 @@ export default function Footer() {
               href="/"
               className="inline-flex min-h-11 items-center rounded-full font-display text-base font-semibold text-foreground transition-colors hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background active:scale-[0.98] md:min-h-0"
             >
-              BinaryLoveLetter
+              {siteConfig.name}
             </a>
             <p className="mt-3 max-w-xl text-sm leading-6 text-stone-300/70 md:mt-4 md:leading-7">
               {siteConfig.description}
@@ -88,7 +88,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-1.5 pt-4 text-[13px] leading-5 text-stone-400/70 md:flex-row md:items-center md:justify-between md:gap-3 md:pt-6 md:text-sm md:leading-6">
-          <p>© {currentYear} {t.footer.copyright}</p>
+          <p>© {currentYear} {siteConfig.name}. {t.footer.copyright}</p>
           <p>{t.footer.using}</p>
         </div>
       </div>

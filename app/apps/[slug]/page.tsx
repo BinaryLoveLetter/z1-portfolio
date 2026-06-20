@@ -17,6 +17,8 @@ import SmartLink from "@/components/SmartLink";
 import BackToTop from "@/components/BackToTop";
 import zhCN from "@/locales/zh-CN";
 
+const DEFAULT_CONTACT_FORM_HREF = "/#contact-form";
+
 export function generateStaticParams() {
   return allProjects.map((project) => ({ slug: project.slug }));
 }
@@ -63,6 +65,12 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   };
 }
 
+function getHomeScopedHref(href: string | undefined) {
+  if (!href) return DEFAULT_CONTACT_FORM_HREF;
+
+  return href.startsWith("#") ? `/${href}` : href;
+}
+
 export default function ProjectDetailPage({
   params,
 }: {
@@ -76,6 +84,7 @@ export default function ProjectDetailPage({
 
   const t = zhCN;
   const hasLiveDemo = Boolean(project.links.live);
+  const waitlistHref = getHomeScopedHref(project.links.waitlist);
   const liveDemoAriaLabel = project.links.live?.startsWith("http")
     ? `${project.title}，${t.projectDetail.liveDemo}（${t.common.externalAriaSuffix}）`
     : `${project.title}，${t.projectDetail.liveDemo}`;
@@ -87,11 +96,11 @@ export default function ProjectDetailPage({
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-background focus:shadow-glow-md focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-background focus:shadow-glow-md focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
       >
         {t.common.skipToContent}
       </a>
-      <main id="main-content" tabIndex={-1} className="min-h-screen bg-transparent text-foreground focus:outline-none">
+      <main id="main-content" tabIndex={-1} className="min-h-[100dvh] bg-transparent text-foreground focus:outline-none">
       <nav
         className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 sm:px-6"
         role="navigation"
@@ -103,7 +112,7 @@ export default function ProjectDetailPage({
               href="/"
               className="inline-flex min-h-11 items-center rounded-full px-2 py-1 font-display text-sm font-semibold text-foreground transition-colors duration-300 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background sm:text-base md:min-h-10"
             >
-              BinaryLoveLetter
+              {siteConfig.name}
             </Link>
             <div className="flex items-center gap-2">
               <Link
@@ -113,7 +122,7 @@ export default function ProjectDetailPage({
                 {t.projectDetail.projectCenter}
               </Link>
               <Link
-                href="/#contact-form"
+                href={DEFAULT_CONTACT_FORM_HREF}
                 className="inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary transition-all duration-300 hover:border-primary/50 hover:bg-primary/20 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background md:min-h-10"
               >
                 <Mail className="w-4 h-4" aria-hidden="true" />
@@ -184,7 +193,7 @@ export default function ProjectDetailPage({
                   </SmartLink>
                 ) : (
                   <Link
-                    href="/#contact-form"
+                    href={waitlistHref}
                     className="group inline-flex min-h-12 w-full items-center justify-between gap-3 rounded-full bg-primary py-2 pl-6 pr-2 text-sm font-semibold text-background shadow-glow-sm transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary-light focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background active:scale-[0.98] sm:w-auto sm:justify-center"
                   >
                     {t.projectDetail.applyBeta}

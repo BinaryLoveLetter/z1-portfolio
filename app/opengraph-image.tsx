@@ -122,7 +122,7 @@ export default function Image() {
                 >
                   B
                 </div>
-                <div style={{ fontSize: 24, fontWeight: 700 }}>BinaryLoveLetter</div>
+                <div style={{ fontSize: 24, fontWeight: 700 }}>{siteConfig.name}</div>
               </div>
               <div style={{ color: MUTED, fontSize: 22 }}>
                 {siteConfig.url.replace("https://", "")}

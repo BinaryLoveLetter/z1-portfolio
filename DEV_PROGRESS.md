@@ -24,7 +24,8 @@
 
 | 服务 | 配置文件 | 环境变量 | 状态 |
 |------|---------|---------|------|
-| 联系表单 | `.env.local` | `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` | ❌ 未配置（演示模式） |
+| 联系表单邮件发送 | `.env.local` | `RESEND_API_KEY` | ❌ 未配置（生产环境会返回邮件服务未配置） |
+| 联系表单自定义端点 | `.env.local` | `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` | 可选（默认使用 `/api/contact`） |
 | 站点 URL | `.env.local` | `NEXT_PUBLIC_SITE_URL` | ❌ 未配置（使用默认值） |
 
 ---
@@ -32,7 +33,8 @@
 ## 需手动操作事项
 > AI 无法执行、需要用户手动操作的事项。
 
-- [ ] 配置 `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` 环境变量以启用真实联系表单提交
+- [ ] 配置服务端 `RESEND_API_KEY` 环境变量以启用 `/api/contact` 邮件发送
+- [ ] 如需接入外部表单服务，再配置可选的 `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT`
 - [ ] 配置 `NEXT_PUBLIC_SITE_URL` 环境变量以覆盖默认域名
 - [ ] 将项目推送到 GitHub 以激活 CI/CD 流水线
 
@@ -42,10 +44,10 @@
 
 | # | 问题 | 严重度 | 状态 |
 |---|------|--------|------|
-| 1 | 联系表单无后端，演示模式 | 🟡 | 待配置 |
-| 2 | Testimonials 条件样式未使用 GlassCard | 🟢 | 保持原样 |
+| 1 | 联系表单邮件服务未配置 | 🟡 | 待配置 `RESEND_API_KEY` |
+| 2 | Testimonials / Achievements 旧展示链路与数据残留 | 🟢 | 已清理 |
 | 3 | 项目详情页较长（240行），可拆分子组件 | 🟢 | 待重构 |
-| 4 | i18n 仅完成 3 个示范组件，其余组件待替换 | 🟢 | 待扩展 |
+| 4 | 少量系统/API 文案仍未集中到 locale | 🟢 | 待扩展 |
 | 5 | 更多组件可做 SC/C 边界拆分（About/Skills/Projects/Timeline/Contact） | 🟢 | 待扩展 |
 
 ---
@@ -72,10 +74,81 @@
 - 技能年限改为稳定宽度的小型数值徽标，提升移动端两列布局的可读性
 - 时间线移动端经历内容补充轻量卡片容器，并为时间线区块补充锚点偏移
 
-**3. 本地验证**
+**3. 结构清理**
+- 删除未挂载 Testimonials / Achievements 展示链路遗留的数据文件和测试文件
+- 移除不再使用的 `Testimonial` / `Achievement` 类型，避免项目中心定位之外的旧口径继续留在数据层
+- 移除 `SocialLink.color` 旧样式字段，社交入口样式统一由组件自身控制
+- 移除联系表单测试文件未使用的 `vi` / `beforeEach` 导入
+- npm 包名从 `newhuman-portfolio` 统一为 `binary-love-letter`，避免本地脚本输出继续显示旧项目口径
+- 项目详情 loading 的屏幕阅读器文案接入 `zhCN.projectDetail.loading`
+- 项目区技术栈溢出和分类统计的 aria 文案接入 `zhCN.projects`
+- 联系 API 错误响应、开发日志和邮件正文标签接入 `zhCN.contactApi`
+- 首页 metadata keywords 迁入 `siteConfig.keywords`，layout 复用 `siteConfig.name` 生成作者和 JSON-LD 名称
+- i18n 技术债记录更新为“少量系统/API 文案待收口”，避免继续记录“仅完成 3 个示范组件”的旧状态
+
+**4. 隐私与后端体验**
+- 联系表单开发模式日志改为只记录字段长度，不再输出姓名、邮箱或留言正文片段
+- 联系表单邮件发送失败日志改为安全错误摘要，避免完整第三方异常对象进入日志，并对摘要消息做限长、邮箱和疑似密钥脱敏
+- 联系表单内存限流在检查前主动清理过期 IP 记录，减少长时间运行后的无用 Map 项
+- 联系表单限流 IP 获取补充 `cf-connecting-ip` 和 `x-real-ip` 回退，适配更多代理/CDN 环境
+- 联系表单配置文档改为默认 `/api/contact` + 服务端 `RESEND_API_KEY` 口径，避免继续记录“无后端”旧状态
+- 首屏顶部留白增加一档，避免固定导航压住开放合作状态标签，移动端标题不再贴顶
+- 移动端菜单遮罩和弹层底色加实，菜单打开时隐藏顶栏 toggle，避免出现两个关闭图标
+- 移动端菜单打开后的初始焦点改到弹层内部关闭按钮，先提供退出路径，再进入导航链接选择
+- 首页和项目详情页 skip link 聚焦层级提升到导航与顶部进度条之上，键盘进入页面时更容易发现“跳到主要内容”
+- 页面级容器从 `min-h-screen` 迁移到 `min-h-[100dvh]`，减少移动端浏览器地址栏变化导致的视口高度跳动
+- 联系表单提交状态补充 `aria-atomic`，并移除留言字数计数器的逐字 live 播报，降低屏幕阅读器输入噪音
+- 导航、页脚、项目详情导航、错误页、404 页、OG 图和联系邮件发件人展示名统一复用 `siteConfig.name`
+- 错误页开发日志改为安全错误摘要，避免直接输出完整 `Error` 对象，并复用邮箱和疑似密钥脱敏规则
+- 项目详情页“申请内测”按钮改为复用 `project.links.waitlist`，并将数据里的 hash-only 联系入口规范为首页联系表单链接
+- 项目列表未上线项目补充“申请内测”入口，复用 `project.links.waitlist`，让列表页和详情页的转化路径一致
+- `NEXT_PUBLIC_SITE_URL` 进入 `siteConfig.url` 前会统一裁剪尾部斜杠，避免 sitemap、robots 和 canonical 拼接出双斜杠 URL
+- `siteConfig.url` 只接受合法 `http/https` 绝对地址，非法协议、非法字符串、query 和 hash 会被剔除或回退默认域名
+- 项目数据测试补充 slug 唯一性和 `links.detail === /apps/{slug}` 约束，降低静态路由和 sitemap 隐性冲突风险
+- 错误页和 404 页的装饰图标补充 `aria-hidden`，避免屏幕阅读器重复播报无语义图标
+- 联系表单和联系 API 显式限制邮箱地址最长 254 个字符，前端错误文案、输入上限和后端校验保持一致
+- 联系表单和联系 API 的邮箱、姓名、留言校验改为基于首尾空格裁剪后的值，避免复制内容时带空格被误判
+
+**5. 本地验证**
 - `npm run lint` 通过
 - `npm run typecheck` 通过
-- `npm run test -- --run` 通过，7 个测试文件 / 28 个用例
+- `npm run test -- --run` 通过，5 个测试文件 / 23 个用例
+- `rg` 验证页面、组件和数据层已无 `testimonials` / `Testimonial`、未挂载 `achievements` / `Achievement` 引用残留
+- `rg` 验证 `SocialLink.color` 已无引用残留
+- `rg` 验证联系表单测试文件已无未使用的 `vi` / `beforeEach` 导入
+- `rg` 验证业务代码和包元数据已无 `newhuman-portfolio`、`BinaryLoveLetter's Blog` 和错误品牌拼写残留
+- `rg` 验证项目详情 loading 已无硬编码“项目详情加载中”
+- `rg` 验证项目区技术栈溢出和分类统计 aria 文案已改为 locale 组合
+- `rg` 验证联系 API 路由已无硬编码中文响应和邮件正文文案
+- `rg` 验证 `app/layout.tsx` 已无硬编码中文 keywords 和 `BinaryLoveLetter` 作者名
+- `rg` 验证 `DEV_PROGRESS.md` 已无过时 i18n 示例组件状态
+- `rg` 验证联系接口开发日志已无“消息内容”和留言正文截断输出
+- `rg` 验证联系接口邮件发送失败日志不再直接输出完整 `error` 对象，并存在 `[redacted-email]` / `[redacted-secret]` 脱敏规则
+- `rg` 验证联系接口限流检查会调用 `pruneExpiredRateLimitEntries`
+- `rg` 验证联系接口 IP 识别包含 `x-forwarded-for`、`cf-connecting-ip` 和 `x-real-ip`
+- `rg` 验证 `DEV_PROGRESS.md` 已无联系表单旧后端状态和旧公开端点启用口径
+- Playwright 验证 390px 移动端菜单展开稳定态、内部关闭、点击项目中心后关闭菜单并滚动到 `#projects`
+- Playwright 验证 390px 移动端菜单打开后焦点落在内部关闭按钮，Escape 可关闭并回到菜单 toggle
+- Playwright 验证首页和项目详情页首个 Tab 会显示 skip link，层级高于导航，Enter 后焦点进入 `main#main-content`
+- Playwright 验证 390px 移动端首屏和 1440px 桌面首屏无导航压住状态标签、无控制台错误
+- Playwright 验证 390px 首页和项目详情页主容器 `min-height` 计算为视口高度、无横向溢出且无控制台错误
+- `rg` 验证 `app` / `components` 已无 `min-h-screen` 残留
+- Playwright 验证联系表单空提交会聚焦姓名字段并设置 `aria-invalid` / `aria-describedby`，补齐姓名后再次提交会聚焦邮箱字段
+- Playwright 验证留言字数计数器无 `aria-live`，提交状态节点存在 `role="status"` / `aria-live="polite"` / `aria-atomic="true"`
+- `rg` 验证 `app` / `components` 已无直接硬编码 `BinaryLoveLetter` 展示名
+- Playwright 验证首页导航、页脚、项目详情导航仍显示 BinaryLoveLetter，OG 图接口返回 `image/png`，且 390px 下无横向溢出和控制台错误
+- `rg` 验证错误页已无 `console.error(error)` 直接输出，并存在 `[redacted-email]` / `[redacted-secret]` 脱敏规则
+- Playwright 验证开发中项目详情页“申请内测” href 为 `/#contact-form`，点击后回到首页联系表单，无横向溢出和控制台错误
+- `vitest` 覆盖未上线项目必须存在 `links.waitlist`，且 waitlist 为 hash-only 联系入口
+- Playwright 验证项目列表“开发中项目”筛选下有 4 个“申请内测”入口，点击后跳转到 `#contact-form`，移动端按钮无挤压、无横向溢出和控制台错误
+- `vitest` 覆盖 `normalizeSiteUrl` 对尾部斜杠、空值和带空格 URL 的处理
+- `vitest` 覆盖 `normalizeSiteUrl` 对非法 URL、非 http/https 协议、query 和 hash 的处理
+- `vitest` 覆盖项目 slug 不重复，且每个项目详情链接与 slug 精确一致
+- 本地生产服务请求 `robots.txt` / `sitemap.xml` 均返回 200，并显式验证输出中无 `https://...//` 双斜杠 URL
+- `rg` 验证直接渲染的 lucide 装饰图标均有 `aria-hidden`，`iconMap` 图标通过统一 props 隐藏
+- `vitest` 覆盖联系 API 拒绝超过 254 字符的邮箱地址，`rg` 验证前端 `maxLength`、前端错误文案和后端校验共用 254 上限
+- Playwright 验证生产页面联系表单邮箱输入 `maxlength=254`、`type=email`、`aria-required=true`，且 390px 下无横向溢出和控制台错误
+- `vitest` 覆盖带首尾空格的邮箱、姓名和留言会被接受并裁剪，`rg` 验证前端和后端均使用裁剪后的字段做长度和格式校验
 - Playwright 验证移动端导航、锚点偏移、项目区块和技能区块在 390px / 1440px 下无横向溢出
 - Playwright 验证回到顶部按钮初始隐藏、中段显示、输入框聚焦隐藏、点击后回顶并隐藏
 - Playwright 验证项目详情页在 390px / 1440px 下无横向溢出，主 CTA 可见且高度达标
@@ -88,7 +161,7 @@
 - Playwright 验证首页 canonical、OG/Twitter 分享图和 application-name 存在，项目详情页 canonical 指向对应项目地址
 - Playwright 验证项目详情页 `og:site_name` 为 BinaryLoveLetter，`og:locale` 为 zh_CN，项目分享图存在
 
-**4. 截图产物**
+**6. 截图产物**
 - `C:/pg-temp/z1-project-summary-mobile.png`
 - `C:/pg-temp/z1-project-summary-desktop.png`
 - `C:/pg-temp/z1-skills-badges-mobile.png`
@@ -107,6 +180,9 @@
 - `C:/pg-temp/z1-nav-breakpoint-1024.png`
 - `C:/pg-temp/z1-nav-breakpoint-1100.png`
 - `C:/pg-temp/z1-nav-breakpoint-1280.png`
+- `C:/pg-temp/z1-mobile-menu-focus.png`
+- `C:/pg-temp/z1-skip-link-home.png`
+- `C:/pg-temp/z1-skip-link-detail.png`
 
 ### 2026-05-27 — M2: 工程化体系搭建
 

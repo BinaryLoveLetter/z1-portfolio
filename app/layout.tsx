@@ -18,20 +18,9 @@ export const metadata: Metadata = {
   title: siteConfig.title,
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  keywords: [
-    "AICG",
-    "AI Agent",
-    "Web 开发",
-    "桌面应用",
-    "项目中心",
-    "React",
-    "Next.js",
-    "Electron",
-    "FastAPI",
-    "个人网站",
-  ],
-  authors: [{ name: "BinaryLoveLetter" }],
-  creator: "BinaryLoveLetter",
+  keywords: [...siteConfig.keywords],
+  authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",
@@ -79,7 +68,7 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "BinaryLoveLetter",
+    name: siteConfig.name,
     url: siteUrl,
     jobTitle: "AI Product Builder",
     knowsAbout: [

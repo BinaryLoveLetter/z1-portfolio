@@ -33,6 +33,9 @@ const ProjectRow = forwardRef<HTMLElement, ProjectRowProps>(function ProjectRow(
   const liveDemoAriaLabel = project.links.live?.startsWith("http")
     ? `${project.title}，${t.projects.liveDemo}（${t.common.externalAriaSuffix}）`
     : `${project.title}，${t.projects.liveDemo}`;
+  const waitlistAriaLabel = project.links.waitlist?.startsWith("http")
+    ? `${project.title}，${t.projects.applyBeta}（${t.common.externalAriaSuffix}）`
+    : `${project.title}，${t.projects.applyBeta}`;
 
   return (
     <motion.article
@@ -100,7 +103,7 @@ const ProjectRow = forwardRef<HTMLElement, ProjectRowProps>(function ProjectRow(
           {project.tech.length > 3 && (
             <span
               className="rounded-full border border-white/10 bg-white/[0.025] px-2 py-0.5 text-xs text-stone-400/80 md:hidden"
-              aria-label={`还有 ${project.tech.length - 3} 项技术栈`}
+              aria-label={`${t.projects.moreTechStackPrefix}${project.tech.length - 3}${t.projects.moreTechStackSuffix}`}
             >
               +{project.tech.length - 3}
             </span>
@@ -124,6 +127,16 @@ const ProjectRow = forwardRef<HTMLElement, ProjectRowProps>(function ProjectRow(
           >
             {t.projects.liveDemo}
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </SmartLink>
+        )}
+        {!project.links.live && project.links.waitlist && (
+          <SmartLink
+            href={project.links.waitlist}
+            className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full border border-white/10 bg-white/[0.035] px-3 text-[13px] text-stone-300/85 transition-all duration-300 hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background active:scale-[0.98] md:min-h-0 md:flex-none md:border-0 md:bg-transparent md:px-0 md:text-sm md:text-stone-300/75"
+            ariaLabel={waitlistAriaLabel}
+          >
+            {t.projects.applyBeta}
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </SmartLink>
         )}
       </div>
@@ -199,7 +212,7 @@ export default function Projects() {
                     <div
                       key={cat.key}
                       className="min-w-0 rounded-[1rem] border border-white/[0.07] bg-white/[0.035] p-2 md:rounded-2xl md:p-4"
-                      aria-label={`${cat.label}，${cat.projects.length} 个项目`}
+                      aria-label={`${cat.label}，${cat.projects.length}${t.projects.categoryCountSuffix}`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="tabular-nums text-lg font-semibold leading-6 text-foreground md:text-2xl md:leading-8">

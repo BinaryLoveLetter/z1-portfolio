@@ -1,7 +1,11 @@
+import zhCN from "@/locales/zh-CN";
+
 export default function Loading() {
+  const t = zhCN;
+
   return (
     <main
-      className="min-h-screen bg-transparent text-foreground"
+      className="min-h-[100dvh] bg-transparent text-foreground"
       aria-busy="true"
       aria-labelledby="project-detail-loading"
     >
@@ -29,7 +33,7 @@ export default function Loading() {
             aria-live="polite"
             aria-atomic="true"
           >
-            项目详情加载中
+            {t.projectDetail.loading}
           </p>
 
           <div className="animate-pulse motion-reduce:animate-none" aria-hidden="true">

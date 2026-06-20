@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect } from "vitest";
 
 function sanitize(input: string, maxLength: number): string {
   return input
@@ -17,20 +17,39 @@ function sanitize(input: string, maxLength: number): string {
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const NAME_MAX = 50;
+const EMAIL_MAX = 254;
+const MESSAGE_MAX = 2000;
 
 function validateBody(body: unknown) {
   if (!body || typeof body !== "object") return null;
 
   const { name, email, message } = body as Record<string, unknown>;
+  const trimmedName = typeof name === "string" ? name.trim() : "";
+  const trimmedEmail = typeof email === "string" ? email.trim() : "";
+  const trimmedMessage = typeof message === "string" ? message.trim() : "";
 
-  if (typeof name !== "string" || !name.trim() || name.length > 50) return null;
-  if (typeof email !== "string" || !EMAIL_REGEX.test(email)) return null;
-  if (typeof message !== "string" || !message.trim() || message.length > 2000) return null;
+  if (typeof name !== "string" || !trimmedName || trimmedName.length > NAME_MAX) return null;
+  if (
+    typeof email !== "string" ||
+    !trimmedEmail ||
+    trimmedEmail.length > EMAIL_MAX ||
+    !EMAIL_REGEX.test(trimmedEmail)
+  ) {
+    return null;
+  }
+  if (
+    typeof message !== "string" ||
+    !trimmedMessage ||
+    trimmedMessage.length > MESSAGE_MAX
+  ) {
+    return null;
+  }
 
   return {
-    name: sanitize(name, 50),
-    email: sanitize(email, 254),
-    message: sanitize(message, 2000),
+    name: sanitize(trimmedName, NAME_MAX),
+    email: sanitize(trimmedEmail, EMAIL_MAX),
+    message: sanitize(trimmedMessage, MESSAGE_MAX),
   };
 }
 
@@ -45,6 +64,30 @@ describe("Contact API validation", () => {
       name: "Test User",
       email: "test@example.com",
       message: "Hello, this is a test message.",
+    });
+  });
+
+  it("accepts and trims email with surrounding spaces", () => {
+    const result = validateBody({
+      name: "Test User",
+      email: "  test@example.com  ",
+      message: "Hello.",
+    });
+
+    expect(result?.email).toBe("test@example.com");
+  });
+
+  it("accepts and trims name and message with surrounding spaces", () => {
+    const result = validateBody({
+      name: "  Test User  ",
+      email: "test@example.com",
+      message: "  Hello.  ",
+    });
+
+    expect(result).toEqual({
+      name: "Test User",
+      email: "test@example.com",
+      message: "Hello.",
     });
   });
 
@@ -71,6 +114,9 @@ describe("Contact API validation", () => {
     ).toBeNull();
     expect(
       validateBody({ name: "A", email: "a@b.com", message: "M".repeat(2001) })
+    ).toBeNull();
+    expect(
+      validateBody({ name: "A", email: `${"a".repeat(245)}@example.com`, message: "M" })
     ).toBeNull();
   });
 

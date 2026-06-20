@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronRight, Menu, X } from "lucide-react";
+import { siteConfig } from "@/data/site";
 import { useLocale } from "@/hooks/useLocale";
 
 const SCROLL_THRESHOLD = 20;
@@ -33,6 +34,7 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const scrolledRef = useRef(false);
 
   const closeMenu = (restoreFocus = true) => {
@@ -128,8 +130,7 @@ export default function Navbar() {
 
   useEffect(() => {
     if (isOpen) {
-      const firstLink = menuRef.current?.querySelector<HTMLAnchorElement>("a");
-      firstLink?.focus();
+      closeButtonRef.current?.focus();
 
       const handleKeyDown = (e: KeyboardEvent) => {
         if (e.key === "Escape") {
@@ -213,7 +214,7 @@ export default function Navbar() {
               href="/"
               className="inline-flex min-h-11 items-center rounded-full px-2 font-display text-sm font-semibold text-foreground transition-colors duration-300 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background sm:text-base md:min-h-0 md:py-1"
             >
-              BinaryLoveLetter
+              {siteConfig.name}
             </a>
           </motion.div>
 
@@ -280,11 +281,13 @@ export default function Navbar() {
               type="button"
               ref={toggleRef}
               onClick={() => setIsOpen(!isOpen)}
+              tabIndex={isOpen ? -1 : undefined}
+              aria-hidden={isOpen ? true : undefined}
               className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-primary/30 hover:text-primary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-background focus:ring-primary active:scale-95 ${
                 isOpen
                   ? "border-primary/35 bg-primary/10 text-primary shadow-glow-sm"
                   : "border-white/10 bg-white/[0.035] text-stone-300"
-              }`}
+              } ${isOpen ? "pointer-events-none opacity-0" : ""}`}
               aria-expanded={isOpen}
               aria-controls={MOBILE_MENU_ID}
               aria-haspopup="dialog"
@@ -311,8 +314,8 @@ export default function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.2 }}
-              className="pointer-events-auto fixed inset-0 z-10 bg-background/70 backdrop-blur-md lg:hidden"
-                onClick={() => closeMenu()}
+              className="pointer-events-auto fixed inset-0 z-10 bg-background/82 backdrop-blur-xl lg:hidden"
+              onClick={() => closeMenu()}
             />
 
             <motion.div
@@ -323,18 +326,19 @@ export default function Navbar() {
               transition={
                 prefersReducedMotion ? { duration: 0 } : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }
               }
-              className="pointer-events-auto relative z-20 mx-auto mt-1 w-[calc(100%-1rem)] max-h-[calc(100dvh-4.2rem)] overflow-y-auto rounded-[1.45rem] border border-white/[0.15] bg-[linear-gradient(180deg,rgba(16,23,21,0.99),rgba(8,10,8,0.99))] p-2.5 shadow-[0_24px_68px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl lg:hidden"
+              className="pointer-events-auto relative z-20 mx-auto mt-2 w-[calc(100%-1rem)] max-h-[calc(100dvh-4.4rem)] overflow-y-auto rounded-[1.45rem] border border-white/[0.16] bg-[linear-gradient(180deg,rgba(16,23,21,1),rgba(8,10,8,1))] p-2.5 shadow-[0_24px_68px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl lg:hidden"
               id={MOBILE_MENU_ID}
               role="dialog"
               aria-modal="true"
               aria-labelledby={MOBILE_MENU_TITLE_ID}
             >
               <div className="flex items-center justify-between px-3 pb-2 pt-1">
-                <p id={MOBILE_MENU_TITLE_ID} className="text-xs font-medium text-stone-300/70">
+                <p id={MOBILE_MENU_TITLE_ID} className="text-xs font-medium text-stone-200/75">
                   {t.nav.mobileMenuLabel}
                 </p>
                 <button
                   type="button"
+                  ref={closeButtonRef}
                   onClick={() => {
                     closeMenu();
                   }}

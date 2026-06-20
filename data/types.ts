@@ -60,7 +60,6 @@ export interface SkillItem {
 export interface SocialLink {
   name: string;
   href: string;
-  color: string;
 }
 
 export interface Experience {
@@ -71,22 +70,6 @@ export interface Experience {
   description: string;
   achievements: string[];
   skills: string[];
-}
-
-export interface Achievement {
-  title: string;
-  description: string;
-  year: string;
-  icon: string;
-}
-
-export interface Testimonial {
-  name: string;
-  role: string;
-  company: string;
-  avatar?: string;
-  content: string;
-  rating: number;
 }
 
 export interface StatData {
