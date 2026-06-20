@@ -1,9 +1,9 @@
-# Z1 个人网站 - 开发进度
+# BinaryLoveLetter 个人网站 - 开发进度
 
 ## 项目信息
 - **技术栈**: Next.js 14.2.30 + Tailwind CSS + Framer Motion + TypeScript + Vitest
 - **开始日期**: 2026-05-27
-- **最后更新**: 2026-05-27
+- **最后更新**: 2026-06-21
 
 ## 里程碑
 
@@ -51,6 +51,62 @@
 ---
 
 ## 变更日志
+
+### 2026-06-21 — 托管打磨：导航、首屏与项目索引
+
+**1. 首屏与导航体验**
+- 收紧 Hero 首屏上边距、按钮间距和统计区间距，让首屏内容更快进入视野
+- 移动端导航补充焦点回填、Escape 关闭、遮罩关闭和滚动锁定验证
+- 为主要锚点区块补充 `scroll-mt`，避免固定导航遮挡跳转后的标题
+- 回到顶部按钮触发阈值提前到页面中段，保留联系区和表单输入时的隐藏逻辑
+- 项目详情页主 CTA 增加稳定最小高度，文档 CTA 补齐图标反馈
+- 页脚邮箱入口升级为带图标的联系胶囊，增强页面末端的行动入口
+- 页脚导航补齐“经历与教育”入口，复用时间线锚点形成完整站内跳转
+- 主导航补齐“经历与教育”入口，桌面导航和移动菜单都可直接跳转到时间线
+- 首页 metadata 补齐 canonical、applicationName 和站点级 OG/Twitter 分享图，项目详情页补齐 canonical
+- 项目详情页 OpenGraph 补齐 `siteName` 和 `locale`，让分享卡片站点归属与首页一致
+
+**2. 项目与技能区可扫性**
+- 项目分类统计卡补充等宽数字、桌面端状态徽标和可访问名称
+- 项目列表移动端改为更紧凑的卡片式阅读结构，保留桌面端表格化扫描体验
+- 技能年限改为稳定宽度的小型数值徽标，提升移动端两列布局的可读性
+- 时间线移动端经历内容补充轻量卡片容器，并为时间线区块补充锚点偏移
+
+**3. 本地验证**
+- `npm run lint` 通过
+- `npm run typecheck` 通过
+- `npm run test -- --run` 通过，7 个测试文件 / 28 个用例
+- Playwright 验证移动端导航、锚点偏移、项目区块和技能区块在 390px / 1440px 下无横向溢出
+- Playwright 验证回到顶部按钮初始隐藏、中段显示、输入框聚焦隐藏、点击后回顶并隐藏
+- Playwright 验证项目详情页在 390px / 1440px 下无横向溢出，主 CTA 可见且高度达标
+- Playwright 验证页脚联系方式在 390px / 1440px 下无横向溢出，邮箱入口可见且高度达标
+- Playwright 验证时间线在 390px / 1440px 下无横向溢出，4 条经历正常渲染，锚点偏移生效
+- Playwright 验证页脚“经历与教育”链接在 390px / 1440px 下存在并可跳转到 `#timeline`
+- Playwright 验证主导航“经历与教育”在 1440px 下无溢出，移动菜单含 5 个入口并可跳转到 `#timeline`
+- Playwright 验证主导航在 1024px / 1100px / 1280px 窄桌面断点下无横向溢出，联系入口保持可见
+- `npm run build` 通过，生产构建生成 18 个静态页面，首页 First Load JS 为 162 kB，项目详情页为 142 kB
+- Playwright 验证首页 canonical、OG/Twitter 分享图和 application-name 存在，项目详情页 canonical 指向对应项目地址
+- Playwright 验证项目详情页 `og:site_name` 为 BinaryLoveLetter，`og:locale` 为 zh_CN，项目分享图存在
+
+**4. 截图产物**
+- `C:/pg-temp/z1-project-summary-mobile.png`
+- `C:/pg-temp/z1-project-summary-desktop.png`
+- `C:/pg-temp/z1-skills-badges-mobile.png`
+- `C:/pg-temp/z1-skills-badges-desktop.png`
+- `C:/pg-temp/z1-back-to-top-visible-mobile.png`
+- `C:/pg-temp/z1-detail-cta-mobile.png`
+- `C:/pg-temp/z1-detail-cta-desktop.png`
+- `C:/pg-temp/z1-footer-contact-mobile.png`
+- `C:/pg-temp/z1-footer-contact-desktop.png`
+- `C:/pg-temp/z1-timeline-cards-mobile.png`
+- `C:/pg-temp/z1-timeline-cards-desktop.png`
+- `C:/pg-temp/z1-footer-timeline-nav-mobile.png`
+- `C:/pg-temp/z1-footer-timeline-nav-desktop.png`
+- `C:/pg-temp/z1-main-nav-timeline-mobile.png`
+- `C:/pg-temp/z1-main-nav-timeline-desktop.png`
+- `C:/pg-temp/z1-nav-breakpoint-1024.png`
+- `C:/pg-temp/z1-nav-breakpoint-1100.png`
+- `C:/pg-temp/z1-nav-breakpoint-1280.png`
 
 ### 2026-05-27 — M2: 工程化体系搭建
 

@@ -103,7 +103,7 @@ export async function POST(request: NextRequest) {
 
   if (!resendApiKey) {
     if (process.env.NODE_ENV === "development") {
-      console.log("[Contact API] 开发模式 — 未配置 RESEND_API_KEY，消息内容：", {
+      console.log("[Contact API] 开发模式：未配置 RESEND_API_KEY，消息内容：", {
         name: validated.name,
         email: validated.email,
         message: validated.message.substring(0, 100) + "...",

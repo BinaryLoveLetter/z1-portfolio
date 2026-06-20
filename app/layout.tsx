@@ -15,9 +15,9 @@ const siteUrl = siteConfig.url;
 const THEME_COLOR = "#080a08";
 
 export const metadata: Metadata = {
-  title: "BinaryLoveLetter's Blog - 个人网站",
-  description:
-    "个人项目中心，集中展示 AI Agent、Web 平台、桌面工具、写作工具、知识库和多项目集成方案。",
+  title: siteConfig.title,
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
   keywords: [
     "AICG",
     "AI Agent",
@@ -33,20 +33,30 @@ export const metadata: Metadata = {
   authors: [{ name: "BinaryLoveLetter" }],
   creator: "BinaryLoveLetter",
   metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "zh_CN",
     url: siteUrl,
-    title: "BinaryLoveLetter's Blog - 个人网站",
-    description:
-      "集中展示 AI Agent、Web 平台、桌面工具、写作工具、知识库和多项目集成方案。",
-    siteName: "BinaryLoveLetter's Blog",
+    title: siteConfig.title,
+    description: siteConfig.description,
+    siteName: siteConfig.name,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: siteConfig.name,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "BinaryLoveLetter's Blog - 个人网站",
-    description:
-      "集中展示 AI Agent、Web 平台、桌面工具、写作工具、知识库和多项目集成方案。",
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,

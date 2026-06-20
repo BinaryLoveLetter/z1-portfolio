@@ -58,8 +58,18 @@ html {
   scroll-behavior: smooth;
 }
 
-:where(section[id], input[id], textarea[id]) {
+:where(section[id]) {
+  scroll-margin-top: 4.5rem;
+}
+
+:where(form[id], input[id], textarea[id]) {
   scroll-margin-top: 7rem;
+}
+
+@media (min-width: 768px) {
+  :where(section[id]) {
+    scroll-margin-top: 5.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

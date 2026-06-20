@@ -134,7 +134,7 @@ export const projectCategories: ProjectCategory[] = [
         nextSteps: ["补充免责声明", "整理数据来源", "设计公开查询页"],
         links: {
           detail: "/apps/zhongyi",
-          waitlist: "#contact",
+          waitlist: "#contact-form",
         },
       },
       {
@@ -157,7 +157,7 @@ export const projectCategories: ProjectCategory[] = [
         nextSteps: ["整理核心用例", "增加示例任务", "准备开发者文档"],
         links: {
           detail: "/apps/agentprompt",
-          waitlist: "#contact",
+          waitlist: "#contact-form",
         },
       },
       {
@@ -180,7 +180,7 @@ export const projectCategories: ProjectCategory[] = [
         nextSteps: ["确定演示脚本", "制作架构说明", "补齐安装与使用文档"],
         links: {
           detail: "/apps/alaric",
-          waitlist: "#contact",
+          waitlist: "#contact-form",
         },
       },
       {
@@ -203,7 +203,7 @@ export const projectCategories: ProjectCategory[] = [
         nextSteps: ["准备下载页", "补充安全说明", "制作演示视频"],
         links: {
           detail: "/apps/bofang-browser",
-          waitlist: "#contact",
+          waitlist: "#contact-form",
         },
       },
     ],
@@ -217,7 +217,7 @@ export const projectCategories: ProjectCategory[] = [
       {
         id: 9,
         slug: "z1",
-        title: "Z1 个人网站",
+        title: "BinaryLoveLetter",
         tagline: "个人品牌与项目中心",
         description:
           "当前个人网站本体，用于统一展示项目、能力、联系方式和可产品化项目入口。",
@@ -257,7 +257,7 @@ export const projectCategories: ProjectCategory[] = [
         nextSteps: ["补齐案例数据", "整理技术文章", "连接统一 AI 网关"],
         links: {
           detail: "/apps/metaforge",
-          waitlist: "#contact",
+          waitlist: "#contact-form",
         },
       },
       {
@@ -280,7 +280,7 @@ export const projectCategories: ProjectCategory[] = [
         nextSteps: ["准备应用截图", "整理下载入口", "补充隐私政策"],
         links: {
           detail: "/apps/solitary-memo",
-          waitlist: "#contact",
+          waitlist: "#contact-form",
         },
       },
     ],

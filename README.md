@@ -1,15 +1,14 @@
-# NewHuman 项目中心
+# BinaryLoveLetter
 
-AI 与创意技术融合的个人项目中心网站，使用 Next.js 14、Tailwind CSS 和 Framer Motion 构建。
+AI 与创意技术融合的个人项目中心网站，集中展示 AI Agent、Web 平台、桌面工具、写作工具和知识库项目。
 
 ## 功能特性
 
-- **全暗黑主题**：采用 #0a0a0a 主背景、#ffffff 文字和 #22d3ee 科技蓝强调色
-- **动态粒子背景**：Canvas 粒子系统，空间网格优化算法
-- **平滑滚动和微交互**：使用 Framer Motion 实现流畅的动画效果
-- **完全响应式**：移动端优先设计，适配各种屏幕尺寸
-- **性能优化**：代码分割、rAF 节流、DOM 级动画
-- **无障碍访问**：遵循 Web 内容无障碍指南（WCAG），含焦点陷阱和 ARIA 标注
+- **深色作品集视觉**：使用克制的暗色背景、青绿色强调色和项目型信息层级
+- **项目中心与详情页**：展示项目状态、技术栈、目标用户、核心价值和线上入口
+- **响应式导航**：桌面端高效扫描，移动端支持实际展开、关闭和焦点管理
+- **联系入口**：内置联系表单、邮箱和 GitHub 入口，支持演示模式兜底
+- **无障碍与性能**：包含跳转主内容、ARIA 标注、焦点态、代码分割和构建验证
 
 ## 技术栈
 
@@ -44,7 +43,3 @@ npm start
 - Email: zhaoqunliu5@gmail.com
 - GitHub: https://github.com/BinaryLoveLetter
 - 网站: https://lzq0325.icu
-
----
-
-Built with Vibe Coding
