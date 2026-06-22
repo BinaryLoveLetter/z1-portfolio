@@ -58,7 +58,11 @@ export default function Hero() {
             {t.hero.description}
           </p>
 
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-row md:mt-8">
+          <p className="mt-3 max-w-xl border-l border-primary/40 pl-3 text-sm leading-6 text-stone-300/70 md:mt-4 md:max-w-2xl md:text-[15px]">
+            {t.hero.signature}
+          </p>
+
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-row md:mt-7">
             <Link
               href="#projects"
               data-testid="hero-projects-cta"

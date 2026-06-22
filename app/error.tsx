@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { RefreshCw } from "lucide-react";
 import { siteConfig } from "@/data/site";
+import { sanitizeLogValue } from "@/lib/contact";
 import zhCN from "@/locales/zh-CN";
 
 const ERROR_MESSAGE_MAX = 180;
@@ -17,9 +18,7 @@ function getSafeErrorSummary(error: Error & { digest?: string }) {
 }
 
 function sanitizeErrorMessage(message: string) {
-  const redacted = message
-    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[redacted-email]")
-    .replace(/\b(?:sk|rk|pk|ghp|github_pat|RESEND)_[A-Za-z0-9_-]{12,}\b/g, "[redacted-secret]");
+  const redacted = sanitizeLogValue(message);
 
   return redacted.length > ERROR_MESSAGE_MAX
     ? `${redacted.slice(0, ERROR_MESSAGE_MAX)}...`

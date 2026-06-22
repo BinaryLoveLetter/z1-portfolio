@@ -5,13 +5,13 @@ import { Send } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/data/site";
 import { socialLinks } from "@/data/social";
+import { EMAIL_MAX } from "@/lib/contact";
 import SectionHeader from "./SectionHeader";
 import { useSectionInView } from "@/hooks/useSectionInView";
 import { useLocale } from "@/hooks/useLocale";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const NAME_MAX = 50;
-const EMAIL_MAX = 254;
 const MESSAGE_MAX = 2000;
 const FIELD_IDS = {
   form: "contact-form",
