@@ -11,6 +11,18 @@ import { useLocale } from "@/hooks/useLocale";
 
 const previewProjects = allProjects.slice(0, 4);
 const CONTACT_FORM_ID = "contact-form";
+const signalTracks = [
+  { className: "left-[-18%] top-[18%] w-[42rem]", delay: "0s", duration: "8.5s" },
+  { className: "right-[-22%] top-[34%] w-[38rem]", delay: "-2.2s", duration: "9.6s" },
+  { className: "left-[8%] top-[78%] w-[34rem]", delay: "-4.4s", duration: "10.4s" },
+] as const;
+const signalNodes = [
+  { className: "left-[8%] top-[22%]", delay: "0s" },
+  { className: "left-[42%] top-[13%]", delay: "-1.4s" },
+  { className: "right-[12%] top-[30%]", delay: "-2.8s" },
+  { className: "left-[18%] bottom-[14%]", delay: "-4.2s" },
+  { className: "right-[28%] bottom-[18%]", delay: "-5.6s" },
+] as const;
 
 export default function Hero() {
   const t = useLocale();
@@ -29,6 +41,24 @@ export default function Hero() {
       className="relative overflow-hidden border-b border-white/10 pt-16 sm:pt-20 md:pt-24 lg:pt-20"
       aria-label={t.hero.ariaLabel}
     >
+      <div className="hero-signal-field" aria-hidden="true">
+        <div className="hero-signal-grid" />
+        <div className="hero-signal-scan" />
+        {signalTracks.map((track) => (
+          <div
+            key={track.className}
+            className={`hero-signal-track ${track.className}`}
+            style={{ animationDelay: track.delay, animationDuration: track.duration }}
+          />
+        ))}
+        {signalNodes.map((node) => (
+          <div
+            key={node.className}
+            className={`hero-signal-node ${node.className}`}
+            style={{ animationDelay: node.delay }}
+          />
+        ))}
+      </div>
       <div
         className="absolute inset-x-0 top-12 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent sm:top-16"
         aria-hidden="true"
@@ -86,9 +116,13 @@ export default function Hero() {
             </button>
           </div>
 
-          <dl className="mt-4 grid max-w-2xl grid-cols-3 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] md:mt-10">
-            {stats.map((item) => (
-              <div key={item.label} className="border-l border-white/10 p-3.5 first:border-l-0 sm:p-5">
+          <dl className="mt-4 grid max-w-2xl grid-cols-3 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] backdrop-blur-sm md:mt-10">
+            {stats.map((item, index) => (
+              <div
+                key={item.label}
+                className="hero-stat-tile border-l border-white/10 p-3.5 first:border-l-0 sm:p-5"
+                style={{ animationDelay: `${index * 0.18}s` }}
+              >
                 <dt className="text-xs text-stone-400/70">{item.label}</dt>
                 <dd className="mt-1 text-2xl font-semibold text-foreground">
                   {item.value}

@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   EMAIL_MAX,
   getSafeErrorSummary,
+  isEmailAddress,
   sanitize,
   sanitizeLogValue,
   validateContactBody,
@@ -97,6 +98,13 @@ describe("Contact API validation", () => {
 
   it("uses the same email max as the route validation module", () => {
     expect(EMAIL_MAX).toBe(254);
+  });
+
+  it("复用邮箱格式校验供运行时配置检查使用", () => {
+    expect(isEmailAddress("contact@example.com")).toBe(true);
+    expect(isEmailAddress(" contact@example.com ")).toBe(true);
+    expect(isEmailAddress("not-an-email")).toBe(false);
+    expect(isEmailAddress(`${"a".repeat(245)}@example.com`)).toBe(false);
   });
 });
 

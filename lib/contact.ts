@@ -10,6 +10,16 @@ export interface ValidatedContactBody {
   message: string;
 }
 
+export function isEmailAddress(value: string): boolean {
+  const trimmedValue = value.trim();
+
+  return (
+    trimmedValue.length > 0 &&
+    trimmedValue.length <= EMAIL_MAX &&
+    EMAIL_REGEX.test(trimmedValue)
+  );
+}
+
 export function sanitize(input: string, maxLength: number): string {
   return input
     .replace(/[<>&"']/g, (char) => {
@@ -64,7 +74,7 @@ export function validateContactBody(body: unknown): ValidatedContactBody | null 
     typeof email !== "string" ||
     !trimmedEmail ||
     trimmedEmail.length > EMAIL_MAX ||
-    !EMAIL_REGEX.test(trimmedEmail)
+    !isEmailAddress(trimmedEmail)
   ) {
     return null;
   }

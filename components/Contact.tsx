@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { Send } from "lucide-react";
+import Script from "next/script";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/data/site";
 import { socialLinks } from "@/data/social";
@@ -13,13 +14,39 @@ import { useLocale } from "@/hooks/useLocale";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const NAME_MAX = 50;
 const MESSAGE_MAX = 2000;
+const CONTACT_FORM_HEADER_VALUE = siteConfig.name;
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || "";
 const FIELD_IDS = {
   form: "contact-form",
   name: "contact-name",
   email: "contact-email",
   message: "contact-message",
   messageCounter: "contact-message-counter",
+  turnstile: "contact-turnstile",
+  turnstileError: "contact-turnstile-error",
 };
+
+interface TurnstileApi {
+  render: (
+    container: HTMLElement,
+    options: {
+      sitekey: string;
+      theme: "dark" | "light" | "auto";
+      callback: (token: string) => void;
+      "expired-callback": () => void;
+      "error-callback": () => void;
+      "timeout-callback": () => void;
+    }
+  ) => string;
+  reset: (widgetId: string) => void;
+  remove: (widgetId: string) => void;
+}
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
 
 interface FormErrors {
   name?: string;
@@ -36,14 +63,21 @@ export default function Contact() {
   const emailInputRef = useRef<HTMLInputElement>(null);
   const messageInputRef = useRef<HTMLTextAreaElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
+  const turnstileContainerRef = useRef<HTMLDivElement>(null);
+  const turnstileWidgetIdRef = useRef<string | null>(null);
 
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
+    website: "",
   });
   const [formErrors, setFormErrors] = useState<FormErrors>({});
+  const [turnstileScriptReady, setTurnstileScriptReady] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileError, setTurnstileError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isFormReady, setIsFormReady] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const submitMessage =
     submitStatus === "success" ? t.contact.successReal : submitStatus === "error" ? t.contact.error : "";
@@ -86,9 +120,20 @@ export default function Contact() {
     return Object.keys(errors).length === 0;
   }, [formData, t]);
 
+  const resetTurnstile = useCallback(() => {
+    setTurnstileToken("");
+    if (turnstileWidgetIdRef.current && window.turnstile) {
+      window.turnstile.reset(turnstileWidgetIdRef.current);
+    }
+  }, []);
+
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!validateForm()) return;
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      setTurnstileError(true);
+      return;
+    }
 
     setIsSubmitting(true);
     const endpoint = process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT || "/api/contact";
@@ -96,11 +141,16 @@ export default function Contact() {
     try {
       const response = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "X-Contact-Form": CONTACT_FORM_HEADER_VALUE,
+        },
         body: JSON.stringify({
           name: formData.name.trim(),
           email: formData.email.trim(),
           message: formData.message.trim().slice(0, MESSAGE_MAX),
+          website: formData.website.trim(),
+          ...(TURNSTILE_SITE_KEY ? { turnstileToken } : {}),
         }),
       });
       const data = await response.json().catch(() => null);
@@ -110,10 +160,16 @@ export default function Contact() {
       }
 
       setSubmitStatus("success");
-      setFormData({ name: "", email: "", message: "" });
+      setFormData({ name: "", email: "", message: "", website: "" });
       setFormErrors({});
+      if (TURNSTILE_SITE_KEY) {
+        resetTurnstile();
+      }
     } catch {
       setSubmitStatus("error");
+      if (TURNSTILE_SITE_KEY) {
+        resetTurnstile();
+      }
     } finally {
       setIsSubmitting(false);
       timersRef.current.forEach((timer) => clearTimeout(timer));
@@ -141,10 +197,52 @@ export default function Contact() {
   };
 
   useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || !turnstileScriptReady || !turnstileContainerRef.current || !window.turnstile) {
+      return;
+    }
+
+    if (turnstileWidgetIdRef.current) return;
+
+    const widgetId = window.turnstile.render(turnstileContainerRef.current, {
+      sitekey: TURNSTILE_SITE_KEY,
+      theme: "dark",
+      callback: (token) => {
+        setTurnstileToken(token);
+        setTurnstileError(false);
+      },
+      "expired-callback": () => {
+        setTurnstileToken("");
+        setTurnstileError(true);
+      },
+      "error-callback": () => {
+        setTurnstileToken("");
+        setTurnstileError(true);
+      },
+      "timeout-callback": () => {
+        setTurnstileToken("");
+        setTurnstileError(true);
+      },
+    });
+
+    turnstileWidgetIdRef.current = widgetId;
+
+    return () => {
+      if (window.turnstile && turnstileWidgetIdRef.current) {
+        window.turnstile.remove(turnstileWidgetIdRef.current);
+      }
+      turnstileWidgetIdRef.current = null;
+    };
+  }, [turnstileScriptReady]);
+
+  useEffect(() => {
     const timers = timersRef.current;
     return () => {
       timers.forEach((timer) => clearTimeout(timer));
     };
+  }, []);
+
+  useEffect(() => {
+    setIsFormReady(true);
   }, []);
 
   useEffect(() => {
@@ -162,6 +260,13 @@ export default function Contact() {
       className="relative py-14 scroll-mt-20 md:py-28 md:scroll-mt-24"
       aria-label={t.contact.ariaLabel}
     >
+      {TURNSTILE_SITE_KEY && (
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+          strategy="afterInteractive"
+          onLoad={() => setTurnstileScriptReady(true)}
+        />
+      )}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           title={t.contact.sectionTitle}
@@ -241,9 +346,20 @@ export default function Contact() {
             onSubmit={handleSubmit}
             className="rounded-[1.5rem] border border-white/10 bg-white/[0.035] p-1 shadow-glow-lg md:rounded-[1.75rem] md:p-2"
             noValidate
+            data-ready={isFormReady}
             aria-busy={isSubmitting}
           >
             <div className="rounded-[1.15rem] border border-white/[0.07] bg-card p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] md:rounded-[1.3rem] md:p-6">
+              <input
+                type="text"
+                name="website"
+                value={formData.website}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+              />
               <div className="grid gap-3.5 md:grid-cols-2 md:gap-5">
                 <label className="block" htmlFor={FIELD_IDS.name}>
                   <span className="text-sm font-medium text-stone-300/80">{t.contact.nameLabel}</span>
@@ -343,6 +459,21 @@ export default function Contact() {
                   </span>
                 )}
               </label>
+
+              {TURNSTILE_SITE_KEY && (
+                <div className="mt-3.5 md:mt-5">
+                  <div
+                    id={FIELD_IDS.turnstile}
+                    ref={turnstileContainerRef}
+                    aria-describedby={turnstileError ? FIELD_IDS.turnstileError : undefined}
+                  />
+                  {turnstileError && (
+                    <p id={FIELD_IDS.turnstileError} className="mt-2 text-sm text-red-300" role="alert">
+                      {t.contact.turnstileRequired}
+                    </p>
+                  )}
+                </div>
+              )}
 
               <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-6 md:gap-4">
                 <button

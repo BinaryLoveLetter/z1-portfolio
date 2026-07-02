@@ -19,12 +19,21 @@ import zhCN from "@/locales/zh-CN";
 
 const DEFAULT_CONTACT_FORM_HREF = "/#contact-form";
 
+type ProjectDetailParams = {
+  slug: string;
+};
+
+type ProjectDetailPageProps = {
+  params: Promise<ProjectDetailParams>;
+};
+
 export function generateStaticParams() {
   return allProjects.map((project) => ({ slug: project.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
-  const project = getProjectBySlug(params.slug);
+export async function generateMetadata({ params }: ProjectDetailPageProps) {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
 
   if (!project) {
     return {
@@ -32,7 +41,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
     };
   }
 
-  const url = `${siteConfig.url}/apps/${params.slug}`;
+  const url = `${siteConfig.url}/apps/${slug}`;
 
   return {
     title: `${project.title} - ${siteConfig.name}`,
@@ -71,12 +80,11 @@ function getHomeScopedHref(href: string | undefined) {
   return href.startsWith("#") ? `/${href}` : href;
 }
 
-export default function ProjectDetailPage({
+export default async function ProjectDetailPage({
   params,
-}: {
-  params: { slug: string };
-}) {
-  const project = getProjectBySlug(params.slug);
+}: ProjectDetailPageProps) {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
 
   if (!project) {
     notFound();

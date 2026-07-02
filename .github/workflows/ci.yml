@@ -6,14 +6,21 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   quality:
-    name: Lint + TypeCheck + Build
+    name: Quality Gate
     runs-on: ubuntu-latest
 
     strategy:
       matrix:
-        node-version: [18, 20]
+        node-version: [20, 24]
 
     steps:
       - name: Checkout
@@ -34,7 +41,43 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: Test
+        run: npm test
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=moderate --registry=https://registry.npmjs.org
+
       - name: Build
         run: npm run build
         env:
           NEXT_PUBLIC_SITE_URL: https://lzq0325.icu
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Production E2E smoke test
+        if: github.event_name == 'pull_request'
+        run: npm run test:e2e:ci:pr
+        env:
+          PLAYWRIGHT_SERVER_COMMAND: npm run start -- -p 3000
+          PLAYWRIGHT_SKIP_CONTACT_SUBMIT: "true"
+          PLAYWRIGHT_EXPECT_STRICT_CSP: "true"
+
+      - name: Production E2E full test
+        if: github.event_name != 'pull_request'
+        run: npm run test:e2e:ci:main
+        env:
+          PLAYWRIGHT_SERVER_COMMAND: npm run start -- -p 3000
+          PLAYWRIGHT_SKIP_CONTACT_SUBMIT: "true"
+          PLAYWRIGHT_EXPECT_STRICT_CSP: "true"
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-node-${{ matrix.node-version }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14

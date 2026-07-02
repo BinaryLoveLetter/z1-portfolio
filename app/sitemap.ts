@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { allCreations } from "@/data/creations";
 import { allProjects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 
@@ -12,6 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
+    {
+      url: `${baseUrl}/resume`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
   ];
 
   const projectRoutes: MetadataRoute.Sitemap = allProjects.map((project) => ({
@@ -21,5 +28,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...projectRoutes];
+  const creationRoutes: MetadataRoute.Sitemap = allCreations
+    .filter((creation) => creation.kind !== "resume")
+    .map((creation) => ({
+      url: `${baseUrl}/creations/${creation.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: creation.status === "featured" ? 0.75 : 0.65,
+    }));
+
+  return [...staticRoutes, ...projectRoutes, ...creationRoutes];
 }

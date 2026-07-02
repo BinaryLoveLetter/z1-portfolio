@@ -46,6 +46,51 @@ export interface ProjectCategory {
   projects: Project[];
 }
 
+export type CreationKind = "image" | "book" | "video" | "resume";
+
+export type CreationStatus = "published" | "draft" | "featured";
+
+export const creationKindText: Record<CreationKind, string> = {
+  image: "图片作品",
+  book: "书与长文",
+  video: "视频",
+  resume: "简历",
+};
+
+export const creationStatusText: Record<CreationStatus, string> = {
+  published: "已发布",
+  draft: "准备中",
+  featured: "重点展示",
+};
+
+export interface Creation {
+  id: number;
+  slug: string;
+  kind: CreationKind;
+  title: string;
+  subtitle: string;
+  description: string;
+  coverImage?: string;
+  gallery?: string[];
+  videoUrl?: string;
+  documentUrl?: string;
+  publishedAt?: string;
+  tags: string[];
+  status: CreationStatus;
+  links: {
+    detail: string;
+    external?: string;
+  };
+}
+
+export interface CreationCategory {
+  key: string;
+  label: string;
+  badge: string;
+  description: string;
+  creations: Creation[];
+}
+
 export interface SkillGroup {
   category: string;
   items: SkillItem[];

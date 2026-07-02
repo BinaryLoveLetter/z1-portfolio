@@ -9,6 +9,7 @@ describe('siteConfig', () => {
     expect(siteConfig.email).toContain('@');
     expect(siteConfig.keywords.length).toBeGreaterThan(0);
     expect(siteConfig.keywords).toContain("AI Agent");
+    expect(siteConfig.keywords).toContain("创作档案");
   });
 
   it('站点 URL 是可拼接的绝对地址', () => {

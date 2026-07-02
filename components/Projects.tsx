@@ -24,6 +24,17 @@ function statusDot(status: Project["status"]) {
   return "bg-violet-300";
 }
 
+function StatusIndicator({ status, size = "md" }: { status: Project["status"]; size?: "sm" | "md" }) {
+  const dotSize = size === "sm" ? "h-1.5 w-1.5" : "h-2 w-2";
+
+  return (
+    <span className={`relative inline-flex ${dotSize} shrink-0 items-center justify-center`} aria-hidden="true">
+      <span className={`absolute inset-0 rounded-full ${statusDot(status)} status-signal-pulse opacity-35`} />
+      <span className={`relative rounded-full ${dotSize} ${statusDot(status)}`} />
+    </span>
+  );
+}
+
 const ProjectRow = forwardRef<HTMLElement, ProjectRowProps>(function ProjectRow(
   { project, prefersReducedMotion = false },
   ref
@@ -46,13 +57,16 @@ const ProjectRow = forwardRef<HTMLElement, ProjectRowProps>(function ProjectRow(
       initial={false}
       animate={{ opacity: 1, y: 0 }}
       exit={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
+      whileHover={prefersReducedMotion ? undefined : { y: -2 }}
       transition={
         prefersReducedMotion
           ? { duration: 0 }
           : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
       }
-      className="grid gap-2 rounded-[1rem] border border-white/[0.08] bg-white/[0.025] p-3.5 transition-colors duration-300 hover:bg-white/[0.04] md:grid-cols-[1fr_0.75fr_0.58fr_0.9fr_0.56fr] md:items-center md:gap-4 md:rounded-none md:border-x-0 md:border-t-0 md:border-white/10 md:bg-transparent md:px-4 md:py-5"
+      className="group/project relative grid overflow-hidden gap-2 rounded-[1rem] border border-white/[0.08] bg-white/[0.025] p-3.5 transition-[background-color,border-color,box-shadow] duration-300 hover:border-primary/20 hover:bg-white/[0.045] hover:shadow-[0_18px_46px_rgba(0,0,0,0.22)] md:grid-cols-[1fr_0.75fr_0.58fr_0.9fr_0.56fr] md:items-center md:gap-4 md:rounded-none md:border-x-0 md:border-t-0 md:border-white/10 md:bg-transparent md:px-4 md:py-5 md:hover:shadow-none"
     >
+      <span className="project-row-sheen" aria-hidden="true" />
+      <span className="pointer-events-none absolute inset-y-3 left-0 w-px bg-gradient-to-b from-transparent via-primary/60 to-transparent opacity-0 transition-opacity duration-300 group-hover/project:opacity-100" aria-hidden="true" />
       <div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <h3 className="text-[15px] font-semibold leading-5 text-foreground md:text-lg md:leading-6">{project.title}</h3>
@@ -64,7 +78,7 @@ const ProjectRow = forwardRef<HTMLElement, ProjectRowProps>(function ProjectRow(
         </p>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-400/75 md:hidden">
           <span className="inline-flex items-center gap-1.5 text-stone-300/80">
-            <span className={`h-1.5 w-1.5 rounded-full ${statusDot(project.status)}`} aria-hidden="true" />
+            <StatusIndicator status={project.status} size="sm" />
             {projectStatusText[project.status]}
           </span>
           <span className="line-clamp-1 basis-full">
@@ -79,7 +93,7 @@ const ProjectRow = forwardRef<HTMLElement, ProjectRowProps>(function ProjectRow(
 
       <div className="hidden md:block">
         <div className="inline-flex items-center gap-2 text-sm text-stone-300/80">
-          <span className={`h-2 w-2 rounded-full ${statusDot(project.status)}`} aria-hidden="true" />
+          <StatusIndicator status={project.status} />
           {projectStatusText[project.status]}
         </div>
         <div className="mt-1 text-xs text-stone-400/70">{project.categoryLabel}</div>

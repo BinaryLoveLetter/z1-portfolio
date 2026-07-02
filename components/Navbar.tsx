@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronRight, Menu, X } from "lucide-react";
@@ -20,7 +21,9 @@ export default function Navbar() {
     () => [
       { name: t.nav.about, href: "#about" },
       { name: t.nav.skills, href: "#skills" },
+      { name: t.nav.showcase, href: "#showcase" },
       { name: t.nav.projects, href: "#projects" },
+      { name: t.nav.creations, href: "#creations" },
       { name: t.timeline.sectionTitle, href: "#timeline" },
       { name: t.nav.contact, href: "#contact" },
     ],
@@ -210,12 +213,12 @@ export default function Navbar() {
             }
             className="flex-shrink-0"
           >
-            <a
+            <Link
               href="/"
               className="inline-flex min-h-11 items-center rounded-full px-2 font-display text-sm font-semibold text-foreground transition-colors duration-300 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background sm:text-base md:min-h-0 md:py-1"
             >
               {siteConfig.name}
-            </a>
+            </Link>
           </motion.div>
 
           <div className="hidden items-center lg:flex">

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { socialLinks, socialIconMap } from "@/data/social";
 import { siteConfig } from "@/data/site";
 import { socialIconsSm, fallbackIconSm } from "./iconMap";
@@ -6,7 +7,9 @@ import zhCN from "@/locales/zh-CN";
 const footerNavLinks = [
   { label: zhCN.nav.about, href: "#about" },
   { label: zhCN.nav.skills, href: "#skills" },
+  { label: zhCN.nav.showcase, href: "#showcase" },
   { label: zhCN.nav.projects, href: "#projects" },
+  { label: zhCN.nav.creations, href: "#creations" },
   { label: zhCN.timeline.sectionTitle, href: "#timeline" },
   { label: zhCN.nav.contact, href: "#contact" },
 ];
@@ -23,12 +26,12 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-7 border-b border-white/10 pb-7 md:grid-cols-[1.2fr_0.8fr_0.8fr] md:items-start md:gap-9 md:pb-8">
           <div>
-            <a
+            <Link
               href="/"
               className="inline-flex min-h-11 items-center rounded-full font-display text-base font-semibold text-foreground transition-colors hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background active:scale-[0.98] md:min-h-0"
             >
               {siteConfig.name}
-            </a>
+            </Link>
             <p className="mt-3 max-w-xl text-sm leading-6 text-stone-300/70 md:mt-4 md:leading-7">
               {siteConfig.description}
             </p>
