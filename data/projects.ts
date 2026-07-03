@@ -386,6 +386,37 @@ export const projectCategories: ProjectCategory[] = [
           waitlist: "#contact-form",
         },
       },
+      {
+        id: 18,
+        slug: "claw-brain",
+        title: "Claw-brain",
+        tagline: "LLM 驱动的自主决策与项目托管系统",
+        description:
+          "围绕目标持续循环的自主决策系统，结合 Brain、Codex 托管执行、记忆、产物展示和 Web 控制台，用于项目维护、反馈记录和自动化执行闭环。",
+        image: "/media/projects/clawbrain-console.webp",
+        gallery: [
+          "/media/projects/clawbrain-console.webp",
+          "/media/projects/clawbrain-project-board.webp",
+          "/media/projects/clawbrain-codex-monitor.webp",
+          "/media/projects/clawbrain-artifacts.webp",
+          "/media/projects/clawbrain-memory.webp",
+        ],
+        tech: ["Python", "FastAPI", "LLM", "Codex", "Local Memory"],
+        year: "2026",
+        role: "AI Agent 系统 / 自动化实验",
+        status: "building",
+        audience: "希望把目标拆成持续执行闭环的开发者、自动化研究者和个人项目维护者",
+        value:
+          "把思考、决策、执行、观察、记录和反省连接成一个可视化控制台，降低长期项目维护的人工盯守成本。",
+        stage:
+          "本地 Web 控制台可启动，已验证任务设定、AI 大脑思考板、项目看板、Codex 托管监控、产物展示和记忆白板；公开前需要整理演示数据、隐藏历史运行记录和明确成本边界。",
+        features: ["目标设定", "AI 大脑思考板", "Codex 托管监控", "产物展示", "记忆白板"],
+        nextSteps: ["准备脱敏演示数据", "补充运行成本说明", "整理公开使用边界"],
+        links: {
+          detail: "/apps/claw-brain",
+          waitlist: "#contact-form",
+        },
+      },
     ],
   },
   {
