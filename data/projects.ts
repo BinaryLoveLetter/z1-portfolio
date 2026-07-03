@@ -504,6 +504,65 @@ export const projectCategories: ProjectCategory[] = [
           waitlist: "#contact-form",
         },
       },
+      {
+        id: 22,
+        slug: "prompt-reverse",
+        title: "提示词反推",
+        tagline: "AI 图像提示词反推与格式化工具",
+        description:
+          "面向 AI 绘图用户的图像提示词反推工具，通过图片上传、模型识别、WD14 标签和多格式输出，帮助把参考图整理成可复用提示词。",
+        image: "/media/projects/prompt-reverse-upload.webp",
+        gallery: [
+          "/media/projects/prompt-reverse-upload.webp",
+          "/media/projects/prompt-reverse-settings.webp",
+        ],
+        tech: ["Python", "Gradio", "ONNX Runtime", "WD14"],
+        year: "2026",
+        role: "AI 绘图工具 / 本地工作流",
+        status: "building",
+        audience: "AI 绘图用户、提示词整理者、视觉内容创作者",
+        value:
+          "把参考图分析、标签提取、模型偏好和反向提示词组织到一个轻量的本地 Gradio 面板里。",
+        stage:
+          "Gradio 界面可本地启动，已验证上传区、提示词输出区和参数面板截图；公开前需要准备轻量演示模型策略和结果示例。",
+        features: ["图片上传", "模型自动识别", "WD14 标签阈值", "反向提示词", "结果导出"],
+        nextSteps: ["补充演示图片结果", "确认模型下载策略", "整理安装说明"],
+        links: {
+          detail: "/apps/prompt-reverse",
+          waitlist: "#contact-form",
+        },
+      },
+      {
+        id: 23,
+        slug: "supei",
+        title: "宿配",
+        tagline: "宿舍与租住服务微信小程序",
+        description:
+          "围绕房源展示、全景看房、推荐分销和后端运营服务的小程序项目，包含微信小程序端、Node.js 后端、上传素材和房源全景展示能力。",
+        image: "/media/projects/supei-pano-living.webp",
+        gallery: [
+          "/media/projects/supei-pano-living.webp",
+          "/media/projects/supei-pano-bedroom.webp",
+          "/media/projects/supei-pano-balcony.webp",
+          "/media/projects/supei-xiaoe-character.webp",
+          "/media/projects/supei-logo.webp",
+        ],
+        tech: ["WeChat Mini Program", "Node.js", "Express", "Sequelize"],
+        year: "2026",
+        role: "小程序产品 / 后端服务",
+        status: "building",
+        audience: "学生租住用户、宿舍服务团队、房源运营方",
+        value:
+          "把房源素材、全景看房和推荐链路组合成更适合移动端成交的小程序服务。",
+        stage:
+          "已整理小程序品牌资产和房源全景素材；公开演示前需要在微信开发者工具中完成真机预览、接口域名和生产配置复核。",
+        features: ["房源展示", "全景看房", "推荐二维码", "后端运营接口", "小程序品牌资产"],
+        nextSteps: ["微信开发者工具真机预览", "复核生产域名", "清理演示数据"],
+        links: {
+          detail: "/apps/supei",
+          waitlist: "#contact-form",
+        },
+      },
     ],
   },
   {
@@ -566,21 +625,28 @@ export const projectCategories: ProjectCategory[] = [
       {
         id: 11,
         slug: "solitary-memo",
-        title: "Solitary Memo",
-        tagline: "移动端备忘与记录应用",
+        title: "Solitary Memo / 氛记 AuraFlow",
+        tagline: "本地优先的个人生活流记录系统",
         description:
-          "移动端备忘与记录类应用项目，适合作为个人产品矩阵里的移动端方向。",
-        image:
-          "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=80",
-        tech: ["Mobile", "APK", "Product"],
+          "基于 Flutter 的个人生活管理应用，覆盖日志、习惯、回顾、AI 助手、日历、专注和本地数据管理，强调本地优先与隐私边界。",
+        image: "/media/projects/solitary-memo-journal.webp",
+        gallery: [
+          "/media/projects/solitary-memo-journal.webp",
+          "/media/projects/solitary-memo-habits.webp",
+          "/media/projects/solitary-memo-review.webp",
+          "/media/projects/solitary-memo-ai.webp",
+        ],
+        tech: ["Flutter", "Riverpod", "Isar", "Local-first"],
         year: "2026",
-        role: "移动应用",
+        role: "移动应用 / 个人效率产品",
         status: "building",
-        audience: "移动端记录工具用户",
-        value: "提供轻量、私人的记录体验。",
-        stage: "需要补充应用截图、下载方式和隐私说明。",
-        features: ["备忘记录", "移动端体验", "轻量产品"],
-        nextSteps: ["准备应用截图", "整理下载入口", "补充隐私政策"],
+        audience: "需要记录情绪、习惯、事项和个人复盘的长期自我管理用户",
+        value:
+          "把日常记录、习惯追踪、回顾分析和 AI 辅助建议放到一个本地优先的生活流工作台里。",
+        stage:
+          "Flutter Web 本地可进入日志、习惯、回顾和 AI 助手页面，已补充真实页面截图；公开前需要继续收敛首页看板、示例数据和安装包下载链路。",
+        features: ["沉浸式日志", "习惯打卡", "回顾中心", "AI 助手", "本地数据优先"],
+        nextSteps: ["修复首页看板公开展示状态", "整理 APK 下载入口", "补充隐私政策"],
         links: {
           detail: "/apps/solitary-memo",
           waitlist: "#contact-form",
