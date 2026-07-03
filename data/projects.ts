@@ -40,8 +40,15 @@ export const projectCategories: ProjectCategory[] = [
         tagline: "AI 长文与小说创作工作台",
         description:
           "面向长文、小说和内容创作的 AI 写作工具，覆盖角色管理、章节生成、参考库、导出和 Web/API 工作流。",
-        image:
-          "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&auto=format&fit=crop&q=80",
+        image: "/media/projects/writ-dashboard.webp",
+        gallery: [
+          "/media/projects/writ-dashboard.webp",
+          "/media/projects/writ-novels.webp",
+          "/media/projects/writ-novel-detail.webp",
+          "/media/projects/writ-novel-chapters.webp",
+          "/media/projects/writ-batches.webp",
+          "/media/projects/writ-help.webp",
+        ],
         tech: ["Python", "FastAPI", "Vue", "LiteLLM", "Supabase"],
         year: "2026",
         role: "AI 创作工具",
@@ -50,7 +57,7 @@ export const projectCategories: ProjectCategory[] = [
         value:
           "把创意、人物、章节、参考库和导出流程集中到一个可持续创作的工具里。",
         stage:
-          "已完成 Web/API 部署和参考库迁移，普通用户可用公共访问入口，LLM Key 由用户自行配置。",
+          "Web/API 本地可启动并完成书阁、书卷列表、作品详情、章节区、批量生成和帮助页截图；线上入口已部署，LLM Key 由用户自行配置。",
         features: ["长文生成", "角色与世界观管理", "参考库检索", "导出与发布检查"],
         nextSteps: ["复核线上域名稳定性", "补充示例小说", "优化公开用户引导"],
         links: {
@@ -131,17 +138,23 @@ export const projectCategories: ProjectCategory[] = [
         tagline: "中医知识检索与 AI 问答",
         description:
           "结合中药、方剂、病症和经典文献的知识库应用，适合做成垂直领域问答和资料检索产品。",
-        image:
-          "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=800&auto=format&fit=crop&q=80",
+        image: "/media/projects/zhongyi-dashboard.webp",
+        gallery: [
+          "/media/projects/zhongyi-dashboard.webp",
+          "/media/projects/zhongyi-herbs.webp",
+          "/media/projects/zhongyi-formulas.webp",
+          "/media/projects/zhongyi-diseases.webp",
+        ],
         tech: ["Python", "Streamlit", "Flask", "ChromaDB"],
         year: "2026",
         role: "垂直知识库",
         status: "building",
         audience: "中医学习者、资料整理者、知识库研究者",
         value: "把分散资料变成可检索、可追问、可引用的知识系统。",
-        stage: "公开前需要明确免责声明、数据来源和使用边界。",
-        features: ["知识检索", "AI 问答", "方剂与药材资料组织"],
-        nextSteps: ["补充免责声明", "整理数据来源", "设计公开查询页"],
+        stage:
+          "Streamlit 知识库首页、中药材、方剂和病症数据页可本地演示；公开前需要修复向量检索依赖，并明确免责声明、数据来源和使用边界。",
+        features: ["中药材管理", "方剂资料组织", "病症条目整理", "知识库仪表盘"],
+        nextSteps: ["修复智能搜索依赖", "补充免责声明", "整理数据来源", "设计公开查询页"],
         links: {
           detail: "/apps/zhongyi",
           waitlist: "#contact-form",
@@ -177,16 +190,19 @@ export const projectCategories: ProjectCategory[] = [
         tagline: "AI 编程智能体与工具链",
         description:
           "覆盖 Go 服务、React 前端、TUI、MCP 协议、LSP 集成和插件系统的 AI 编程智能体项目。",
-        image:
-          "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&auto=format&fit=crop&q=80",
+        image: "/media/projects/alaric-dashboard.webp",
+        gallery: [
+          "/media/projects/alaric-dashboard.webp",
+        ],
         tech: ["Go", "React", "Bubble Tea", "SQLite"],
         year: "2026",
         role: "Agent 工程",
         status: "building",
         audience: "开发者、自动化工程团队、AI 编程工具用户",
         value: "把编程辅助能力从单次对话推进到可扩展的工具链系统。",
-        stage: "技术展示价值高，公开版需要先收敛一个稳定演示场景。",
-        features: ["TUI 工作流", "MCP 集成", "插件式扩展"],
+        stage:
+          "前端控制台可本地启动，已截图任务入口；公开版需要收敛一个稳定演示场景，并重跑干净会话素材。",
+        features: ["任务入口", "本地门禁", "MCP 集成", "插件式扩展"],
         nextSteps: ["确定演示脚本", "制作架构说明", "补齐安装与使用文档"],
         links: {
           detail: "/apps/alaric",
@@ -200,16 +216,25 @@ export const projectCategories: ProjectCategory[] = [
         tagline: "隐私优先的桌面浏览器实验",
         description:
           "Electron、React、Vite 与 Python AI 结合的桌面浏览器项目，适合作为桌面端产品方向展示。",
-        image:
-          "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&auto=format&fit=crop&q=80",
+        image: "/media/projects/bofang-transcode.webp",
+        gallery: [
+          "/media/projects/bofang-sniff.webp",
+          "/media/projects/bofang-downloads.webp",
+          "/media/projects/bofang-screenshot.webp",
+          "/media/projects/bofang-transcode.webp",
+          "/media/projects/bofang-profiles.webp",
+          "/media/projects/bofang-rpa.webp",
+          "/media/projects/bofang-settings.webp",
+        ],
         tech: ["Electron", "React", "Vite", "Python AI"],
         year: "2026",
         role: "桌面应用",
         status: "building",
         audience: "桌面工具用户、隐私浏览需求用户、自动化用户",
         value: "探索更私密、更自动化的桌面浏览体验。",
-        stage: "公开前需要准备安装包、权限说明和安全边界。",
-        features: ["桌面浏览器", "AI 辅助能力", "自动化工作流"],
+        stage:
+          "Electron-Vite 桌面端可本地启动，Python AI 服务可随应用拉起；公开前需要准备安装包、权限说明和安全边界。",
+        features: ["视频嗅探", "AI 画质修复", "视频转码", "环境管理", "RPA 自动化"],
         nextSteps: ["准备下载页", "补充安全说明", "制作演示视频"],
         links: {
           detail: "/apps/bofang-browser",
@@ -306,16 +331,21 @@ export const projectCategories: ProjectCategory[] = [
         tagline: "小模型训练与推理优化实验台",
         description:
           "面向训练优化、参数搜索、能耗追踪和实验管理的 AI/ML 工程项目。",
-        image:
-          "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&auto=format&fit=crop&q=80",
+        image: "/media/projects/metaforge-docs-home.webp",
+        gallery: [
+          "/media/projects/metaforge-docs-home.webp",
+          "/media/projects/metaforge-architecture.webp",
+          "/media/projects/metaforge-cli.webp",
+        ],
         tech: ["Python", "Pydantic", "PyTorch", "Ray"],
         year: "2026",
         role: "AI 工程 / 训练优化",
         status: "building",
         audience: "AI 工程师、模型实验团队、研究型开发者",
         value: "让训练和推理优化实验更容易记录、比较和复现。",
-        stage: "研究型项目，适合先作为技术案例展示。",
-        features: ["实验配置管理", "优化流程记录", "模型调用抽象"],
+        stage:
+          "静态文档站可本地启动，已整理首页、架构和 CLI 参考页面素材；适合先作为技术案例展示。",
+        features: ["实验配置管理", "架构文档", "CLI 参考", "模型调用抽象"],
         nextSteps: ["补齐案例数据", "整理技术文章", "连接统一 AI 网关"],
         links: {
           detail: "/apps/metaforge",
