@@ -257,6 +257,10 @@ export const projectCategories: ProjectCategory[] = [
         description:
           "面向 AI Agent 的运维、技能、模型和自动化管理平台，集中管理智能体、技能安装、模型配置、监控、工作流和安全审计。",
         image: "/media/projects/openclaw-manager-dashboard.webp",
+        gallery: [
+          "/media/projects/openclaw-manager-dashboard.webp",
+          "/media/projects/openclaw-manager-agent-ops.webp",
+        ],
         tech: ["React", "Vite", "Express", "SQLite", "Socket.IO"],
         year: "2026",
         role: "AI Agent 运维平台",
@@ -264,7 +268,7 @@ export const projectCategories: ProjectCategory[] = [
         audience: "AI Agent 工具开发者、自动化工作流维护者、个人 AI 系统使用者",
         value: "把 Agent 运行、技能、模型和运维状态集中到一个可视化管理台。",
         stage:
-          "本地前后端可启动，后端健康检查通过；部分 WSL 依赖能力未启用，公开展示前需要处理运行告警和敏感配置。",
+          "本地前后端可启动，已补充仪表盘和 Agent 运维演示截图；真实 OpenClaw/WSL 集成在当前配置下会产生运行告警，公开部署前需要处理 WSL 依赖、敏感配置和演示数据策略。",
         features: ["智能体管理", "技能与模型配置", "系统监控", "自动化规则", "成本追踪"],
         nextSteps: ["确认公开范围", "处理 WSL 运行告警", "脱敏环境变量", "确认 Hub 对接是否展示"],
         links: {
@@ -523,6 +527,7 @@ export const projectCategories: ProjectCategory[] = [
         gallery: [
           "/media/projects/prompt-reverse-upload.webp",
           "/media/projects/prompt-reverse-settings.webp",
+          "/media/projects/prompt-reverse-result.webp",
         ],
         tech: ["Python", "Gradio", "ONNX Runtime", "WD14"],
         year: "2026",
@@ -532,9 +537,9 @@ export const projectCategories: ProjectCategory[] = [
         value:
           "把参考图分析、标签提取、模型偏好和反向提示词组织到一个轻量的本地 Gradio 面板里。",
         stage:
-          "Gradio 界面可本地启动，已验证上传区、提示词输出区和参数面板截图；公开前需要准备轻量演示模型策略和结果示例。",
+          "Gradio 界面可本地启动，已验证上传区、参数面板、WD14 本地模型分析结果和多格式提示词导出；公开前需要准备轻量演示模型策略。",
         features: ["图片上传", "模型自动识别", "WD14 标签阈值", "反向提示词", "结果导出"],
-        nextSteps: ["补充演示图片结果", "确认模型下载策略", "整理安装说明"],
+        nextSteps: ["确认模型下载策略", "整理安装说明", "准备更适合展示的绘图样例"],
         links: {
           detail: "/apps/prompt-reverse",
           waitlist: "#contact-form",

@@ -27,7 +27,7 @@
 | `computer-sj` | AgentPrompt 智联提示协议 | `agentprompt` | 3 张轮播图 | 已覆盖，不要再按 `computer-sj` 新增项目 |
 | `z9` | Alaric | `alaric` | 4 张轮播图，素材目录另有 1 张备用图 | 已覆盖 |
 | `bofang` | 播放浏览器 | `bofang-browser` | 7 张轮播图 | 已完成 |
-| `my-first-project` | OpenClaw Manager | `openclaw-manager` | 1 张封面图 | 已接入但截图偏少，可后续补管理页轮播，不新增项目 |
+| `my-first-project` | OpenClaw Manager | `openclaw-manager` | 2 张轮播图 | 已补仪表盘和 Agent 运维页；真实 WSL/OpenClaw 集成仍需部署前处理 |
 | `Kaleido` | Kaleido | `kaleido` | 4 张轮播图 | 已完成，已用测试账号进入内页截图 |
 | `新建文件夹` | PromptGarden | `promptgarden` | 4 张轮播图 | 已覆盖，不要按目录名新增 |
 | `xinlixue\becoming-psych-app` | 成为心理成长 App | `becoming-psych` | 6 张轮播图 | 已覆盖 |
@@ -36,7 +36,7 @@
 | `z10\claude-code-rebuilt` | Claude Code Rebuilt | `claude-code-rebuilt` | 3 张轮播图 | 已覆盖 |
 | `pachong\SecureCrawler-Suite-Complete\SecureCrawler-Suite` | SecureCrawler | `securecrawler` | 3 张轮播图 | 已覆盖；公开文案需保持授权范围和安全边界 |
 | `毕业设计` | 毕业设计电商视觉套件 | `ecommerce-thesis-kit` | 3 张轮播图 | 已覆盖 |
-| `提示词反推` | 提示词反推 | `prompt-reverse` | 2 张轮播图 | 已覆盖但截图偏少，可后续补结果页 |
+| `提示词反推` | 提示词反推 | `prompt-reverse` | 3 张轮播图 | 已补上传、参数设置和真实分析结果页 |
 | `宿配` | 宿配 | `supei` | 5 张轮播图 | 已覆盖，公开前需复核小程序配置和演示数据 |
 | `newhuman-hub-manager` | NewHuman Hub Manager | `newhuman-hub-manager` | 4 张轮播图 | 已覆盖 |
 | `shichangdiaoyan` | AI 媒体管家 | `ai-media-butler` | 5 张轮播图 | 已覆盖，不要按“市场调研”误判为新项目 |
