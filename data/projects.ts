@@ -748,6 +748,93 @@ export const projectCategories: ProjectCategory[] = [
           waitlist: "#contact-form",
         },
       },
+      {
+        id: 30,
+        slug: "abyssal-tide-rgp",
+        title: "深渊原潮",
+        tagline: "3D 深海策略塔防 Unity 工程",
+        description:
+          "围绕深海帝国、渊脉克制、巨兽操控、肉鸽远征、双视角切换、公会竞技和商业化闭环构建的 Unity 策略塔防手游工程。",
+        image: "/media/projects/rgp-overview.webp",
+        gallery: [
+          "/media/projects/rgp-overview.webp",
+          "/media/projects/rgp-systems.webp",
+          "/media/projects/rgp-quality.webp",
+        ],
+        tech: ["Unity", "C#", "VContainer", "MessagePipe", "UniTask"],
+        year: "2026",
+        role: "Unity 游戏工程 / 策略塔防",
+        status: "building",
+        audience: "策略塔防玩家、Unity 游戏开发者、手游产品评审者",
+        value:
+          "把深海题材、美术术语、巨兽操控、肉鸽地图和长期商业化系统组织成一套完整手游工程骨架。",
+        stage:
+          "仓库已有历史质量门禁记录：EditMode 502/502、PlayMode 26/26、静态检查 36 通过、Windows build smoke 成功；本批未打开 Unity Editor，截图来自源码统计、质量报告和交接文档，公开前需要在目标 Unity 环境重跑 Editor、设备和正式资源验收。",
+        features: ["渊脉克制", "巨兽操控", "肉鸽远征", "双视角切换", "抽卡与通行证"],
+        nextSteps: ["重跑 Unity Editor 验证", "接入正式表现资源", "准备设备实测", "确认后端与多人同步方案"],
+        links: {
+          detail: "/apps/abyssal-tide-rgp",
+          waitlist: "#contact-form",
+        },
+      },
+      {
+        id: 31,
+        slug: "lighthouse-island",
+        title: "灯塔岛",
+        tagline: "温柔陪伴异步社交 Unity 原型",
+        description:
+          "以海边灯塔岛、漂流瓶、温柔回应和世界温度反馈为核心的低压力异步社交游戏原型，配套 NestJS 后端、内容安全和运维脚本。",
+        image: "/media/projects/youxi-island.webp",
+        gallery: [
+          "/media/projects/youxi-island.webp",
+          "/media/projects/youxi-backend.webp",
+          "/media/projects/youxi-safety.webp",
+        ],
+        tech: ["Unity", "C#", "NestJS", "PostgreSQL", "Prisma"],
+        year: "2026",
+        role: "治愈社交游戏 / 全栈原型",
+        status: "building",
+        audience: "需要低压力表达和异步陪伴的用户、治愈游戏玩家、社交产品研究者",
+        value:
+          "把留言、回应和被看见的感受包装成可探索、可退出、无强社交压力的游戏体验。",
+        stage:
+          "Unity Mock API 原型骨架已整理，NestJS 后端本批验证 19 个 suite / 100 个测试通过，smoke/admin/backup 脚本语法检查通过；本机未安装 Unity Editor，客户端仍需 Editor 编译、LighthouseIsland 场景 Play 模式和真实后端联调。",
+        features: ["角色移动", "漂流瓶", "温柔回应", "世界温度反馈", "内容安全与审核"],
+        nextSteps: ["安装 Unity 并编译验证", "跑通 LighthouseIsland 场景", "完成 HTTP API 联调", "补移动端触控适配"],
+        links: {
+          detail: "/apps/lighthouse-island",
+          waitlist: "#contact-form",
+        },
+      },
+      {
+        id: 32,
+        slug: "claude-code-skills-lab",
+        title: "Claude Code 技能小仓库",
+        tagline: "独立 AI Agent 技能说明与工作流资产",
+        description:
+          "轻量 Claude Code 技能包，整理了浏览器自动化、时间输出、天气抓取和天气 SVG 生成等可复用技能说明。",
+        image: "/media/projects/claude-skills-index.webp",
+        gallery: [
+          "/media/projects/claude-skills-index.webp",
+          "/media/projects/claude-skills-browser.webp",
+          "/media/projects/claude-skills-weather.webp",
+        ],
+        tech: ["Claude Code", "SKILL.md", "Browser Automation", "Open-Meteo", "SVG"],
+        year: "2026",
+        role: "AI 工具资产 / 技能库",
+        status: "research",
+        audience: "AI Agent 使用者、自动化工作流开发者、技能库维护者",
+        value:
+          "把零散自动化能力写成可复用、可检索、可移植的技能说明，降低重复配置和临时提示词成本。",
+        stage:
+          "本地包含 4 个 SKILL.md：agent-browser、time-skill、weather-fetcher 和 weather-svg-creator；本批只验证文档结构和用途，不调用外部天气接口，公开前需要决定是否合并进正式技能目录并补充安装说明。",
+        features: ["浏览器自动化流程", "时间输出", "天气抓取说明", "SVG 天气卡片", "技能索引"],
+        nextSteps: ["整理安装路径", "补充示例输出", "决定是否并入正式技能目录", "增加技能测试样例"],
+        links: {
+          detail: "/apps/claude-code-skills-lab",
+          waitlist: "#contact-form",
+        },
+      },
     ],
   },
   {
