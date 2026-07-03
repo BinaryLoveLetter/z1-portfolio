@@ -835,6 +835,35 @@ export const projectCategories: ProjectCategory[] = [
           waitlist: "#contact-form",
         },
       },
+      {
+        id: 33,
+        slug: "cloud-deals",
+        title: "CloudDeals",
+        tagline: "云服务器优惠聚合与订阅通知平台",
+        description:
+          "面向开发者和站长的云服务器、VPS 与域名优惠聚合平台，覆盖厂商优惠列表、价格筛选、订阅通知、采集日志和厂商管理。",
+        image: "/media/projects/cloud-deals-home.webp",
+        gallery: [
+          "/media/projects/cloud-deals-home.webp",
+          "/media/projects/cloud-deals-subscribe.webp",
+          "/media/projects/cloud-deals-admin.webp",
+        ],
+        tech: ["FastAPI", "React", "SQLite", "Celery", "Redis"],
+        year: "2026",
+        role: "云资源价格监控 / 全栈工具",
+        status: "building",
+        audience: "开发者、独立站长、需要关注云服务器价格和促销的运维用户",
+        value:
+          "把分散在不同云厂商里的优惠信息统一采集、筛选和订阅，降低手动比价和错过促销的成本。",
+        stage:
+          "本地后端 72 个 pytest 测试通过，前端 TypeScript build 与 ESLint 通过；生产构建配合本地 SQLite 演示数据可展示 5 条 Contabo 优惠、订阅表单和厂商管理页。开发模式下 React StrictMode 会触发已知取消请求日志，生产公开前需要修复该 dev-only 挂载状态问题，并配置 PostgreSQL、Redis、Celery、通知凭证和生产密码。",
+        features: ["优惠套餐列表", "多维筛选", "订阅通知", "厂商管理", "采集任务记录"],
+        nextSteps: ["修复开发模式 StrictMode 请求状态", "补充更多厂商真实演示数据", "配置生产 Redis 与 Celery", "整理通知渠道和安全配置"],
+        links: {
+          detail: "/apps/cloud-deals",
+          waitlist: "#contact-form",
+        },
+      },
     ],
   },
   {
