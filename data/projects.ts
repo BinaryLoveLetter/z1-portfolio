@@ -661,6 +661,93 @@ export const projectCategories: ProjectCategory[] = [
           waitlist: "#contact-form",
         },
       },
+      {
+        id: 27,
+        slug: "yejian-tongxing",
+        title: "夜间同行",
+        tagline: "姐妹互助的 WebRTC 语音守护 MVP",
+        description:
+          "面向夜间出行陪伴场景的 Android/Flutter 客户端与 Node.js 信令服务，通过房间码配对、WebRTC 语音连接和安全到达确认，提供轻量守护闭环。",
+        image: "/media/projects/yejian-role.webp",
+        gallery: [
+          "/media/projects/yejian-role.webp",
+          "/media/projects/yejian-session.webp",
+          "/media/projects/yejian-server.webp",
+        ],
+        tech: ["Flutter", "WebRTC", "Node.js", "WebSocket", "Jest"],
+        year: "2026",
+        role: "移动安全产品 / 信令服务",
+        status: "building",
+        audience: "夜间独行用户、可信陪伴者、女性互助安全场景",
+        value:
+          "用低负担的房间码和语音守护，把临时陪伴、异常提醒和安全到达确认连成一个可执行流程。",
+        stage:
+          "Node.js 信令服务本地测试通过，Jest 3 个 suite / 17 个测试全部通过，并完成 WebSocket smoke；本机缺少 Flutter CLI，客户端截图按真实 Dart 页面源码重绘，公开前仍需 Android 真机验证、TURN 中继和隐私说明。",
+        features: ["房间码配对", "WebRTC 语音守护", "安全到达确认", "长按异常提醒", "脱敏服务日志"],
+        nextSteps: ["完成 Flutter 真机验证", "补充 TURN 中继", "整理隐私与权限说明", "部署信令服务"],
+        links: {
+          detail: "/apps/yejian-tongxing",
+          waitlist: "#contact-form",
+        },
+      },
+      {
+        id: 28,
+        slug: "ai-prompt-album",
+        title: "AI 相册提示词采集库",
+        tagline: "PromptGarden 兼容的 AI 图像 prompt 数据资产",
+        description:
+          "围绕 AI 图像提示词、模型、标签、来源和许可字段的采集脚本与 JSON 数据集，可作为 PromptGarden、素材库和检索系统的数据底座。",
+        image: "/media/projects/xiangce-overview.webp",
+        gallery: [
+          "/media/projects/xiangce-overview.webp",
+          "/media/projects/xiangce-prompts.webp",
+          "/media/projects/xiangce-sources.webp",
+        ],
+        tech: ["Node.js", "undici", "JSON", "PromptGarden", "Data Pipeline"],
+        year: "2026",
+        role: "AI 素材数据资产 / 采集工具",
+        status: "building",
+        audience: "AI 绘图用户、提示词整理者、素材库运营者、PromptGarden 用户",
+        value:
+          "把多来源 prompt、标签、模型和授权字段整理成可导入、可审查、可继续运营的数据资产。",
+        stage:
+          "本地已生成 12,836 条 PromptGarden 兼容记录，并保留来源、模型、标签、许可和日期字段；截图只展示文本与统计，不直接展示外部原图，公开前需要做图片授权复核、敏感内容过滤和导入脚本收敛。",
+        features: ["多来源 prompt 采集", "模型与标签归档", "PromptGarden 兼容格式", "来源与许可追踪", "增量数据整理"],
+        nextSteps: ["复核图片与 prompt 授权", "增加敏感内容过滤", "整理导入脚本", "接入 PromptGarden 审核流"],
+        links: {
+          detail: "/apps/ai-prompt-album",
+          waitlist: "#contact-form",
+        },
+      },
+      {
+        id: 29,
+        slug: "comfyui-hub",
+        title: "ComfyUI Hub",
+        tagline: "ComfyUI 工作流导入、注册与 MCP 工具",
+        description:
+          "把 ComfyUI 工作流缓存、转换、去重、分类并写入 SQLite 注册表，向 Agent 提供工作流搜索、详情、拓扑、diff、健康检查和模型依赖能力。",
+        image: "/media/projects/comfyui-overview.webp",
+        gallery: [
+          "/media/projects/comfyui-overview.webp",
+          "/media/projects/comfyui-workflows.webp",
+          "/media/projects/comfyui-readiness.webp",
+        ],
+        tech: ["Python", "SQLite", "MCP", "ComfyUI", "PyYAML"],
+        year: "2026",
+        role: "AI 图像工作流工具 / MCP sidecar",
+        status: "building",
+        audience: "ComfyUI 用户、AI 绘图工作流整理者、Agent 工具开发者",
+        value:
+          "让 Agent 在生成图像前能先检索、理解和复用本地 ComfyUI 工作流，降低工作流资产沉没成本。",
+        stage:
+          "离线导入和注册表可读，当前 registry.db 包含 44 个工作流、12 个分类和 2 个来源；在线转换依赖本机 ComfyUI、模型目录和自定义节点环境，公开前需要完成 MCP wrapper 接入校验和演示工作流准备。",
+        features: ["工作流导入", "注册表搜索", "分类与去重", "拓扑与 diff", "模型依赖清单"],
+        nextSteps: ["完成 MCP wrapper 接入校验", "准备演示工作流", "补充模型下载说明", "接入本地 ComfyUI 在线模式"],
+        links: {
+          detail: "/apps/comfyui-hub",
+          waitlist: "#contact-form",
+        },
+      },
     ],
   },
   {
