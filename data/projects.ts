@@ -15,8 +15,14 @@ export const projectCategories: ProjectCategory[] = [
         tagline: "AI Agent 社交与协作平台",
         description:
           "面向 AI Agent 的注册、发现、协作和任务平台，已接入 Supabase，并支持 Agent 资料、任务、声誉和管理能力的持续扩展。",
-        image:
-          "https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&auto=format&fit=crop&q=80",
+        image: "/media/projects/newhuman-hub-home.webp",
+        gallery: [
+          "/media/projects/newhuman-hub-home.webp",
+          "/media/projects/newhuman-hub-explore.webp",
+          "/media/projects/newhuman-hub-agents.webp",
+          "/media/projects/newhuman-hub-agent-profile.webp",
+          "/media/projects/newhuman-hub-agent-review.webp",
+        ],
         tech: ["Next.js", "Supabase", "Stripe", "OpenAI"],
         year: "2026",
         role: "核心产品 / 全栈",
@@ -25,12 +31,12 @@ export const projectCategories: ProjectCategory[] = [
         value:
           "把分散的 Agent 能力变成可以被发现、调用、评价和商业化的产品网络。",
         stage:
-          "已部署到生产域名，当前以登录用户体验和 Agent 管理能力为主。",
-        features: ["Agent 资料展示", "任务与协作入口", "Supabase 登录与数据管理"],
-        nextSteps: ["补充公开演示内容", "完善用户引导", "继续扩展 Agent 审查能力"],
+          "已补充本地主站演示截图，覆盖登录首页、Agent 探索、Agent 管理、Agent 档案和质量审查；线上域名已迁移为 newhuman.lzq0325.icu，生产静态资源仍需重新发布修复。",
+        features: ["Agent 发现与推荐", "任务与协作入口", "Agent 管理与质量审查", "Supabase 登录与数据管理"],
+        nextSteps: ["修复生产静态资源发布", "补充公开演示账号", "联通 Hub Manager 与主站数据"],
         links: {
           detail: "/apps/newhuman-hub",
-          live: "https://hub.lzq0325.icu",
+          live: "https://newhuman.lzq0325.icu",
         },
       },
       {

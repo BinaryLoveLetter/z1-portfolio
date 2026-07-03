@@ -56,7 +56,7 @@
 
 | 网站项目 | slug | 当前状态 | 建议 |
 | --- | --- | --- | --- |
-| NewHuman Hub | `newhuman-hub` | 使用外部图片作为封面，未见本地截图素材 | 如果后续要提升首页可信度，应补真实后台/Agent 页截图 |
+| NewHuman Hub | `newhuman-hub` | 5 张轮播图 | 已补本地主站演示截图，覆盖登录首页、Agent 探索、Agent 管理、Agent 档案和质量审查；线上入口改为 `https://newhuman.lzq0325.icu`，生产静态资源仍需重新发布修复 |
 | BinaryLoveLetter | `z1` | 网站本体使用外部图片作为封面，未配置轮播 | 可后续补项目中心、详情页和创作档案截图 |
 
 ## 不建议作为新项目重复接入
