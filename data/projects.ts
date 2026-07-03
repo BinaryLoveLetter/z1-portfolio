@@ -293,6 +293,99 @@ export const projectCategories: ProjectCategory[] = [
           waitlist: "#contact-form",
         },
       },
+      {
+        id: 15,
+        slug: "promptgarden",
+        title: "PromptGarden",
+        tagline: "AI 图像提示词素材库",
+        description:
+          "自托管的图像提示词画廊，支持公开素材浏览、关键词筛选、标签聚合、详情查看、收藏、投稿创建和审核后台。",
+        image: "/media/projects/promptgarden-gallery.webp",
+        gallery: [
+          "/media/projects/promptgarden-gallery.webp",
+          "/media/projects/promptgarden-detail.webp",
+          "/media/projects/promptgarden-search.webp",
+          "/media/projects/promptgarden-create.webp",
+        ],
+        tech: ["Node.js", "SQLite", "React", "Prompt Library"],
+        year: "2026",
+        role: "AI 素材工具 / 全栈",
+        status: "building",
+        audience: "AI 绘图用户、提示词整理者、内容创作者",
+        value:
+          "把零散的图像提示词、标签和生成结果沉淀成可检索、可收藏、可投稿的素材库。",
+        stage:
+          "本地可完整启动，已验证图库、详情、搜索和投稿创建页；公开前需要确认线上存储、账号策略和素材授权说明。",
+        features: ["素材图库", "提示词详情", "标签筛选", "投稿创建", "审核后台"],
+        nextSteps: ["部署公开演示站", "补充演示账号", "完善素材授权与免责声明"],
+        links: {
+          detail: "/apps/promptgarden",
+          waitlist: "#contact-form",
+        },
+      },
+      {
+        id: 16,
+        slug: "becoming-psych",
+        title: "成为心理成长 App",
+        tagline: "科学心理成长与自我觉察工具",
+        description:
+          "移动优先的心理成长应用，覆盖心理学百科、CBT 练习、自我测评、概念图谱、成长日记和个人仪表盘。",
+        image: "/media/projects/psych-home.webp",
+        gallery: [
+          "/media/projects/psych-home.webp",
+          "/media/projects/psych-assessment.webp",
+          "/media/projects/psych-cbt.webp",
+          "/media/projects/psych-concept-graph.webp",
+          "/media/projects/psych-diary.webp",
+          "/media/projects/psych-dashboard.webp",
+        ],
+        tech: ["React", "Vite", "Zustand", "Recharts", "PWA"],
+        year: "2026",
+        role: "心理产品原型 / 前端",
+        status: "building",
+        audience: "希望做自我觉察、情绪记录和心理学学习的个人用户",
+        value:
+          "把心理学知识、测评结果和日常练习放在同一个本地优先的成长空间里。",
+        stage:
+          "本地前端可启动，已完成引导、首页、测评、CBT、概念图谱、日记和仪表盘截图；公开前需要补充心理健康免责声明和数据隐私说明。",
+        features: ["心理学百科", "CBT 练习", "自我测评", "概念图谱", "成长日记"],
+        nextSteps: ["补充免责声明", "确认数据存储策略", "准备移动端演示入口"],
+        links: {
+          detail: "/apps/becoming-psych",
+          waitlist: "#contact-form",
+        },
+      },
+      {
+        id: 17,
+        slug: "short-video-hub",
+        title: "短视频内容中台",
+        tagline: "多平台短视频运营与自动化中台",
+        description:
+          "面向短视频运营的统一中台，规划覆盖账号管理、内容工作室、热点监控、互动管理、素材库、项目管理和 API 设置。",
+        image: "/media/projects/shortvideo-studio.webp",
+        gallery: [
+          "/media/projects/shortvideo-studio.webp",
+          "/media/projects/shortvideo-trending.webp",
+          "/media/projects/shortvideo-interact.webp",
+          "/media/projects/shortvideo-settings.webp",
+          "/media/projects/shortvideo-accounts.webp",
+        ],
+        tech: ["FastAPI", "Typer", "SQLite", "React", "Vite"],
+        year: "2026",
+        role: "运营中台 / 全栈",
+        status: "building",
+        audience: "短视频团队、内容运营、矩阵号管理者",
+        value:
+          "把采集、发布、互动、素材和项目管理整合成可自动化的运营工作台。",
+        stage:
+          "本地 FastAPI 与 Web 前端可联动启动，已验证带鉴权的多内页展示；当前示例库为空，公开前需要准备演示数据和平台接入边界。",
+        features: ["内容工作室", "热点监控", "互动管理", "素材库", "账号管理"],
+        nextSteps: ["补充演示数据", "确认平台接入范围", "整理部署与鉴权说明"],
+        links: {
+          detail: "/apps/short-video-hub",
+          waitlist: "#contact-form",
+        },
+      },
     ],
   },
   {
