@@ -195,9 +195,12 @@ export const projectCategories: ProjectCategory[] = [
         tagline: "AI 编程智能体与工具链",
         description:
           "覆盖 Go 服务、React 前端、TUI、MCP 协议、LSP 集成和插件系统的 AI 编程智能体项目。",
-        image: "/media/projects/alaric-dashboard.webp",
+        image: "/media/projects/alaric-workbench.webp",
         gallery: [
-          "/media/projects/alaric-dashboard.webp",
+          "/media/projects/alaric-workbench.webp",
+          "/media/projects/alaric-workspace.webp",
+          "/media/projects/alaric-diagnostics.webp",
+          "/media/projects/alaric-command-center.webp",
         ],
         tech: ["Go", "React", "Bubble Tea", "SQLite"],
         year: "2026",
@@ -206,9 +209,9 @@ export const projectCategories: ProjectCategory[] = [
         audience: "开发者、自动化工程团队、AI 编程工具用户",
         value: "把编程辅助能力从单次对话推进到可扩展的工具链系统。",
         stage:
-          "前端控制台可本地启动，已截图任务入口；公开版需要收敛一个稳定演示场景，并重跑干净会话素材。",
-        features: ["任务入口", "本地门禁", "MCP 集成", "插件式扩展"],
-        nextSteps: ["确定演示脚本", "制作架构说明", "补齐安装与使用文档"],
+          "React Web UI 可本地启动，本批用本地演示 API 验证工作台、文件树、验证状态和命令中心截图；公开前需要接入真实 Go 服务、鉴权和演示会话。",
+        features: ["会话工作台", "文件树", "验证与健康面板", "命令中心", "MCP 与 Agent 能力"],
+        nextSteps: ["接入真实 Go Web 服务", "准备演示会话", "补齐安装和配置文档", "确认公开鉴权策略"],
         links: {
           detail: "/apps/alaric",
           waitlist: "#contact-form",
@@ -626,6 +629,35 @@ export const projectCategories: ProjectCategory[] = [
         nextSteps: ["制作安装包", "准备示例素材", "确认模型下载策略", "整理隐私说明"],
         links: {
           detail: "/apps/ai-media-butler",
+          waitlist: "#contact-form",
+        },
+      },
+      {
+        id: 26,
+        slug: "content-crawler",
+        title: "ContentCrawler",
+        tagline: "内容采集、提取与 MCP sidecar 工具",
+        description:
+          "面向内容研究和 AI 工作流的 Python 异步采集工具，提供 HTML 提取、URL 计划、受控抓取和 MCP sidecar 能力，并强调脱敏输出与执行边界。",
+        image: "/media/projects/content-crawler-sidecar.webp",
+        gallery: [
+          "/media/projects/content-crawler-sidecar.webp",
+          "/media/projects/content-crawler-extract.webp",
+          "/media/projects/content-crawler-plan.webp",
+        ],
+        tech: ["Python", "asyncio", "httpx", "Playwright", "MCP"],
+        year: "2026",
+        role: "内容采集工具 / MCP sidecar",
+        status: "building",
+        audience: "内容研究者、数据采集团队、AI 工作流开发者",
+        value:
+          "把抓取、提取和计划分析变成可审计、可控、可接入自动化流程的本地能力。",
+        stage:
+          "后端工具可本地导入并生成只读/受控 sidecar payload，本批截图由真实脱敏 payload 生成报告页；无长期 Web UI，公开前需要明确合法合规边界、任务队列和部署方式。",
+        features: ["HTML 内容提取", "URL 计划摘要", "SSRF 防护", "媒体下载边界", "MCP sidecar"],
+        nextSteps: ["整理合法合规说明", "设计公开演示界面", "确认受控 crawl profile", "补充部署文档"],
+        links: {
+          detail: "/apps/content-crawler",
           waitlist: "#contact-form",
         },
       },
