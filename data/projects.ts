@@ -163,21 +163,26 @@ export const projectCategories: ProjectCategory[] = [
       {
         id: 6,
         slug: "agentprompt",
-        title: "AgentPrompt",
-        tagline: "提示词优化与 Agent 协议实验",
+        title: "AgentPrompt 智联提示协议",
+        tagline: "提示词优化、诊断与 Agent 协议实验",
         description:
-          "围绕提示词优化、A2A/MCP 协议和 Gradio/FastAPI 交互界面的 AI 工具项目。",
-        image:
-          "https://images.unsplash.com/photo-1676299081847-824916de030a?w=800&auto=format&fit=crop&q=80",
-        tech: ["Python", "FastAPI", "Pydantic", "Gradio"],
+          "围绕提示词优化、质量诊断、A2A/MCP 协议和 Gradio/FastAPI 交互界面的 AI 工具项目。",
+        image: "/media/projects/agentprompt-workbench.webp",
+        gallery: [
+          "/media/projects/agentprompt-workbench.webp",
+          "/media/projects/agentprompt-diagnosis.webp",
+          "/media/projects/agentprompt-templates.webp",
+        ],
+        tech: ["Python", "FastAPI", "Gradio", "A2A", "MCP"],
         year: "2026",
         role: "AI 工具 / 后端服务",
         status: "building",
         audience: "Prompt 工程师、Agent 开发者、AI 产品团队",
-        value: "把提示词调试、优化和协议实验沉淀成可复用工具。",
-        stage: "适合作为内部工具先稳定，再开放为开发者工具。",
-        features: ["提示词优化", "协议实验", "可视化调试界面"],
-        nextSteps: ["整理核心用例", "增加示例任务", "准备开发者文档"],
+        value: "把提示词调试、诊断、优化和协议实验沉淀成可复用工作台。",
+        stage:
+          "FastAPI 服务和 Gradio 工作台可本地启动，已验证提示词输入、快速诊断、模板库和状态面板截图；公开前需要确定模型调用策略、演示样例和开发者文档。",
+        features: ["提示词优化", "快速诊断", "模板库", "协议实验", "可视化调试界面"],
+        nextSteps: ["整理核心用例", "增加演示任务", "确认模型调用策略", "准备开发者文档"],
         links: {
           detail: "/apps/agentprompt",
           waitlist: "#contact-form",
@@ -560,6 +565,67 @@ export const projectCategories: ProjectCategory[] = [
         nextSteps: ["微信开发者工具真机预览", "复核生产域名", "清理演示数据"],
         links: {
           detail: "/apps/supei",
+          waitlist: "#contact-form",
+        },
+      },
+      {
+        id: 24,
+        slug: "newhuman-hub-manager",
+        title: "NewHuman Hub Manager",
+        tagline: "NewHuman Hub 的 Agent 运维管理台",
+        description:
+          "面向 NewHuman Hub 的独立管理面板，覆盖 Agent 注册同步、运行监控、商店审核、任务管理和工作流编排。",
+        image: "/media/projects/newhuman-hub-manager-dashboard.webp",
+        gallery: [
+          "/media/projects/newhuman-hub-manager-dashboard.webp",
+          "/media/projects/newhuman-hub-manager-monitor.webp",
+          "/media/projects/newhuman-hub-manager-store.webp",
+          "/media/projects/newhuman-hub-manager-workflow.webp",
+        ],
+        tech: ["React", "Vite", "Express", "Recharts", "Hub API"],
+        year: "2026",
+        role: "Agent 运维平台 / 管理后台",
+        status: "building",
+        audience: "Agent 平台管理员、自动化运维团队、AI 服务运营者",
+        value:
+          "把 Agent 状态、商店上架、审核、任务和工作流集中到一个可以持续运营的管理台里。",
+        stage:
+          "前端和 Express 后端可本地启动；本批截图使用本地演示接口数据验证仪表盘、监控、商店和工作流页面，公开前需要接入真实 Hub/OpenClaw 服务、鉴权和部署配置。",
+        features: ["运营仪表盘", "Agent 在线监控", "商店与审核", "任务管理", "工作流编排"],
+        nextSteps: ["接入真实 Hub 服务", "整理鉴权策略", "配置生产代理", "补充运维文档"],
+        links: {
+          detail: "/apps/newhuman-hub-manager",
+          waitlist: "#contact-form",
+        },
+      },
+      {
+        id: 25,
+        slug: "ai-media-butler",
+        title: "AI 媒体管家",
+        tagline: "本地优先的桌面媒体管理与 AI 工作台",
+        description:
+          "面向照片和视频资产的本地桌面应用，提供智能搜索、AI 抠图、相似去重、标签整理、设备扫描和模型配置能力。",
+        image: "/media/projects/ai-media-butler-welcome.webp",
+        gallery: [
+          "/media/projects/ai-media-butler-welcome.webp",
+          "/media/projects/ai-media-butler-search.webp",
+          "/media/projects/ai-media-butler-dedup.webp",
+          "/media/projects/ai-media-butler-matting.webp",
+          "/media/projects/ai-media-butler-settings.webp",
+        ],
+        tech: ["Python", "PySide6", "SQLite", "ONNX Runtime", "OpenCV"],
+        year: "2026",
+        role: "桌面应用 / 本地 AI 工具",
+        status: "building",
+        audience: "摄影用户、视频创作者、本地素材管理者、隐私敏感用户",
+        value:
+          "把媒体检索、去重、抠图和标签管理放到本地运行，降低素材整理和隐私处理成本。",
+        stage:
+          "PySide6 桌面窗口可在 Windows 本机渲染，已验证欢迎页、搜索中心、智能去重、智能抠图和设置页截图；公开前需要完成打包、模型下载策略和示例素材演示。",
+        features: ["本地媒体扫描", "自然语言搜索", "智能去重", "一键抠图", "模型与 GPU 设置"],
+        nextSteps: ["制作安装包", "准备示例素材", "确认模型下载策略", "整理隐私说明"],
+        links: {
+          detail: "/apps/ai-media-butler",
           waitlist: "#contact-form",
         },
       },
