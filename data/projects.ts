@@ -36,7 +36,7 @@ export const projectCategories: ProjectCategory[] = [
         nextSteps: ["修复生产静态资源发布", "补充公开演示账号", "联通 Hub Manager 与主站数据"],
         links: {
           detail: "/apps/newhuman-hub",
-          live: "https://newhuman.lzq0325.icu",
+          waitlist: "#contact-form",
         },
       },
       {

@@ -56,7 +56,7 @@
 
 | 网站项目 | slug | 当前状态 | 建议 |
 | --- | --- | --- | --- |
-| NewHuman Hub | `newhuman-hub` | 5 张轮播图 | 已补本地主站演示截图，覆盖登录首页、Agent 探索、Agent 管理、Agent 档案和质量审查；线上入口改为 `https://newhuman.lzq0325.icu`，生产静态资源仍需重新发布修复 |
+| NewHuman Hub | `newhuman-hub` | 5 张轮播图 | 已补本地主站演示截图，覆盖登录首页、Agent 探索、Agent 管理、Agent 档案和质量审查；`https://newhuman.lzq0325.icu` 当前静态资源 404，已暂改联系入口，待重新发布修复后恢复 |
 | BinaryLoveLetter | `z1` | 6 张轮播图 | 已补网站本体真实截图，覆盖首页、项目中心、详情页、创作档案、简历和联系区 |
 
 ## 不建议作为新项目重复接入
