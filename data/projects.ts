@@ -63,12 +63,12 @@ export const projectCategories: ProjectCategory[] = [
         value:
           "把创意、人物、章节、参考库和导出流程集中到一个可持续创作的工具里。",
         stage:
-          "Web/API 本地可启动并完成书阁、书卷列表、作品详情、章节区、批量生成和帮助页截图；线上入口已部署，LLM Key 由用户自行配置。",
+          "Web/API 本地可启动并完成书阁、书卷列表、作品详情、章节区、批量生成和帮助页截图；原 Render 线上入口当前返回 404，公开体验入口待恢复后再重新开放。",
         features: ["长文生成", "角色与世界观管理", "参考库检索", "导出与发布检查"],
-        nextSteps: ["复核线上域名稳定性", "补充示例小说", "优化公开用户引导"],
+        nextSteps: ["恢复 Render 线上服务", "补充示例小说", "优化公开用户引导"],
         links: {
           detail: "/apps/writ",
-          live: "https://writ.onrender.com",
+          waitlist: "#contact-form",
         },
       },
       {
@@ -93,12 +93,12 @@ export const projectCategories: ProjectCategory[] = [
         audience: "短剧团队、内容工作室、AI 视频创作者、商品图接单用户",
         value: "把分散的 AI 生成步骤沉淀成可复用的项目工作台，降低批量内容生产的组织成本。",
         stage:
-          "已部署到 Netlify 并绑定正式子域名；本地短剧漫剧工作台可演示，商品图入口已加入导航。",
+          "本地短剧漫剧工作台和商品图接单区可演示；原正式子域名当前 DNS 解析失败，公开体验入口待域名恢复后再重新开放。",
         features: ["角色资产管理", "剧本与分镜工作流", "漫画交付流程", "商品图接单区"],
-        nextSteps: ["补充商品图示例项目", "继续验证真实 API 调用链路", "优化移动端体验"],
+        nextSteps: ["修复正式子域名 DNS", "补充商品图示例项目", "继续验证真实 API 调用链路"],
         links: {
           detail: "/apps/studgoon",
-          live: "https://studgoon.lzq0325.icu",
+          waitlist: "#contact-form",
         },
       },
       {
@@ -120,12 +120,12 @@ export const projectCategories: ProjectCategory[] = [
         status: "live",
         audience: "AI 产品开发者、内容研究者、趋势观察者",
         value: "把分散的 AI 动态整理成可筛选、可接入、可复用的数据面板。",
-        stage: "已完成部署排查和健康检查；本地前后端可启动，安全本地后端可提供演示热点数据。",
+        stage: "已完成本地前后端演示和安全本地后端健康检查；原线上入口当前解析异常并不可访问，公开体验入口待恢复后再开放。",
         features: ["AI 热点列表", "分类与时间筛选", "日报与趋势观察", "Agent 接入说明"],
-        nextSteps: ["确认线上数据源和抓取策略", "完善去重逻辑", "补充 Agent 接入说明"],
+        nextSteps: ["恢复线上域名解析和服务", "确认线上数据源和抓取策略", "完善去重逻辑"],
         links: {
           detail: "/apps/aihot",
-          live: "https://aihot.virxact.com",
+          waitlist: "#contact-form",
         },
       },
     ],

@@ -20,9 +20,9 @@
 
 | 本地目录 | 网站项目 | slug | 截图状态 | 判断 |
 | --- | --- | --- | --- | --- |
-| `writ` | Writ 写作工具 | `writ` | 6 张轮播图 | 已完成，后续只补线上稳定性和示例内容 |
-| `studgoon` | StudGoon 短剧工具 | `studgoon` | 5 张轮播图 | 已完成，已补商品接单区等截图 |
-| `Aihot` | Aihot | `aihot` | 3 张轮播图 | 已完成，已补热点列表和详情 |
+| `writ` | Writ 写作工具 | `writ` | 6 张轮播图 | 已完成；原 Render 入口当前 404，已暂改联系入口，后续恢复线上服务 |
+| `studgoon` | StudGoon 短剧工具 | `studgoon` | 5 张轮播图 | 已完成，已补商品接单区等截图；原正式子域名当前 DNS 解析失败，已暂改联系入口 |
+| `Aihot` | Aihot | `aihot` | 3 张轮播图 | 已完成，已补热点列表和详情；原线上入口当前解析异常，已暂改联系入口 |
 | `zhongyi` | 中医知识库 | `zhongyi` | 4 张轮播图 | 已完成，注意免责声明和数据来源 |
 | `computer-sj` | AgentPrompt 智联提示协议 | `agentprompt` | 3 张轮播图 | 已覆盖，不要再按 `computer-sj` 新增项目 |
 | `z9` | Alaric | `alaric` | 4 张轮播图，素材目录另有 1 张备用图 | 已覆盖 |
