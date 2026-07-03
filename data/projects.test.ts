@@ -42,6 +42,17 @@ describe('allProjects', () => {
     });
   });
 
+  it('项目轮播图路径有效，并包含封面图', () => {
+    allProjects
+      .filter((project) => project.gallery?.length)
+      .forEach((project) => {
+        expect(project.gallery).toContain(project.image);
+        project.gallery?.forEach((image) => {
+          expect(image).toMatch(/^(\/|https:\/\/)/);
+        });
+      });
+  });
+
   it('未上线项目有候补联系入口', () => {
     allProjects
       .filter((project) => !project.links.live)

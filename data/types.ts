@@ -21,6 +21,7 @@ export interface Project {
   tagline: string;
   description: string;
   image: string;
+  gallery?: string[];
   tech: string[];
   year: string;
   role: string;

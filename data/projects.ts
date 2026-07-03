@@ -66,6 +66,13 @@ export const projectCategories: ProjectCategory[] = [
         description:
           "围绕短剧、漫剧和商品图内容生产的工具链，把角色资产、剧本、分镜、漫画交付和商品图生成拆成可操作的生产流程。",
         image: "/media/projects/studgoon-studio-workbench.webp",
+        gallery: [
+          "/media/projects/studgoon-studio-workbench.webp",
+          "/media/projects/studgoon-product-workbench-populated.webp",
+          "/media/projects/studgoon-product-order-dashboard.webp",
+          "/media/projects/studgoon-product-quality-board.webp",
+          "/media/projects/studgoon-product-portfolio-tools.webp",
+        ],
         tech: ["Vite", "Preact", "IndexedDB", "RunningHub"],
         year: "2026",
         role: "内容生产平台",
@@ -89,6 +96,11 @@ export const projectCategories: ProjectCategory[] = [
         description:
           "实时追踪 AI 圈热点、日报和 Agent 接入能力的情报面板，用于聚合、展示和筛选 AI 相关信息流。",
         image: "/media/projects/aihot-dashboard.webp",
+        gallery: [
+          "/media/projects/aihot-dashboard.webp",
+          "/media/projects/aihot-hotspot-list.webp",
+          "/media/projects/aihot-hotspot-detail.webp",
+        ],
         tech: ["React", "Vite", "TypeScript", "Express"],
         year: "2026",
         role: "前端产品 / 数据聚合",
@@ -235,6 +247,12 @@ export const projectCategories: ProjectCategory[] = [
         description:
           "围绕匿名、笔名和实名三种身份的自由切换与隔离设计，探索不同表达场景下的社交身份边界。",
         image: "/media/projects/kaleido-register.webp",
+        gallery: [
+          "/media/projects/kaleido-register.webp",
+          "/media/projects/kaleido-register-filled.webp",
+          "/media/projects/kaleido-inner-home-feed.webp",
+          "/media/projects/kaleido-inner-gifts.webp",
+        ],
         tech: ["Next.js", "TypeScript", "Prisma", "Auth"],
         year: "2026",
         role: "社交产品实验",
@@ -242,7 +260,7 @@ export const projectCategories: ProjectCategory[] = [
         audience: "需要区分真实身份、创作身份和匿名表达的人",
         value: "让同一个人用不同身份参与不同社交语境，并减少身份混杂带来的表达压力。",
         stage:
-          "本地登录和注册页可访问，内页能力需要演示账号、数据库和隐私边界确认后再公开展示。",
+          "已接入本机 PostgreSQL 临时库完成 Prisma 建表和种子数据初始化，可登录演示账号进入情绪广场和信物箱；正式公开前仍需确认线上数据库、隐私说明和演示账号策略。",
         features: ["手机号注册登录", "多身份定位", "身份隔离设计", "社交产品原型"],
         nextSteps: ["确认是否公开", "准备演示账号或访客模式", "确认隐私说明"],
         links: {
@@ -335,6 +353,12 @@ export const projectCategories: ProjectCategory[] = [
         description:
           "以移动端竖屏阅读和选择为核心，呈现修仙题材的剧情推进、入门引导和轻交互体验。",
         image: "/media/projects/modao-lunhui-game.webp",
+        gallery: [
+          "/media/projects/modao-lunhui-game.webp",
+          "/media/projects/modao-lunhui-main-menu.webp",
+          "/media/projects/modao-lunhui-run-choice.webp",
+          "/media/projects/modao-lunhui-run-dashboard.webp",
+        ],
         tech: ["Vite", "TypeScript", "Vitest", "Game UI"],
         year: "2026",
         role: "游戏实验 / 前端原型",

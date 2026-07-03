@@ -15,6 +15,7 @@ import { projectStatusText, projectStatusClass } from "@/data/types";
 import { siteConfig } from "@/data/site";
 import SmartLink from "@/components/SmartLink";
 import BackToTop from "@/components/BackToTop";
+import ProjectGallery from "@/components/ProjectGallery";
 import zhCN from "@/locales/zh-CN";
 
 const DEFAULT_CONTACT_FORM_HREF = "/#contact-form";
@@ -99,6 +100,7 @@ export default async function ProjectDetailPage({
   const docsAriaLabel = project.links.docs?.startsWith("http")
     ? `${project.title}，${t.projectDetail.viewDocs}（${t.common.externalAriaSuffix}）`
     : `${project.title}，${t.projectDetail.viewDocs}`;
+  const galleryImages = project.gallery?.length ? project.gallery : [project.image];
 
   return (
     <>
@@ -255,6 +257,10 @@ export default async function ProjectDetailPage({
           </div>
         </div>
       </section>
+
+      {project.gallery?.length ? (
+        <ProjectGallery title={project.title} images={galleryImages} />
+      ) : null}
 
       <section className="mx-auto grid max-w-6xl gap-5 px-4 py-12 sm:px-6 md:gap-6 md:py-20 lg:grid-cols-3 lg:gap-8 lg:px-8">
         <div className="lg:col-span-2">
