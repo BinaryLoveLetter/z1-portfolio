@@ -417,6 +417,93 @@ export const projectCategories: ProjectCategory[] = [
           waitlist: "#contact-form",
         },
       },
+      {
+        id: 19,
+        slug: "claude-code-rebuilt",
+        title: "Claude Code Rebuilt",
+        tagline: "类 Claude Code 的本地桌面工作台",
+        description:
+          "围绕会话、文件浏览、命令面板、设置面板、工具记录和 Git 上下文组织的本地 AI 编程工作台，用 React 复刻桌面式编码助手体验。",
+        image: "/media/projects/z10-workbench.webp",
+        gallery: [
+          "/media/projects/z10-workbench.webp",
+          "/media/projects/z10-command-palette.webp",
+          "/media/projects/z10-settings.webp",
+        ],
+        tech: ["React", "Vite", "TypeScript", "Tailwind CSS", "WebSocket"],
+        year: "2026",
+        role: "AI 编程工作台 / 前端",
+        status: "building",
+        audience: "希望把 AI 编程、文件上下文和本地工具统一到桌面界面的开发者",
+        value:
+          "把对话、文件树、命令面板、模型配置和工具状态放进同一个可操作界面，降低本地 Agent 工作流的割裂感。",
+        stage:
+          "前端工作台可本地启动，已用演示数据验证会话区、文件区、命令面板和设置面板；公开前需要接入稳定后端、确认权限边界和安装流程。",
+        features: ["会话工作台", "文件浏览", "命令面板", "模型与工具配置", "Git 上下文"],
+        nextSteps: ["接入稳定后端服务", "补充安装说明", "完善权限确认流程"],
+        links: {
+          detail: "/apps/claude-code-rebuilt",
+          waitlist: "#contact-form",
+        },
+      },
+      {
+        id: 20,
+        slug: "securecrawler",
+        title: "SecureCrawler",
+        tagline: "私有安全爬虫与资产分析套件",
+        description:
+          "个人私有使用的安全智能爬虫与资产分析平台，覆盖授权目标下的扫描任务、资产发现、威胁情报、漏洞关联、安全检测和定时任务看板。",
+        image: "/media/projects/securecrawler-dashboard.webp",
+        gallery: [
+          "/media/projects/securecrawler-dashboard.webp",
+          "/media/projects/securecrawler-intel.webp",
+          "/media/projects/securecrawler-schedules.webp",
+        ],
+        tech: ["Python", "FastAPI", "React", "SQLite", "Recharts"],
+        year: "2026",
+        role: "安全工具 / 私有运维平台",
+        status: "building",
+        audience: "有授权资产巡检需求的个人运维者、安全研究者和自动化工具开发者",
+        value:
+          "把资产发现、威胁情报、漏洞关联和定时扫描组织成一个本地优先的安全运维控制台。",
+        stage:
+          "前端看板可本地启动，已用本地演示数据验证安全态势、威胁情报和定时任务页面；该项目仅面向明确授权范围，公开前需要继续脱敏配置、确认演示数据和安全边界。",
+        features: ["扫描任务看板", "资产发现", "威胁情报", "漏洞关联", "定时扫描"],
+        nextSteps: ["补齐脱敏演示数据", "确认公开展示范围", "整理授权与安全说明"],
+        links: {
+          detail: "/apps/securecrawler",
+          waitlist: "#contact-form",
+        },
+      },
+      {
+        id: 21,
+        slug: "ecommerce-thesis-kit",
+        title: "毕业设计电商视觉套件",
+        tagline: "电商毕业设计页面与商品视觉交付包",
+        description:
+          "面向电商毕业设计和作品展示的视觉交付项目，包含耳机、咖啡、杯子等主题的首页、轮播、商品主图、详情页、活动页、品牌页和售后页素材。",
+        image: "/media/projects/ecommerce-thesis-headphones.webp",
+        gallery: [
+          "/media/projects/ecommerce-thesis-headphones.webp",
+          "/media/projects/ecommerce-thesis-coffee.webp",
+          "/media/projects/ecommerce-thesis-cups.webp",
+        ],
+        tech: ["HTML", "CSS", "AI Image", "Product Design"],
+        year: "2026",
+        role: "电商视觉 / 页面交付",
+        status: "building",
+        audience: "需要电商毕业设计、商品页样机和作品集素材的学生或设计展示场景",
+        value:
+          "把首页视觉、商品主图、详情说明、活动引流和售后保障统一成可展示的电商页面素材包。",
+        stage:
+          "本地已有多套成品图和素材拼图，可作为作品集展示；后续如果要公开体验，需要把静态交付物整理成可访问的演示站。",
+        features: ["电商首页", "商品主图", "详情页素材", "活动引流页", "售后服务页"],
+        nextSteps: ["整理静态演示站", "统一素材命名", "补充更多商品主题"],
+        links: {
+          detail: "/apps/ecommerce-thesis-kit",
+          waitlist: "#contact-form",
+        },
+      },
     ],
   },
   {
