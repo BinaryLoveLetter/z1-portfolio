@@ -890,17 +890,25 @@ export const projectCategories: ProjectCategory[] = [
         tagline: "个人品牌与项目中心",
         description:
           "当前个人网站本体，用于统一展示项目、能力、联系方式和可产品化项目入口。",
-        image:
-          "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&auto=format&fit=crop&q=80",
+        image: "/media/projects/z1-home-hero.webp",
+        gallery: [
+          "/media/projects/z1-home-hero.webp",
+          "/media/projects/z1-project-center.webp",
+          "/media/projects/z1-project-detail.webp",
+          "/media/projects/z1-creations.webp",
+          "/media/projects/z1-resume.webp",
+          "/media/projects/z1-contact.webp",
+        ],
         tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
         year: "2026",
         role: "个人品牌 / 项目门户",
         status: "live",
         audience: "访客、潜在用户、合作方、项目评审者",
         value: "把所有项目从本地目录升级成可理解、可访问、可继续转化的公开入口。",
-        stage: "正在把已部署项目逐步加入正式项目列表。",
-        features: ["项目中心", "产品详情页", "公开状态展示"],
-        nextSteps: ["补充真实截图", "接入更多线上项目", "持续优化产品说明"],
+        stage:
+          "网站本体已完成首页、项目中心、详情页、创作档案、简历和联系区的真实截图轮播；当前重点是继续补齐项目说明并保持线上展示稳定。",
+        features: ["项目中心", "产品详情页", "创作档案", "简历入口", "联系表单"],
+        nextSteps: ["继续接入更多线上项目", "补充更细的项目筛选和标签", "持续优化产品说明"],
         links: {
           detail: "/apps/z1",
           live: "/",
