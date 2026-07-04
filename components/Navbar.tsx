@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { ChevronRight, Menu, X } from "lucide-react";
 import { siteConfig } from "@/data/site";
@@ -34,22 +35,23 @@ function usePrefersReducedMotion() {
 
 export default function Navbar() {
   const t = useLocale();
+  const pathname = usePathname();
   const prefersReducedMotion = usePrefersReducedMotion();
 
   const navItems = useMemo(
     () => [
-      { name: t.nav.about, href: "#about" },
-      { name: t.nav.skills, href: "#skills" },
-      { name: t.nav.showcase, href: "#showcase" },
-      { name: t.nav.projects, href: "#projects" },
-      { name: t.nav.creations, href: "#creations" },
-      { name: t.timeline.sectionTitle, href: "#timeline" },
-      { name: t.nav.contact, href: "#contact" },
+      { name: t.nav.about, href: "/#about", sectionId: "about" },
+      { name: t.nav.skills, href: "/#skills", sectionId: "skills" },
+      { name: t.nav.showcase, href: "/showcase", sectionId: "showcase" },
+      { name: t.nav.projects, href: "/#projects", sectionId: "projects" },
+      { name: t.nav.creations, href: "/#creations", sectionId: "creations" },
+      { name: t.timeline.sectionTitle, href: "/#timeline", sectionId: "timeline" },
+      { name: t.nav.contact, href: "/#contact", sectionId: "contact" },
     ],
     [t]
   );
-  const sectionNavItems = useMemo(() => navItems.filter((item) => item.href !== "#contact"), [navItems]);
-  const contactNavItem = useMemo(() => navItems.find((item) => item.href === "#contact"), [navItems]);
+  const sectionNavItems = useMemo(() => navItems.filter((item) => item.sectionId !== "contact"), [navItems]);
+  const contactNavItem = useMemo(() => navItems.find((item) => item.sectionId === "contact"), [navItems]);
 
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -71,10 +73,22 @@ export default function Navbar() {
   const handleMobileNavClick = (href: string) => {
     closeMenu(false);
 
-    const targetId = href.replace("#", "");
-    const target = document.getElementById(targetId);
+    const hashIndex = href.indexOf("#");
+    const targetId = hashIndex >= 0 ? href.slice(hashIndex + 1) : "";
+    const targetPath = hashIndex >= 0 ? href.slice(0, hashIndex) || "/" : href;
+
+    if (!targetId) {
+      window.location.href = href;
+      return;
+    }
 
     setTimeout(() => {
+      if (targetPath !== window.location.pathname) {
+        window.location.href = href;
+        return;
+      }
+
+      const target = document.getElementById(targetId);
       if (target) {
         target.scrollIntoView({
           behavior: prefersReducedMotion ? "auto" : "smooth",
@@ -84,8 +98,9 @@ export default function Navbar() {
         window.location.hash = href;
       }
 
-      if (window.location.hash !== href) {
-        window.location.hash = href;
+      const nextHash = `#${targetId}`;
+      if (window.location.hash !== nextHash) {
+        window.location.hash = nextHash;
       } else {
         window.dispatchEvent(new HashChangeEvent("hashchange"));
       }
@@ -112,22 +127,29 @@ export default function Navbar() {
 
     const updateActiveSection = () => {
       frameId = null;
+      if (pathname.startsWith("/showcase")) {
+        setActiveSection("showcase");
+        return;
+      }
+
       const isNearPageEnd =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - PAGE_END_THRESHOLD;
       if (isNearPageEnd) {
-        setActiveSection(navItems[navItems.length - 1]?.href.slice(1) ?? "");
+        setActiveSection(contactNavItem?.sectionId ?? "");
         return;
       }
 
       const currentItem = navItems.find((item) => {
-        const section = document.getElementById(item.href.slice(1));
+        if (item.href === "/showcase") return false;
+
+        const section = document.getElementById(item.sectionId);
         if (!section) return false;
 
         const rect = section.getBoundingClientRect();
         return rect.top <= ACTIVE_SECTION_PROBE_Y && rect.bottom > ACTIVE_SECTION_PROBE_Y;
       });
 
-      setActiveSection(currentItem?.href.slice(1) ?? "");
+      setActiveSection(currentItem?.sectionId ?? "");
     };
 
     const requestUpdate = () => {
@@ -148,7 +170,7 @@ export default function Navbar() {
       window.removeEventListener("resize", requestUpdate);
       window.removeEventListener("hashchange", requestUpdate);
     };
-  }, [navItems]);
+  }, [contactNavItem?.sectionId, navItems, pathname]);
 
   useEffect(() => {
     if (isOpen) {
@@ -234,13 +256,13 @@ export default function Navbar() {
           <div className="hidden items-center lg:flex">
             <div className="ml-10 flex items-center gap-1 rounded-full border border-white/[0.07] bg-white/[0.035] p-1">
               {sectionNavItems.map((item) => {
-                const sectionId = item.href.replace("#", "");
-                const isActive = activeSection === sectionId;
+                const isActive = activeSection === item.sectionId;
 
                 return (
-                  <a
+                  <Link
                     key={item.name}
                     href={item.href}
+                    prefetch={item.href === "/showcase" ? false : undefined}
                     className={`group relative rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background ${
                       isActive
                         ? "bg-primary/10 text-primary"
@@ -254,13 +276,13 @@ export default function Navbar() {
                         isActive ? "opacity-100" : "opacity-0 group-hover:opacity-80"
                       }`}
                     />
-                  </a>
+                  </Link>
                 );
               })}
             </div>
 
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               className={`ml-7 inline-flex items-center border-b pb-1 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background ${
                 activeSection === "contact"
                   ? "border-primary text-primary"
@@ -269,12 +291,12 @@ export default function Navbar() {
               aria-current={activeSection === "contact" ? "location" : undefined}
             >
               {t.nav.contactMe}
-            </a>
+            </Link>
           </div>
 
           <div className="flex items-center gap-2 lg:hidden">
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               tabIndex={isOpen ? -1 : undefined}
               aria-hidden={isOpen ? true : undefined}
               className={`items-center overflow-hidden whitespace-nowrap rounded-full text-sm font-medium text-primary transition-all duration-300 hover:text-primary-light focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background ${
@@ -282,7 +304,7 @@ export default function Navbar() {
               }`}
             >
               {t.nav.contact}
-            </a>
+            </Link>
             <button
               type="button"
               ref={toggleRef}
@@ -346,16 +368,19 @@ export default function Navbar() {
 
             <div className="overflow-hidden rounded-[1.1rem] border border-white/[0.07] bg-white/[0.025]">
               {sectionNavItems.map((item) => {
-                const sectionId = item.href.replace("#", "");
-                const isActive = activeSection === sectionId;
+                const isActive = activeSection === item.sectionId;
 
                 return (
                   <a
                     key={item.name}
                     href={item.href}
                     onClick={(event) => {
-                      event.preventDefault();
-                      handleMobileNavClick(item.href);
+                      if (item.href.includes("#")) {
+                        event.preventDefault();
+                        handleMobileNavClick(item.href);
+                      } else {
+                        closeMenu(false);
+                      }
                     }}
                     className={`group relative flex min-h-[3.1rem] items-center justify-between border-t border-white/[0.055] px-4 py-3 text-sm font-medium transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] first:border-t-0 focus-visible:bg-white/[0.055] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary/45 ${
                       isActive
@@ -407,4 +432,3 @@ export default function Navbar() {
     </nav>
   );
 }
-

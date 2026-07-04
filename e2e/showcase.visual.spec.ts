@@ -151,7 +151,7 @@ async function expectShowcaseVisualFrame(
   page: Page,
   options: { variant?: "cinematic" | "love-letter" } = {}
 ) {
-  await page.goto("/#showcase", { waitUntil: "load" });
+  await page.goto("/showcase", { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   await waitForShowcaseReady(page);
 
@@ -290,7 +290,7 @@ test.describe("Showcase visual", () => {
       await page.emulateMedia({ reducedMotion: "reduce" });
     }
 
-    await page.goto("/#showcase", { waitUntil: "load" });
+    await page.goto("/showcase", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await waitForShowcaseReady(page);
 
@@ -470,7 +470,7 @@ test.describe("Showcase visual", () => {
     }
 
     if (testInfo.project.name === "chromium") {
-    await page.goto("/#showcase", { waitUntil: "load" });
+      await page.goto("/showcase", { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
       await waitForShowcaseReady(page);
       const entryLink = page.locator("#showcase .showcase-showreel .showcase-showreel-enter-link");
@@ -535,7 +535,7 @@ test.describe("Showcase visual", () => {
 
     const problems = collectBrowserProblems(page);
 
-      await page.goto("/#showcase", { waitUntil: "load" });
+    await page.goto("/showcase", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await waitForShowcaseReady(page);
     const loveLetterVariant = getLoveLetterVariant(page);

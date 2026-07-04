@@ -88,11 +88,6 @@ function LazySection({ id, minHeightClass, rootMargin = "700px 0px", children }:
   );
 }
 
-const DeferredShowcase = dynamic(() => import("./Showcase"), {
-  ssr: false,
-  loading: () => <SectionPlaceholder id="showcase" minHeightClass="min-h-[58rem]" />,
-});
-
 const DeferredProjects = dynamic(() => import("./Projects"), {
   ssr: false,
   loading: () => <SectionPlaceholder id="projects" minHeightClass="min-h-[48rem]" />,
@@ -120,9 +115,6 @@ const DeferredBackToTop = dynamic(() => import("./BackToTop"), {
 export default function DeferredHomeSections() {
   return (
     <>
-      <LazySection id="showcase" minHeightClass="min-h-[58rem]" rootMargin="1000px 0px">
-        <DeferredShowcase />
-      </LazySection>
       <LazySection id="projects" minHeightClass="min-h-[48rem]">
         <DeferredProjects />
       </LazySection>

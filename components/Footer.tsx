@@ -5,13 +5,13 @@ import { socialIconsSm, fallbackIconSm } from "./iconMap";
 import zhCN from "@/locales/zh-CN";
 
 const footerNavLinks = [
-  { label: zhCN.nav.about, href: "#about" },
-  { label: zhCN.nav.skills, href: "#skills" },
-  { label: zhCN.nav.showcase, href: "#showcase" },
-  { label: zhCN.nav.projects, href: "#projects" },
-  { label: zhCN.nav.creations, href: "#creations" },
-  { label: zhCN.timeline.sectionTitle, href: "#timeline" },
-  { label: zhCN.nav.contact, href: "#contact" },
+  { label: zhCN.nav.about, href: "/#about" },
+  { label: zhCN.nav.skills, href: "/#skills" },
+  { label: zhCN.nav.showcase, href: "/showcase" },
+  { label: zhCN.nav.projects, href: "/#projects" },
+  { label: zhCN.nav.creations, href: "/#creations" },
+  { label: zhCN.timeline.sectionTitle, href: "/#timeline" },
+  { label: zhCN.nav.contact, href: "/#contact" },
 ];
 
 export default function Footer() {

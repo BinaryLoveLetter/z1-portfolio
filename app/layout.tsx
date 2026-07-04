@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
-import "./showcase.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],

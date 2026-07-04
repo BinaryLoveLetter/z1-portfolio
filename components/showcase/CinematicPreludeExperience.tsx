@@ -60,11 +60,11 @@ export function CinematicPreludeExperience() {
         <h1 className="sr-only">{t.showcase.cinematicVariantTitle}</h1>
 
         <header className="cinematic-prelude-chrome">
-          <a href="/#showcase" className="cinematic-prelude-brand" aria-label="返回动效艺境">
+          <a href="/showcase" className="cinematic-prelude-brand" aria-label="返回动效艺境">
             <Clapperboard aria-hidden="true" size={18} strokeWidth={2.1} />
             <span>Cinematic Prelude</span>
           </a>
-          <a href="/#showcase" className="cinematic-prelude-back">
+          <a href="/showcase" className="cinematic-prelude-back">
             <ArrowLeft aria-hidden="true" size={17} strokeWidth={2.2} />
             <span>{t.showcase.cinematicExperienceBack}</span>
           </a>

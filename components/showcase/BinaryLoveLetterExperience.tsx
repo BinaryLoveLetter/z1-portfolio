@@ -91,11 +91,11 @@ export function BinaryLoveLetterExperience() {
         </div>
 
         <header className="binary-letter-chrome">
-          <a href="/#showcase" className="binary-letter-brand" aria-label="返回动效艺境">
+          <a href="/showcase" className="binary-letter-brand" aria-label="返回动效艺境">
             <MailOpen aria-hidden="true" size={18} strokeWidth={2.1} />
             <span>BinaryLoveLetter</span>
           </a>
-          <a href="/#showcase" className="binary-letter-back">
+          <a href="/showcase" className="binary-letter-back">
             <ArrowLeft aria-hidden="true" size={17} strokeWidth={2.2} />
             <span>{t.showcase.letterExperienceBack}</span>
           </a>

@@ -71,8 +71,7 @@ test.describe("站点 smoke @site-smoke", () => {
         const mainNav = page.getByRole("navigation", { name: "主导航" });
 
         await mainNav.getByRole("link", { name: "动效" }).click();
-        await expect(page).toHaveURL(/#showcase$/);
-        await expect(page.locator("#showcase")).toBeInViewport();
+        await expect(page).toHaveURL(/\/showcase$/);
         await expect(page.getByRole("heading", { name: "动效艺境" })).toBeVisible({ timeout: 30_000 });
         await activateControl(page.getByRole("tab", { name: /交互反馈/ }));
         await expect(page.getByRole("heading", { name: "控件状态完整打磨" })).toBeVisible({ timeout: 30_000 });
