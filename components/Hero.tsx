@@ -7,7 +7,7 @@ import { stats } from "@/data/site";
 import zhCN from "@/locales/zh-CN";
 
 const previewProjects = allProjects.slice(0, 4);
-const CONTACT_FORM_ID = "contact-form";
+const CONTACT_SECTION_ID = "contact";
 const signalTracks = [
   { className: "left-[-18%] top-[18%] w-[42rem]", delay: "0s", duration: "8.5s" },
   { className: "right-[-22%] top-[34%] w-[38rem]", delay: "-2.2s", duration: "9.6s" },
@@ -83,7 +83,7 @@ export default function Hero() {
               </span>
             </Link>
             <a
-              href={`#${CONTACT_FORM_ID}`}
+              href={`#${CONTACT_SECTION_ID}`}
               data-testid="hero-contact-cta"
               className="group inline-flex min-h-11 min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.035] py-2 pl-2 pr-3 text-sm font-semibold text-foreground transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-primary/40 hover:bg-white/[0.06] hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background active:scale-[0.98] sm:gap-3 sm:pr-6"
             >
@@ -165,6 +165,7 @@ export default function Hero() {
                   <Link
                     key={project.slug}
                     href={project.links.detail}
+                    prefetch={false}
                     className="group block px-3.5 py-3 transition-colors duration-300 hover:bg-white/[0.045] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary md:grid md:grid-cols-[1.1fr_0.55fr_0.95fr_0.9fr] md:items-start md:gap-3 md:px-4 md:py-3.5"
                   >
                     <div>

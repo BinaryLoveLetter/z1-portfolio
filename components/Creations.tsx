@@ -43,6 +43,7 @@ function CreationCard({ creation, categoryLabel, prefersReducedMotion = false }:
     >
       <Link
         href={detailHref}
+        prefetch={false}
         className="group relative flex min-h-[25rem] overflow-hidden rounded-[1.35rem] border border-white/10 bg-white/[0.03] transition-[background-color,border-color,box-shadow,transform] duration-300 hover:border-primary/35 hover:bg-white/[0.045] hover:shadow-[0_22px_60px_rgba(0,0,0,0.28)] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background active:scale-[0.99]"
         aria-label={`${creation.title}，${categoryLabel}，${creationStatusText[creation.status]}`}
       >

@@ -1,15 +1,18 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { ReactNode, Ref, useEffect, useRef, useState } from "react";
 
 type SectionPlaceholderProps = {
   id: string;
   minHeightClass: string;
+  placeholderRef?: Ref<HTMLElement>;
 };
 
-function SectionPlaceholder({ id, minHeightClass }: SectionPlaceholderProps) {
+function SectionPlaceholder({ id, minHeightClass, placeholderRef }: SectionPlaceholderProps) {
   return (
     <section
+      ref={placeholderRef}
       id={id}
       aria-hidden="true"
       className={`relative overflow-hidden py-16 scroll-mt-20 md:py-24 md:scroll-mt-24 ${minHeightClass}`}
@@ -22,6 +25,56 @@ function SectionPlaceholder({ id, minHeightClass }: SectionPlaceholderProps) {
         </div>
       </div>
     </section>
+  );
+}
+
+type LazySectionProps = {
+  id: string;
+  minHeightClass: string;
+  children: ReactNode;
+};
+
+function LazySection({ id, minHeightClass, children }: LazySectionProps) {
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const placeholderRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (shouldLoad) return;
+
+    const hash = window.location.hash.slice(1);
+    if (hash === id) {
+      setShouldLoad(true);
+      return;
+    }
+
+    const node = placeholderRef.current;
+    if (!node || !("IntersectionObserver" in window)) {
+      setShouldLoad(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "700px 0px" }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [id, shouldLoad]);
+
+  if (shouldLoad) return <>{children}</>;
+
+  return (
+    <SectionPlaceholder
+      id={id}
+      minHeightClass={minHeightClass}
+      placeholderRef={placeholderRef}
+    />
   );
 }
 
@@ -58,9 +111,15 @@ export default function DeferredHomeSections() {
   return (
     <>
       <DeferredShowcase />
-      <DeferredProjects />
-      <DeferredCreations />
-      <DeferredTimeline />
+      <LazySection id="projects" minHeightClass="min-h-[48rem]">
+        <DeferredProjects />
+      </LazySection>
+      <LazySection id="creations" minHeightClass="min-h-[42rem]">
+        <DeferredCreations />
+      </LazySection>
+      <LazySection id="timeline" minHeightClass="min-h-[42rem]">
+        <DeferredTimeline />
+      </LazySection>
       <DeferredContact />
       <DeferredBackToTop />
     </>

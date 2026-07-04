@@ -127,6 +127,7 @@ const ProjectRow = forwardRef<HTMLLIElement, ProjectRowProps>(function ProjectRo
       <div className="flex gap-2 border-t border-white/10 pt-2 md:justify-end md:gap-3 md:border-t-0 md:pt-0">
         <Link
           href={project.links.detail}
+          prefetch={false}
           className="group inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 text-[13px] font-semibold text-primary transition-all duration-300 hover:text-primary-light focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background active:scale-[0.98] md:min-h-0 md:flex-none md:border-0 md:bg-transparent md:px-0 md:text-sm"
         >
           {t.projects.viewDetail}
