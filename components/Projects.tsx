@@ -35,7 +35,7 @@ function StatusIndicator({ status, size = "md" }: { status: Project["status"]; s
   );
 }
 
-const ProjectRow = forwardRef<HTMLElement, ProjectRowProps>(function ProjectRow(
+const ProjectRow = forwardRef<HTMLLIElement, ProjectRowProps>(function ProjectRow(
   { project, prefersReducedMotion = false },
   ref
 ) {
@@ -49,9 +49,8 @@ const ProjectRow = forwardRef<HTMLElement, ProjectRowProps>(function ProjectRow(
     : `${project.title}，${t.projects.applyBeta}`;
 
   return (
-    <motion.article
+    <motion.li
       ref={ref}
-      role="listitem"
       aria-label={rowLabel}
       layout={!prefersReducedMotion}
       initial={false}
@@ -154,7 +153,7 @@ const ProjectRow = forwardRef<HTMLElement, ProjectRowProps>(function ProjectRow(
           </SmartLink>
         )}
       </div>
-    </motion.article>
+    </motion.li>
   );
 });
 
@@ -308,9 +307,8 @@ export default function Projects() {
                 {resultCountText}
               </p>
 
-              <div
+              <ul
                 id="project-results"
-                role="list"
                 aria-label={t.projects.resultsLabel}
                 className="space-y-2 p-2 md:space-y-0 md:p-0"
               >
@@ -323,7 +321,7 @@ export default function Projects() {
                     />
                   ))}
                 </AnimatePresence>
-              </div>
+              </ul>
             </div>
           </div>
         </motion.div>

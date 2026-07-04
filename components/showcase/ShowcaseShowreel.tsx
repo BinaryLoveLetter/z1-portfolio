@@ -231,7 +231,7 @@ export function ShowcaseShowreel({
         </div>
 
         <div className="showcase-showreel-headline mt-auto max-w-5xl pb-7 text-left sm:pb-10 lg:pb-12">
-          <h3
+          <h2
             aria-label={showreelTitle}
             className="text-balance text-4xl font-semibold leading-[1.02] tracking-normal text-foreground sm:text-6xl lg:text-7xl xl:text-8xl"
           >
@@ -248,7 +248,7 @@ export function ShowcaseShowreel({
                 ))}
               </span>
             ))}
-          </h3>
+          </h2>
           <p className="mt-4 max-w-2xl text-pretty text-sm leading-6 text-stone-100/84 sm:text-base sm:leading-7 lg:text-lg lg:leading-8">
             {showreelDescription}
           </p>
