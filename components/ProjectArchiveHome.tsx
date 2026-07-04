@@ -91,10 +91,10 @@ export default function ProjectArchiveHome() {
   return (
     <section
       id="projects"
-      className="relative border-b border-white/10 px-4 pb-10 pt-20 scroll-mt-20 sm:px-6 md:pb-14 md:pt-24 lg:px-8"
+      className="relative border-b border-white/10 px-4 pb-10 pt-20 scroll-mt-20 sm:px-5 md:pb-14 md:pt-24 lg:px-5 2xl:px-8"
       aria-label="项目资产库"
     >
-      <div className="mx-auto grid max-w-7xl gap-4 lg:grid-cols-[20rem_minmax(0,1fr)_19rem] xl:grid-cols-[21rem_minmax(0,1fr)_20rem]">
+      <div className="mx-auto grid max-w-[1500px] gap-4 lg:grid-cols-[20rem_minmax(0,1fr)_19rem] xl:grid-cols-[21rem_minmax(0,1fr)_20rem]">
         <aside className="grid content-start gap-3 lg:sticky lg:top-20 lg:self-start">
           <div id="about" className="overflow-hidden border border-white/10 bg-white/[0.035] p-4 scroll-mt-24">
             <div className="flex items-center justify-between gap-3">
@@ -109,7 +109,7 @@ export default function ProjectArchiveHome() {
               </span>
             </div>
             <p className="mt-4 text-sm leading-6 text-stone-300/78">
-              这里不再按简历模板介绍我，而是直接把 AI Agent、Web 平台、桌面工具、游戏实验和创作资产整理成可扫描的项目目录。
+              我把做过、正在迭代、适合展示的项目集中在这里。你可以按截图、方向和状态快速浏览 AI Agent、Web 产品、桌面工具和游戏实验。
             </p>
             <div className="mt-4 grid grid-cols-3 border border-white/10 bg-background/45">
               {stats.map((item) => (
