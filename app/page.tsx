@@ -1,8 +1,6 @@
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
 import ScrollProgress from "@/components/ScrollProgress";
-import About from "@/components/About";
-import Skills from "@/components/Skills";
+import ProjectArchiveHome from "@/components/ProjectArchiveHome";
 import DeferredHomeSections from "@/components/DeferredHomeSections";
 import Footer from "@/components/Footer";
 import zhCN from "@/locales/zh-CN";
@@ -19,9 +17,7 @@ export default function Home() {
       <main id="main-content" tabIndex={-1} className="min-h-[100dvh] bg-transparent focus:outline-none">
         <ScrollProgress />
         <Navbar />
-        <Hero />
-        <About />
-        <Skills />
+        <ProjectArchiveHome />
         <DeferredHomeSections />
       </main>
       <Footer />

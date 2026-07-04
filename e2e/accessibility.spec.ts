@@ -30,7 +30,7 @@ test.describe("自动无障碍审计", () => {
 
   test("首页没有 serious 或 critical 级别违规", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: /把想法做成/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "项目索引" })).toBeVisible();
 
     await expectNoBlockingA11yViolations(page);
   });

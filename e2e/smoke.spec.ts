@@ -6,7 +6,7 @@ type BrowserProblem = {
 };
 
 const smokeRoutes = [
-  { path: "/", heading: /把想法做成/ },
+  { path: "/", heading: "项目索引" },
   { path: "/apps/writ", heading: "Writ 写作工具" },
   { path: "/creations/image-archive", heading: "图片作品集" },
 ] as const;
