@@ -120,7 +120,7 @@ const DeferredBackToTop = dynamic(() => import("./BackToTop"), {
 export default function DeferredHomeSections() {
   return (
     <>
-      <LazySection id="showcase" minHeightClass="min-h-[58rem]" rootMargin="160px 0px">
+      <LazySection id="showcase" minHeightClass="min-h-[58rem]" rootMargin="1000px 0px">
         <DeferredShowcase />
       </LazySection>
       <LazySection id="projects" minHeightClass="min-h-[48rem]">
