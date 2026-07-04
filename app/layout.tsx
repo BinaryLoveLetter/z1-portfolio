@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { headers } from "next/headers";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 import "./showcase.css";
@@ -67,39 +66,11 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: siteConfig.name,
-    url: siteUrl,
-    jobTitle: "AI Product Builder",
-    knowsAbout: [
-      "AI Agent",
-      "AI Art Generation",
-      "Web Development",
-      "Desktop Application Development",
-      "React",
-      "Next.js",
-      "Electron",
-      "FastAPI",
-    ],
-    sameAs: [
-      siteConfig.github,
-    ],
-  };
-
   return (
     <html lang="zh-CN" className="dark">
       <head>
         <meta name="theme-color" content={THEME_COLOR} />
         <meta name="color-scheme" content="dark" />
-        <script
-          nonce={nonce}
-          suppressHydrationWarning
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
       </head>
       <body className={`${plusJakarta.variable} font-sans antialiased`}>{children}</body>
     </html>
