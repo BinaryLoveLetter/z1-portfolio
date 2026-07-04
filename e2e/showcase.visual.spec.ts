@@ -151,7 +151,7 @@ async function expectShowcaseVisualFrame(
   page: Page,
   options: { variant?: "cinematic" | "love-letter" } = {}
 ) {
-  await page.goto("/", { waitUntil: "load" });
+  await page.goto("/#showcase", { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   await waitForShowcaseReady(page);
 
@@ -290,7 +290,7 @@ test.describe("Showcase visual", () => {
       await page.emulateMedia({ reducedMotion: "reduce" });
     }
 
-    await page.goto("/", { waitUntil: "load" });
+    await page.goto("/#showcase", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await waitForShowcaseReady(page);
 
@@ -412,23 +412,8 @@ test.describe("Showcase visual", () => {
       await page.emulateMedia({ reducedMotion: "reduce" });
     }
 
-    if (testInfo.project.name === "chromium") {
-      await page.goto("/", { waitUntil: "load" });
-      await page.evaluate(() => document.fonts.ready);
-      await waitForShowcaseReady(page);
-      const loveLetterVariant = getLoveLetterVariant(page);
-
-      await activateControl(loveLetterVariant);
-      await expect(loveLetterVariant).toHaveAttribute("aria-checked", "true", { timeout: 10_000 });
-      await expect(page.getByRole("link", { name: "进入独立画面" })).toHaveAttribute(
-        "href",
-        "/showcase/binary-love-letter"
-      );
-      await page.goto("/showcase/binary-love-letter", { waitUntil: "load" });
-      await expect(page).toHaveURL(/\/showcase\/binary-love-letter$/);
-    } else {
-      await page.goto("/showcase/binary-love-letter", { waitUntil: "load" });
-    }
+    await page.goto("/showcase/binary-love-letter", { waitUntil: "load" });
+    await expect(page).toHaveURL(/\/showcase\/binary-love-letter$/);
     await page.evaluate(() => document.fonts.ready);
 
     const experience = page.locator("#binary-love-letter-experience");
@@ -485,7 +470,7 @@ test.describe("Showcase visual", () => {
     }
 
     if (testInfo.project.name === "chromium") {
-      await page.goto("/", { waitUntil: "load" });
+    await page.goto("/#showcase", { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
       await waitForShowcaseReady(page);
       const entryLink = page.locator("#showcase .showcase-showreel .showcase-showreel-enter-link");
@@ -550,7 +535,7 @@ test.describe("Showcase visual", () => {
 
     const problems = collectBrowserProblems(page);
 
-    await page.goto("/", { waitUntil: "load" });
+      await page.goto("/#showcase", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await waitForShowcaseReady(page);
     const loveLetterVariant = getLoveLetterVariant(page);

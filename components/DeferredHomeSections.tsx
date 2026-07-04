@@ -31,21 +31,27 @@ function SectionPlaceholder({ id, minHeightClass, placeholderRef }: SectionPlace
 type LazySectionProps = {
   id: string;
   minHeightClass: string;
+  rootMargin?: string;
   children: ReactNode;
 };
 
-function LazySection({ id, minHeightClass, children }: LazySectionProps) {
+function LazySection({ id, minHeightClass, rootMargin = "700px 0px", children }: LazySectionProps) {
   const [shouldLoad, setShouldLoad] = useState(false);
   const placeholderRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (shouldLoad) return;
 
-    const hash = window.location.hash.slice(1);
-    if (hash === id) {
-      setShouldLoad(true);
-      return;
-    }
+    const loadIfHashMatches = () => {
+      if (window.location.hash.slice(1) === id) {
+        setShouldLoad(true);
+        return true;
+      }
+
+      return false;
+    };
+
+    if (loadIfHashMatches()) return;
 
     const node = placeholderRef.current;
     if (!node || !("IntersectionObserver" in window)) {
@@ -60,12 +66,16 @@ function LazySection({ id, minHeightClass, children }: LazySectionProps) {
           observer.disconnect();
         }
       },
-      { rootMargin: "700px 0px" }
+      { rootMargin }
     );
 
+    window.addEventListener("hashchange", loadIfHashMatches);
     observer.observe(node);
-    return () => observer.disconnect();
-  }, [id, shouldLoad]);
+    return () => {
+      window.removeEventListener("hashchange", loadIfHashMatches);
+      observer.disconnect();
+    };
+  }, [id, rootMargin, shouldLoad]);
 
   if (shouldLoad) return <>{children}</>;
 
@@ -110,7 +120,9 @@ const DeferredBackToTop = dynamic(() => import("./BackToTop"), {
 export default function DeferredHomeSections() {
   return (
     <>
-      <DeferredShowcase />
+      <LazySection id="showcase" minHeightClass="min-h-[58rem]" rootMargin="160px 0px">
+        <DeferredShowcase />
+      </LazySection>
       <LazySection id="projects" minHeightClass="min-h-[48rem]">
         <DeferredProjects />
       </LazySection>
