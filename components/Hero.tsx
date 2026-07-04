@@ -1,13 +1,10 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Mail } from "lucide-react";
 import { allProjects } from "@/data/projects";
 import { projectStatusText } from "@/data/types";
 import { stats } from "@/data/site";
-import { useLocale } from "@/hooks/useLocale";
+import zhCN from "@/locales/zh-CN";
 
 const previewProjects = allProjects.slice(0, 4);
 const CONTACT_FORM_ID = "contact-form";
@@ -25,16 +22,7 @@ const signalNodes = [
 ] as const;
 
 export default function Hero() {
-  const t = useLocale();
-  const prefersReducedMotion = useReducedMotion();
-
-  const scrollToContact = () => {
-    const target = document.getElementById(CONTACT_FORM_ID) ?? document.getElementById("contact");
-
-    target?.scrollIntoView({
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
-  };
+  const t = zhCN;
 
   return (
     <section
@@ -64,16 +52,7 @@ export default function Hero() {
         aria-hidden="true"
       />
       <div className="mx-auto grid max-w-7xl gap-6 px-4 pb-6 sm:px-6 sm:pb-8 md:gap-8 md:pb-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:px-8">
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={
-            prefersReducedMotion
-              ? { duration: 0 }
-              : { duration: 0.72, ease: [0.22, 1, 0.36, 1] }
-          }
-          className="flex flex-col justify-center lg:min-h-[28rem]"
-        >
+        <div className="flex flex-col justify-center lg:min-h-[28rem]">
           <div className="mb-1.5 inline-flex w-fit items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary shadow-glow-sm md:mb-5">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
             {t.hero.statusOpen}
@@ -103,17 +82,16 @@ export default function Hero() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </Link>
-            <button
-              type="button"
+            <a
+              href={`#${CONTACT_FORM_ID}`}
               data-testid="hero-contact-cta"
-              onClick={scrollToContact}
               className="group inline-flex min-h-11 min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.035] py-2 pl-2 pr-3 text-sm font-semibold text-foreground transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-primary/40 hover:bg-white/[0.06] hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background active:scale-[0.98] sm:gap-3 sm:pr-6"
             >
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/[0.07] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
                 <Mail className="h-4 w-4" aria-hidden="true" />
               </span>
               {t.hero.ctaContact}
-            </button>
+            </a>
           </div>
 
           <dl className="mt-4 grid max-w-2xl grid-cols-3 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] backdrop-blur-sm md:mt-10">
@@ -148,18 +126,9 @@ export default function Hero() {
               </span>
             </span>
           </Link>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={
-            prefersReducedMotion
-              ? { duration: 0 }
-              : { duration: 0.72, delay: 0.1, ease: [0.22, 1, 0.36, 1] }
-          }
-          className="hidden items-center md:flex"
-        >
+        <div className="hidden items-center md:flex">
           <div className="w-full rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-2 shadow-glow-hero">
             <div className="overflow-hidden rounded-[1.3rem] border border-white/[0.07] bg-card shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
               <div className="flex items-center justify-between gap-3 border-b border-white/10 px-3.5 py-3 md:px-4 md:py-4">
@@ -252,7 +221,7 @@ export default function Hero() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

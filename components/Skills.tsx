@@ -1,15 +1,9 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
-import { useSectionInView } from "@/hooks/useSectionInView";
 import { skillGroups } from "@/data/skills";
 import SectionHeader from "./SectionHeader";
-import { useLocale } from "@/hooks/useLocale";
+import zhCN from "@/locales/zh-CN";
 
 export default function Skills() {
-  const t = useLocale();
-  const [ref, inView] = useSectionInView();
-  const prefersReducedMotion = useReducedMotion();
+  const t = zhCN;
 
   return (
     <section
@@ -21,20 +15,9 @@ export default function Skills() {
         <SectionHeader
           title={t.skills.sectionTitle}
           description={t.skills.sectionDescription}
-          inView={inView}
         />
 
-        <motion.div
-          ref={ref}
-          initial={false}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={
-            prefersReducedMotion
-              ? { duration: 0 }
-              : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
-          }
-          className="grid gap-y-3.5 md:grid-cols-2 md:gap-x-10 md:gap-y-8"
-        >
+        <div className="grid gap-y-3.5 md:grid-cols-2 md:gap-x-10 md:gap-y-8">
           {skillGroups.map((skillGroup, index) => {
             const headingId = `skill-group-${index}`;
 
@@ -65,7 +48,7 @@ export default function Skills() {
               </section>
             );
           })}
-        </motion.div>
+        </div>
 
         <p className="mt-5 max-w-2xl text-sm leading-6 text-stone-400/70 md:mt-10 md:leading-7">
           {t.skills.footer}

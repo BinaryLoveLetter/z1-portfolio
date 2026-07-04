@@ -1,16 +1,10 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
-import { useSectionInView } from "@/hooks/useSectionInView";
 import SectionHeader from "./SectionHeader";
 import { expertiseData } from "@/data/site";
-import { useLocale } from "@/hooks/useLocale";
+import zhCN from "@/locales/zh-CN";
 import { expertiseIcons, fallbackIconMd } from "./iconMap";
 
 export default function About() {
-  const t = useLocale();
-  const [ref, inView] = useSectionInView();
-  const prefersReducedMotion = useReducedMotion();
+  const t = zhCN;
 
   return (
     <section
@@ -24,17 +18,7 @@ export default function About() {
           description={t.about.sectionDescription}
         />
 
-        <motion.div
-          ref={ref}
-          initial={false}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={
-            prefersReducedMotion
-              ? { duration: 0 }
-              : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
-          }
-          className="grid gap-7 md:gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-start"
-        >
+        <div className="grid gap-7 md:gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
           <aside className="rounded-[1.5rem] border border-white/10 bg-white/[0.035] p-4 shadow-glow-md md:rounded-[1.75rem] md:p-5">
             <div className="text-sm text-stone-400/70">{t.about.name}</div>
             <h3 className="mt-2 text-xl font-semibold text-foreground md:text-2xl">{t.about.role}</h3>
@@ -78,7 +62,7 @@ export default function About() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
