@@ -1,19 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { buildSecurityHeaders } from "@/lib/securityHeaders";
 
-function createNonce() {
-  const bytes = new Uint8Array(16);
-  crypto.getRandomValues(bytes);
-
-  return btoa(String.fromCharCode(...bytes));
-}
-
 export function middleware(request: NextRequest) {
-  const nonce = createNonce();
   const requestHeaders = new Headers(request.headers);
-  const securityHeaders = buildSecurityHeaders({ nonce });
-
-  requestHeaders.set("x-nonce", nonce);
+  const securityHeaders = buildSecurityHeaders();
 
   for (const [key, value] of Object.entries(securityHeaders)) {
     requestHeaders.set(key, value);

@@ -17,8 +17,24 @@ describe("security headers", () => {
     });
     const scriptSrc = getDirective(policy, "script-src");
 
-    expect(scriptSrc).toBe("script-src 'self' 'nonce-YWJj'");
+    expect(scriptSrc).toContain("'self'");
+    expect(scriptSrc).toContain("'nonce-YWJj'");
+    expect(scriptSrc).toContain("https://static.cloudflareinsights.com");
     expect(scriptSrc).not.toContain("'unsafe-inline'");
+    expect(scriptSrc).not.toContain("'unsafe-eval'");
+    expect(policy).toContain("upgrade-insecure-requests");
+  });
+
+  it("未传 nonce 时允许 Next 静态页所需的 inline script", () => {
+    const policy = buildContentSecurityPolicy({
+      isDevelopment: false,
+      turnstileEnabled: false,
+    });
+    const scriptSrc = getDirective(policy, "script-src");
+
+    expect(scriptSrc).toContain("'self'");
+    expect(scriptSrc).toContain("'unsafe-inline'");
+    expect(scriptSrc).toContain("https://static.cloudflareinsights.com");
     expect(scriptSrc).not.toContain("'unsafe-eval'");
     expect(policy).toContain("upgrade-insecure-requests");
   });

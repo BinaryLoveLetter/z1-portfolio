@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Suspense } from "react";
 
 type SectionPlaceholderProps = {
   id: string;
@@ -26,39 +25,44 @@ function SectionPlaceholder({ id, minHeightClass }: SectionPlaceholderProps) {
   );
 }
 
-const DeferredShowcase = dynamic(() => import("./Showcase"));
+const DeferredShowcase = dynamic(() => import("./Showcase"), {
+  ssr: false,
+  loading: () => <SectionPlaceholder id="showcase" minHeightClass="min-h-[58rem]" />,
+});
 
-const DeferredProjects = dynamic(() => import("./Projects"));
+const DeferredProjects = dynamic(() => import("./Projects"), {
+  ssr: false,
+  loading: () => <SectionPlaceholder id="projects" minHeightClass="min-h-[48rem]" />,
+});
 
-const DeferredCreations = dynamic(() => import("./Creations"));
+const DeferredCreations = dynamic(() => import("./Creations"), {
+  ssr: false,
+  loading: () => <SectionPlaceholder id="creations" minHeightClass="min-h-[42rem]" />,
+});
 
-const DeferredTimeline = dynamic(() => import("./Timeline"));
+const DeferredTimeline = dynamic(() => import("./Timeline"), {
+  ssr: false,
+  loading: () => <SectionPlaceholder id="timeline" minHeightClass="min-h-[42rem]" />,
+});
 
-const DeferredContact = dynamic(() => import("./Contact"));
+const DeferredContact = dynamic(() => import("./Contact"), {
+  ssr: false,
+  loading: () => <SectionPlaceholder id="contact" minHeightClass="min-h-[40rem]" />,
+});
 
-const DeferredBackToTop = dynamic(() => import("./BackToTop"));
+const DeferredBackToTop = dynamic(() => import("./BackToTop"), {
+  ssr: false,
+});
 
 export default function DeferredHomeSections() {
   return (
     <>
-      <Suspense fallback={<SectionPlaceholder id="showcase" minHeightClass="min-h-[58rem]" />}>
-        <DeferredShowcase />
-      </Suspense>
-      <Suspense fallback={<SectionPlaceholder id="projects" minHeightClass="min-h-[48rem]" />}>
-        <DeferredProjects />
-      </Suspense>
-      <Suspense fallback={<SectionPlaceholder id="creations" minHeightClass="min-h-[42rem]" />}>
-        <DeferredCreations />
-      </Suspense>
-      <Suspense fallback={<SectionPlaceholder id="timeline" minHeightClass="min-h-[42rem]" />}>
-        <DeferredTimeline />
-      </Suspense>
-      <Suspense fallback={<SectionPlaceholder id="contact" minHeightClass="min-h-[40rem]" />}>
-        <DeferredContact />
-      </Suspense>
-      <Suspense>
-        <DeferredBackToTop />
-      </Suspense>
+      <DeferredShowcase />
+      <DeferredProjects />
+      <DeferredCreations />
+      <DeferredTimeline />
+      <DeferredContact />
+      <DeferredBackToTop />
     </>
   );
 }

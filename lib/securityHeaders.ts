@@ -5,6 +5,8 @@ type SecurityHeaderOptions = {
 };
 
 const TURNSTILE_SOURCE = "https://challenges.cloudflare.com";
+const CLOUDFLARE_INSIGHTS_SCRIPT_SOURCE = "https://static.cloudflareinsights.com";
+const CLOUDFLARE_INSIGHTS_CONNECT_SOURCE = "https://cloudflareinsights.com";
 
 function getRuntimeOptions(options: SecurityHeaderOptions) {
   return {
@@ -22,16 +24,20 @@ export function buildContentSecurityPolicy(options: SecurityHeaderOptions = {}) 
   const { isDevelopment, turnstileEnabled } = getRuntimeOptions(options);
   const turnstileSources = turnstileEnabled ? [TURNSTILE_SOURCE] : [];
   const nonceSources = options.nonce ? [`'nonce-${options.nonce}'`] : [];
+  const inlineScriptSources = options.nonce && !isDevelopment ? [] : ["'unsafe-inline'"];
 
   const scriptSources = [
     "'self'",
     ...nonceSources,
+    ...inlineScriptSources,
     ...turnstileSources,
-    ...(isDevelopment ? ["'unsafe-inline'", "'unsafe-eval'"] : []),
+    CLOUDFLARE_INSIGHTS_SCRIPT_SOURCE,
+    ...(isDevelopment ? ["'unsafe-eval'"] : []),
   ];
   const connectSources = [
     "'self'",
     ...turnstileSources,
+    CLOUDFLARE_INSIGHTS_CONNECT_SOURCE,
     ...(isDevelopment
       ? [
           "http://localhost:*",

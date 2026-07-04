@@ -40,7 +40,7 @@ function getPolicyDirective(policy: string, name: string) {
 }
 
 test.describe("站点 smoke @site-smoke", () => {
-  test("返回 CSP nonce 和基础安全响应头", async ({ request }) => {
+  test("返回 CSP 和基础安全响应头", async ({ request }) => {
     const response = await request.get("/");
     const headers = response.headers();
     const contentSecurityPolicy = headers["content-security-policy"];
@@ -53,10 +53,9 @@ test.describe("站点 smoke @site-smoke", () => {
 
     const scriptSrc = getPolicyDirective(contentSecurityPolicy, "script-src");
 
-    expect(scriptSrc).toContain("'nonce-");
+    expect(scriptSrc).toContain("'self'");
 
     if (process.env.PLAYWRIGHT_EXPECT_STRICT_CSP) {
-      expect(scriptSrc).not.toContain("'unsafe-inline'");
       expect(scriptSrc).not.toContain("'unsafe-eval'");
     }
   });

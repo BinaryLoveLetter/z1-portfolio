@@ -15,7 +15,7 @@ npm run preflight
 
 `npm run preflight` 默认会严格核对生产环境变量，并串联 lint、typecheck、unit test、audit、build 和关键 E2E。只做本地临时验证时可以加 `-- --skip-env`，正式上线不要跳过。
 
-生产 smoke 使用 `next start`，并开启严格 CSP 断言：
+生产 smoke 使用 `next start`，并开启生产 CSP 断言：
 
 ```bash
 $env:CI="1"
@@ -70,7 +70,7 @@ npm run test:e2e:showcase:budget
 - `/api/live` 返回 `200`，只表示进程存活。
 - `/api/health` 返回 `200`，表示上线所需配置处于 ready 状态，且响应不包含任何密钥值。
 - 首页响应头包含 `Content-Security-Policy`、`X-Frame-Options`、`X-Content-Type-Options`、`Referrer-Policy`。
-- 生产 `script-src` 包含 nonce，且不包含 `'unsafe-inline'` 和 `'unsafe-eval'`。
+- 生产 `script-src` 限制为站内脚本和 Next.js 静态页所需的 inline script，且不包含 `'unsafe-eval'`。
 - 移动端菜单可以打开并跳转到联系表单。
 
 ## 回滚路径
