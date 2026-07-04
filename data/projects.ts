@@ -911,7 +911,7 @@ export const projectCategories: ProjectCategory[] = [
         nextSteps: ["继续接入更多线上项目", "补充更细的项目筛选和标签", "持续优化产品说明"],
         links: {
           detail: "/apps/z1",
-          live: "/",
+          waitlist: "#contact-form",
         },
       },
       {
