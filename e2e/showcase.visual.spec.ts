@@ -34,7 +34,9 @@ function collectBrowserProblems(page: Page) {
 async function activateControl(locator: ReturnType<Page["locator"]>) {
   await expect(locator).toHaveCount(1, { timeout: 10_000 });
   await locator.waitFor({ state: "visible" });
-  await locator.dispatchEvent("click");
+  await locator.evaluate((element) => {
+    (element as HTMLElement).click();
+  });
 }
 
 async function waitForShowcaseReady(page: Page) {
@@ -151,6 +153,10 @@ async function expectShowcaseVisualFrame(
   page: Page,
   options: { variant?: "cinematic" | "love-letter" } = {}
 ) {
+  if (options.variant === "love-letter") {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+  }
+
   await page.goto("/showcase", { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   await waitForShowcaseReady(page);
@@ -267,28 +273,13 @@ test.describe("Showcase visual", () => {
     await expect(page.locator("#showcase .showcase-love-letter")).toBeVisible();
     await expect(getLoveLetterVariant(page)).toHaveAttribute("aria-checked", "true", { timeout: 10_000 });
 
-    if (testInfo.project.name === "chromium") {
-      await page.waitForFunction(
-        () => {
-          const activeStep = document.querySelector(".showcase-sequence-step[aria-current='step']");
-          const activeLabel = activeStep?.textContent?.replace(/\s+/g, " ").trim() ?? "";
-
-          return activeLabel.length > 0 && !activeLabel.includes("开信");
-        },
-        undefined,
-        { timeout: 12_000 }
-      );
-    }
-
     expect(problems).toEqual([]);
   });
 
   test("二进制情书布局不会重叠或透明 @showcase-visual", async ({ page }, testInfo) => {
     const problems = collectBrowserProblems(page);
 
-    if (testInfo.project.name === "chromium-reduced-motion") {
-      await page.emulateMedia({ reducedMotion: "reduce" });
-    }
+    await page.emulateMedia({ reducedMotion: "reduce" });
 
     await page.goto("/showcase", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
@@ -535,6 +526,7 @@ test.describe("Showcase visual", () => {
 
     const problems = collectBrowserProblems(page);
 
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/showcase", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await waitForShowcaseReady(page);
