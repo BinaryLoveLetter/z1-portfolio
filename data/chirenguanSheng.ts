@@ -16,6 +16,18 @@ export interface ChirenguanShengChapter {
   fileName: string;
 }
 
+export type ChirenguanShengReadSectionKind =
+  | "opening"
+  | "preface"
+  | "chapter"
+  | "afterword"
+  | "epilogue";
+
+export interface ChirenguanShengReadSection extends ChirenguanShengChapter {
+  kind: ChirenguanShengReadSectionKind;
+  sectionLabel: string;
+}
+
 export const chirenguanShengChapters: ChirenguanShengChapter[] = [
   {
     slug: "juan-yi-01",
@@ -2140,18 +2152,270 @@ export const chirenguanShengVolumes = Array.from(
     .values()
 );
 
+const chirenguanShengOpeningSections: ChirenguanShengReadSection[] = [
+  {
+    slug: "kai-pian-dao-bu-zai-shou-shang",
+    volume: "开篇",
+    volumeOrder: "00",
+    volumeSlug: "kai-pian",
+    chapterOrder: "00",
+    title: "刀不在手上，在眼里",
+    subtitle: "有些事情，后来想起来，其实很小。",
+    fileName: "kai-pian-dao-bu-zai-shou-shang.md",
+    kind: "opening",
+    sectionLabel: "开篇",
+  },
+];
+
+const chirenguanShengBoundarySections: ChirenguanShengReadSection[] = [
+  {
+    slug: "juan-yi-00-donghua-pian-fang-wan-yi-hou",
+    volume: "稚隅",
+    volumeOrder: "01",
+    volumeSlug: "yi",
+    chapterOrder: "00",
+    title: "动画片放完以后",
+    subtitle: "塑料小板凳排在教室前面。",
+    fileName: "juan-yi-00-donghua-pian-fang-wan-yi-hou.md",
+    kind: "preface",
+    sectionLabel: "卷首",
+  },
+  {
+    slug: "juan-yi-31-liu-shi-de-tong-nian",
+    volume: "稚隅",
+    volumeOrder: "01",
+    volumeSlug: "yi",
+    chapterOrder: "31",
+    title: "流逝的童年",
+    subtitle: "童年走远的时候，很多人并没有听见声音。",
+    fileName: "juan-yi-31-liu-shi-de-tong-nian.md",
+    kind: "afterword",
+    sectionLabel: "卷末",
+  },
+  {
+    slug: "juan-er-00-zui-hou-yi-ge-er-tong-jie",
+    volume: "青碎",
+    volumeOrder: "02",
+    volumeSlug: "er",
+    chapterOrder: "00",
+    title: "最后一个儿童节",
+    subtitle: "那天早上的校园，比平时更吵。",
+    fileName: "juan-er-00-zui-hou-yi-ge-er-tong-jie.md",
+    kind: "preface",
+    sectionLabel: "卷首",
+  },
+  {
+    slug: "juan-er-31-xue-hui-fang-yu-yi-hou",
+    volume: "青碎",
+    volumeOrder: "02",
+    volumeSlug: "er",
+    chapterOrder: "31",
+    title: "学会防御以后",
+    subtitle: "人第一次学会防御，往往不是因为懂得保护自己。",
+    fileName: "juan-er-31-xue-hui-fang-yu-yi-hou.md",
+    kind: "afterword",
+    sectionLabel: "卷末",
+  },
+  {
+    slug: "juan-san-00-tong-yi-ge-xia-tian-bu-tong-de-zhan-tai",
+    volume: "歧路",
+    volumeOrder: "03",
+    volumeSlug: "san",
+    chapterOrder: "00",
+    title: "同一个夏天，不同的站台",
+    subtitle: "那个夏天，所有人都以为自己只是换了一个地方。",
+    fileName: "juan-san-00-tong-yi-ge-xia-tian-bu-tong-de-zhan-tai.md",
+    kind: "preface",
+    sectionLabel: "卷首",
+  },
+  {
+    slug: "juan-san-31-ge-zi-shang-lu-yi-hou",
+    volume: "歧路",
+    volumeOrder: "03",
+    volumeSlug: "san",
+    chapterOrder: "31",
+    title: "各自上路以后",
+    subtitle: "人是在什么时候发现，朋友已经变成另一个世界的人。",
+    fileName: "juan-san-31-ge-zi-shang-lu-yi-hou.md",
+    kind: "afterword",
+    sectionLabel: "卷末",
+  },
+  {
+    slug: "juan-si-00-ru-zhuo",
+    volume: "入浊",
+    volumeOrder: "04",
+    volumeSlug: "si",
+    chapterOrder: "00",
+    title: "入浊",
+    subtitle: "成年不是某一天突然开始的。",
+    fileName: "juan-si-00-ru-zhuo.md",
+    kind: "preface",
+    sectionLabel: "卷首",
+  },
+  {
+    slug: "juan-si-31-men-kai-yi-hou",
+    volume: "入浊",
+    volumeOrder: "04",
+    volumeSlug: "si",
+    chapterOrder: "31",
+    title: "门开以后",
+    subtitle: "成年世界没有真正的门槛。",
+    fileName: "juan-si-31-men-kai-yi-hou.md",
+    kind: "afterword",
+    sectionLabel: "卷末",
+  },
+  {
+    slug: "juan-wu-00-chang-huang",
+    volume: "偿荒",
+    volumeOrder: "05",
+    volumeSlug: "wu",
+    chapterOrder: "00",
+    title: "偿荒",
+    subtitle: "人年轻时缺过的东西，后来未必会消失。",
+    fileName: "juan-wu-00-chang-huang.md",
+    kind: "preface",
+    sectionLabel: "卷首",
+  },
+  {
+    slug: "juan-wu-31-chang-huang-zhi-hou",
+    volume: "偿荒",
+    volumeOrder: "05",
+    volumeSlug: "wu",
+    chapterOrder: "31",
+    title: "偿荒之后",
+    subtitle: "补偿带来的满足，常常比想象中短。",
+    fileName: "juan-wu-31-chang-huang-zhi-hou.md",
+    kind: "afterword",
+    sectionLabel: "卷末",
+  },
+  {
+    slug: "juan-liu-00-dun-feng",
+    volume: "钝锋",
+    volumeOrder: "06",
+    volumeSlug: "liu",
+    chapterOrder: "00",
+    title: "钝锋",
+    subtitle: "人到中年以后，很多锋利不是没了。",
+    fileName: "juan-liu-00-dun-feng.md",
+    kind: "preface",
+    sectionLabel: "卷首",
+  },
+  {
+    slug: "juan-liu-31-dun-feng-zhi-hou",
+    volume: "钝锋",
+    volumeOrder: "06",
+    volumeSlug: "liu",
+    chapterOrder: "31",
+    title: "钝锋之后",
+    subtitle: "人收起锋芒以后，日子未必就轻了。",
+    fileName: "juan-liu-31-dun-feng-zhi-hou.md",
+    kind: "afterword",
+    sectionLabel: "卷末",
+  },
+  {
+    slug: "juan-qi-00-zui-hou-bu-shi-xiang-tong-le",
+    volume: "归寂",
+    volumeOrder: "07",
+    volumeSlug: "qi",
+    chapterOrder: "00",
+    title: "最后不是想通了，是不再抓了",
+    subtitle: "人到后来，会慢慢松开很多东西。",
+    fileName: "juan-qi-00-zui-hou-bu-shi-xiang-tong-le.md",
+    kind: "preface",
+    sectionLabel: "卷首",
+  },
+  {
+    slug: "juan-qi-31-zui-hou-sheng-xia-de-dong-xi",
+    volume: "归寂",
+    volumeOrder: "07",
+    volumeSlug: "qi",
+    chapterOrder: "31",
+    title: "最后剩下的东西",
+    subtitle: "人声退下去以后，留下来的常常是物。",
+    fileName: "juan-qi-31-zui-hou-sheng-xia-de-dong-xi.md",
+    kind: "afterword",
+    sectionLabel: "卷末",
+  },
+];
+
+const chirenguanShengEpilogueSections: ChirenguanShengReadSection[] = [
+  {
+    slug: "quan-shu-wei-zhang-wan-wu-jie-shi-shuang-ren",
+    volume: "尾章",
+    volumeOrder: "08",
+    volumeSlug: "wei-zhang",
+    chapterOrder: "00",
+    title: "万物皆是双刃",
+    subtitle: "夜里十一点多，厨房里还剩一盏灯。",
+    fileName: "quan-shu-wei-zhang-wan-wu-jie-shi-shuang-ren.md",
+    kind: "epilogue",
+    sectionLabel: "尾章",
+  },
+];
+
+function toReadSection(chapter: ChirenguanShengChapter): ChirenguanShengReadSection {
+  return {
+    ...chapter,
+    kind: "chapter",
+    sectionLabel: `第 ${chapter.chapterOrder} 篇`,
+  };
+}
+
+function getBoundarySections(volumeSlug: string, kind: "preface" | "afterword") {
+  return chirenguanShengBoundarySections.filter(
+    (section) => section.volumeSlug === volumeSlug && section.kind === kind
+  );
+}
+
+export const chirenguanShengReadVolumes = [
+  {
+    slug: "kai-pian",
+    order: "00",
+    title: "开篇",
+    sections: chirenguanShengOpeningSections,
+  },
+  ...chirenguanShengVolumes.map((volume) => ({
+    slug: volume.slug,
+    order: volume.order,
+    title: volume.title,
+    sections: [
+      ...getBoundarySections(volume.slug, "preface"),
+      ...volume.chapters.map(toReadSection),
+      ...getBoundarySections(volume.slug, "afterword"),
+    ],
+  })),
+  {
+    slug: "wei-zhang",
+    order: "08",
+    title: "尾章",
+    sections: chirenguanShengEpilogueSections,
+  },
+];
+
+export const chirenguanShengReadSections = chirenguanShengReadVolumes.flatMap(
+  (volume) => volume.sections
+);
+
+export function getChirenguanShengReadSection(slug: string) {
+  return chirenguanShengReadSections.find((section) => section.slug === slug);
+}
+
+export function getAdjacentChirenguanShengReadSections(slug: string) {
+  const index = chirenguanShengReadSections.findIndex((section) => section.slug === slug);
+
+  return {
+    previous: index > 0 ? chirenguanShengReadSections[index - 1] : undefined,
+    next:
+      index >= 0 && index < chirenguanShengReadSections.length - 1
+        ? chirenguanShengReadSections[index + 1]
+        : undefined,
+  };
+}
+
 export function getChirenguanShengChapter(slug: string) {
-  return chirenguanShengChapters.find((chapter) => chapter.slug === slug);
+  return getChirenguanShengReadSection(slug);
 }
 
 export function getAdjacentChirenguanShengChapters(slug: string) {
-  const index = chirenguanShengChapters.findIndex((chapter) => chapter.slug === slug);
-
-  return {
-    previous: index > 0 ? chirenguanShengChapters[index - 1] : undefined,
-    next:
-      index >= 0 && index < chirenguanShengChapters.length - 1
-        ? chirenguanShengChapters[index + 1]
-        : undefined,
-  };
+  return getAdjacentChirenguanShengReadSections(slug);
 }

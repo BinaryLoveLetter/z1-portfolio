@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { chirenguanShengBook } from '@/data/chirenguanSheng';
 import { allCreations } from '@/data/creations';
 import { allProjects } from '@/data/projects';
 import { siteConfig } from '@/data/site';
@@ -22,5 +23,11 @@ describe('sitemap', () => {
       });
 
     expect(urls).not.toContain(`${siteConfig.url}/creations/resume`);
+    expect(urls).toContain(
+      `${siteConfig.url}${chirenguanShengBook.readPath}/kai-pian-dao-bu-zai-shou-shang`
+    );
+    expect(urls).toContain(
+      `${siteConfig.url}${chirenguanShengBook.readPath}/quan-shu-wei-zhang-wan-wu-jie-shi-shuang-ren`
+    );
   });
 });

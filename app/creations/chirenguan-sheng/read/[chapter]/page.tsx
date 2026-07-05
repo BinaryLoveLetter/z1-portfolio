@@ -4,9 +4,9 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import {
   chirenguanShengBook,
-  chirenguanShengChapters,
-  getAdjacentChirenguanShengChapters,
-  getChirenguanShengChapter,
+  chirenguanShengReadSections,
+  getAdjacentChirenguanShengReadSections,
+  getChirenguanShengReadSection,
 } from "@/data/chirenguanSheng";
 import { siteConfig } from "@/data/site";
 import { getChirenguanShengChapterContent } from "@/lib/chirenguanShengContent";
@@ -25,8 +25,8 @@ type ReadChapterPageProps = {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return chirenguanShengChapters.map((chapter) => ({
-    chapter: chapter.slug,
+  return chirenguanShengReadSections.map((section) => ({
+    chapter: section.slug,
   }));
 }
 
@@ -34,7 +34,7 @@ export async function generateMetadata({
   params,
 }: ReadChapterPageProps): Promise<Metadata> {
   const { chapter: chapterSlug } = await params;
-  const chapter = getChirenguanShengChapter(chapterSlug);
+  const chapter = getChirenguanShengReadSection(chapterSlug);
 
   if (!chapter) {
     return {
@@ -77,14 +77,18 @@ export default async function ChirenguanShengReadChapterPage({
   params,
 }: ReadChapterPageProps) {
   const { chapter: chapterSlug } = await params;
-  const chapter = getChirenguanShengChapter(chapterSlug);
+  const chapter = getChirenguanShengReadSection(chapterSlug);
 
   if (!chapter) {
     notFound();
   }
 
   const content = await getChirenguanShengChapterContent(chapter);
-  const adjacent = getAdjacentChirenguanShengChapters(chapter.slug);
+  const adjacent = getAdjacentChirenguanShengReadSections(chapter.slug);
+  const sectionTrail =
+    chapter.kind === "chapter"
+      ? `${chapter.volumeOrder} · ${chapter.volume} · 第 ${chapter.chapterOrder} 篇`
+      : `${chapter.volumeOrder} · ${chapter.volume} · ${chapter.sectionLabel}`;
 
   return (
     <main className="min-h-[100dvh] text-foreground">
@@ -115,7 +119,7 @@ export default async function ChirenguanShengReadChapterPage({
         <header className="border-b border-white/10 pb-8 md:pb-10">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
             <BookOpen className="h-4 w-4" aria-hidden="true" />
-            {chapter.volumeOrder} · {chapter.volume} · 第 {chapter.chapterOrder} 篇
+            {sectionTrail}
           </div>
           <h1 className="mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[1.06] text-foreground md:text-6xl">
             {content.title}

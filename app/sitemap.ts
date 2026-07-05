@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { chirenguanShengBook, chirenguanShengChapters } from "@/data/chirenguanSheng";
+import { chirenguanShengBook, chirenguanShengReadSections } from "@/data/chirenguanSheng";
 import { allCreations } from "@/data/creations";
 import { allProjects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
@@ -63,8 +63,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
-    ...chirenguanShengChapters.map((chapter) => ({
-      url: `${baseUrl}${chirenguanShengBook.readPath}/${chapter.slug}`,
+    ...chirenguanShengReadSections.map((section) => ({
+      url: `${baseUrl}${chirenguanShengBook.readPath}/${section.slug}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.62,
