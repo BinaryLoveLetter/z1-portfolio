@@ -72,12 +72,26 @@ export interface Creation {
   subtitle: string;
   description: string;
   coverImage?: string;
+  socialImage?: string;
   gallery?: string[];
   videoUrl?: string;
   documentUrl?: string;
   publishedAt?: string;
   tags: string[];
   status: CreationStatus;
+  bookDetails?: {
+    quote?: string;
+    readUrl?: string;
+    stats?: Array<{
+      label: string;
+      value: string;
+    }>;
+    volumes?: Array<{
+      title: string;
+      description: string;
+    }>;
+    notes?: string[];
+  };
   links: {
     detail: string;
     external?: string;

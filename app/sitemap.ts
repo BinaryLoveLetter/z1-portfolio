@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { chirenguanShengBook, chirenguanShengChapters } from "@/data/chirenguanSheng";
 import { allCreations } from "@/data/creations";
 import { allProjects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
@@ -55,5 +56,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: creation.status === "featured" ? 0.75 : 0.65,
     }));
 
-  return [...staticRoutes, ...projectRoutes, ...creationRoutes];
+  const chirenguanShengReadRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}${chirenguanShengBook.readPath}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    ...chirenguanShengChapters.map((chapter) => ({
+      url: `${baseUrl}${chirenguanShengBook.readPath}/${chapter.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.62,
+    })),
+  ];
+
+  return [...staticRoutes, ...projectRoutes, ...creationRoutes, ...chirenguanShengReadRoutes];
 }

@@ -38,19 +38,65 @@ export const creationCategories: CreationCategory[] = [
     creations: [
       {
         id: 2,
-        slug: "book-project",
+        slug: "chirenguan-sheng",
         kind: "book",
-        title: "书稿计划",
-        subtitle: "未来用于展示一本书或长篇内容",
+        title: "持刃观生",
+        subtitle: "七卷人性观察，写欲望、责任、亏欠、遗憾与归处",
         description:
-          "这是书与长文的结构占位，后续可以替换为真实书名、封面、简介、目录、阅读入口和 PDF/EPUB 下载入口。",
+          "我最初只是想弄懂一个人，后来才发现，我想弄懂的是人。这本书从孩子、少年、青年、中年写到老去，记录人一生里那些说不出口的锋利、沉默、选择和遗憾。",
         coverImage:
-          "https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=1200&auto=format&fit=crop&q=80",
-        publishedAt: "待补充",
-        tags: ["写作", "书稿", "长文"],
-        status: "draft",
+          "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200&auto=format&fit=crop&q=80",
+        socialImage: "/creations/chirenguan-sheng/opengraph-image",
+        documentUrl: "/media/creations/books/chirenguan-sheng.md",
+        publishedAt: "2026",
+        tags: ["人性观察", "长篇书稿", "七卷"],
+        status: "featured",
+        bookDetails: {
+          quote:
+            "这不是一本让人爽的书。它写的是一个人从孩子、少年、青年、中年，到老去以后，身上那些欲望、亏欠、沉默、责任和遗憾。",
+          readUrl: "/creations/chirenguan-sheng/read",
+          stats: [
+            { label: "结构", value: "七卷" },
+            { label: "正文", value: "210篇" },
+            { label: "版本", value: "沉浸版合订稿" },
+          ],
+          volumes: [
+            {
+              title: "稚隅",
+              description: "写孩子最初的善恶、比较、委屈和被看见。",
+            },
+            {
+              title: "青碎",
+              description: "写少年人的喜欢、沉默、错过和自尊。",
+            },
+            {
+              title: "歧路",
+              description: "写青年如何被选择、圈层、前途和关系推开。",
+            },
+            {
+              title: "入浊",
+              description: "写成年人进入现实以后，爱、钱、工作与体面怎样互相消耗。",
+            },
+            {
+              title: "偿荒",
+              description: "写欲望、补偿、安全感与被生活标价后的荒凉。",
+            },
+            {
+              title: "钝锋",
+              description: "写中年稳定背后的责任、沉默、身体和代价。",
+            },
+            {
+              title: "归寂",
+              description: "写老去以后回望、放下、旧物、等待与遗憾。",
+            },
+          ],
+          notes: [
+            "有些遗憾不是做错了，是当时只能那样做，后来才知道代价。",
+            "全书更适合慢读，不负责替人赢，只负责让人看见自己为何沉默、为何改变、为何仍然记得。",
+          ],
+        },
         links: {
-          detail: "/creations/book-project",
+          detail: "/creations/chirenguan-sheng",
         },
       },
     ],

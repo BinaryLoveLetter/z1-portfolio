@@ -66,7 +66,11 @@ export async function generateMetadata({ params }: CreationDetailPageProps) {
 
   const isResume = creation.kind === "resume";
   const url = `${siteConfig.url}${isResume ? "/resume" : `/creations/${slug}`}`;
-  const image = creation.coverImage || creation.gallery?.[0] || DEFAULT_OG_IMAGE;
+  const image =
+    creation.socialImage ||
+    creation.coverImage ||
+    creation.gallery?.[0] ||
+    DEFAULT_OG_IMAGE;
 
   return {
     title: isResume
@@ -140,45 +144,129 @@ function renderImageContent(creation: Creation) {
 
 function renderBookContent(creation: Creation) {
   const t = zhCN;
+  const details = creation.bookDetails;
 
   return (
-    <section className="mx-auto grid max-w-6xl gap-6 px-4 py-12 sm:px-6 md:py-20 lg:grid-cols-[0.78fr_1.22fr] lg:px-8">
-      <div className="relative aspect-[3/4] overflow-hidden rounded-[1.35rem] border border-white/10 bg-card">
-        {creation.coverImage && (
-          <Image
-            src={creation.coverImage}
-            alt={creation.title}
-            fill
-            sizes="(min-width: 1024px) 360px, 100vw"
-            className="object-cover"
-          />
-        )}
-      </div>
-
-      <div className="border-t border-white/10 pt-5">
-        <h2 className="text-xl font-semibold text-foreground md:text-2xl">
-          {t.creationDetail.bookIntro}
-        </h2>
-        <p className="mt-3 max-w-3xl text-base leading-7 text-stone-300/80 md:text-lg md:leading-8">
-          {creation.description}
-        </p>
-        <div className="mt-6">
-          {creation.documentUrl ? (
-            <SmartLink
-              href={creation.documentUrl}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-background shadow-glow-sm transition-all duration-300 hover:bg-primary-light focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
-              ariaLabel={`${creation.title}，${t.creationDetail.downloadDocument}`}
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              {t.creationDetail.downloadDocument}
-            </SmartLink>
-          ) : (
-            <p className="rounded-[1.15rem] border border-white/10 bg-white/[0.035] p-4 text-sm leading-6 text-stone-300/75">
-              {t.creationDetail.documentPreparing}
-            </p>
+    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
+      <div className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr]">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-[1.35rem] border border-white/10 bg-card">
+          {creation.coverImage && (
+            <Image
+              src={creation.coverImage}
+              alt={creation.title}
+              fill
+              sizes="(min-width: 1024px) 360px, 100vw"
+              className="object-cover"
+            />
           )}
         </div>
+
+        <div className="border-t border-white/10 pt-5">
+          <h2 className="text-xl font-semibold text-foreground md:text-2xl">
+            {t.creationDetail.bookIntro}
+          </h2>
+          <p className="mt-3 max-w-3xl text-base leading-7 text-stone-300/80 md:text-lg md:leading-8">
+            {creation.description}
+          </p>
+
+          {details?.quote && (
+            <blockquote className="mt-6 border-l border-primary/50 pl-4 text-base leading-7 text-stone-200/90 md:text-lg md:leading-8">
+              {details.quote}
+            </blockquote>
+          )}
+
+          {details?.stats?.length ? (
+            <dl className="mt-6 grid gap-3 sm:grid-cols-3">
+              {details.stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-[1.15rem] border border-white/10 bg-white/[0.035] p-4"
+                >
+                  <dt className="text-xs font-medium uppercase tracking-[0.16em] text-stone-400/70">
+                    {stat.label}
+                  </dt>
+                  <dd className="mt-2 text-lg font-semibold text-foreground">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            {details?.readUrl && (
+              <Link
+                href={details.readUrl}
+                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-background shadow-glow-sm transition-all duration-300 hover:bg-primary-light focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+              >
+                开始阅读
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            )}
+            {creation.documentUrl ? (
+              <SmartLink
+                href={creation.documentUrl}
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-5 text-sm font-semibold text-stone-200 transition-all duration-300 hover:border-primary/40 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+                ariaLabel={`${creation.title}，${t.creationDetail.downloadDocument}`}
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                {t.creationDetail.downloadDocument}
+              </SmartLink>
+            ) : (
+              <p className="rounded-[1.15rem] border border-white/10 bg-white/[0.035] p-4 text-sm leading-6 text-stone-300/75">
+                {t.creationDetail.documentPreparing}
+              </p>
+            )}
+          </div>
+        </div>
       </div>
+
+      {details?.volumes?.length ? (
+        <div className="mt-12 border-t border-white/10 pt-6 md:mt-16 md:pt-8">
+          <h2 className="text-xl font-semibold text-foreground md:text-2xl">
+            七卷结构
+          </h2>
+          <div className="mt-5 grid gap-3 md:grid-cols-2">
+            {details.volumes.map((volume, index) => (
+              <article
+                key={volume.title}
+                className="rounded-[1.15rem] border border-white/10 bg-white/[0.035] p-4 md:p-5"
+              >
+                <div className="text-xs font-medium text-primary/90">
+                  {String(index + 1).padStart(2, "0")}
+                </div>
+                <h3 className="mt-2 text-lg font-semibold text-foreground">
+                  {volume.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-stone-300/75">
+                  {volume.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {details?.notes?.length ? (
+        <div className="mt-10 border-t border-white/10 pt-6 md:mt-14 md:pt-8">
+          <h2 className="text-xl font-semibold text-foreground md:text-2xl">
+            创作说明
+          </h2>
+          <div className="mt-4 grid gap-3">
+            {details.notes.map((note) => (
+              <p
+                key={note}
+                className="rounded-[1.15rem] border border-white/10 bg-white/[0.035] p-4 text-sm leading-6 text-stone-300/80 md:text-base md:leading-7"
+              >
+                {note}
+              </p>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }
