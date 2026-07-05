@@ -18,7 +18,7 @@ describe('sitemap', () => {
     allCreations
       .filter((creation) => creation.kind !== 'resume')
       .forEach((creation) => {
-        expect(urls).toContain(`${siteConfig.url}/creations/${creation.slug}`);
+        expect(urls).toContain(`${siteConfig.url}${creation.links.detail}`);
       });
 
     expect(urls).not.toContain(`${siteConfig.url}/creations/resume`);

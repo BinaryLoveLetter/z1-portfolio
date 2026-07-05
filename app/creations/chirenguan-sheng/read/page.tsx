@@ -8,7 +8,7 @@ import SmartLink from "@/components/SmartLink";
 import BackToTop from "@/components/BackToTop";
 
 const creation = getCreationBySlug(chirenguanShengBook.slug);
-const shareImage = "/creations/chirenguan-sheng/opengraph-image";
+const shareImage = `${chirenguanShengBook.detailPath}/opengraph-image`;
 
 export const metadata: Metadata = {
   title: `在线阅读 - ${chirenguanShengBook.title} - ${siteConfig.name}`,
@@ -53,7 +53,7 @@ export default function ChirenguanShengReadIndexPage() {
         <div className="pointer-events-auto mx-auto mt-3 max-w-5xl rounded-full border border-white/10 bg-background/[0.88] px-3 shadow-glow-md backdrop-blur-xl sm:px-4 md:mt-4">
           <div className="flex h-12 items-center justify-between md:h-14">
             <Link
-              href="/creations/chirenguan-sheng"
+              href={chirenguanShengBook.detailPath}
               className="inline-flex min-h-11 items-center gap-2 rounded-full px-2 py-1 text-sm font-semibold text-foreground transition-colors duration-300 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />

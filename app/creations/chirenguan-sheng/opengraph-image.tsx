@@ -183,7 +183,7 @@ export default function Image() {
               ))}
             </div>
             <div style={{ color: quiet, fontSize: 20 }}>
-              /creations/chirenguan-sheng
+              /books/chirenguan-sheng
             </div>
           </div>
         </div>

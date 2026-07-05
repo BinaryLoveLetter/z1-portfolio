@@ -50,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const creationRoutes: MetadataRoute.Sitemap = allCreations
     .filter((creation) => creation.kind !== "resume")
     .map((creation) => ({
-      url: `${baseUrl}/creations/${creation.slug}`,
+      url: `${baseUrl}${creation.links.detail}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: creation.status === "featured" ? 0.75 : 0.65,

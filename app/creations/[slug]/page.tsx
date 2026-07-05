@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: CreationDetailPageProps) {
   }
 
   const isResume = creation.kind === "resume";
-  const url = `${siteConfig.url}${isResume ? "/resume" : `/creations/${slug}`}`;
+  const url = `${siteConfig.url}${isResume ? "/resume" : creation.links.detail}`;
   const image =
     creation.socialImage ||
     creation.coverImage ||

@@ -35,7 +35,8 @@ describe('allCreations', () => {
   it('每个创作项有有效的 slug 和详情链接', () => {
     allCreations.forEach((creation) => {
       expect(creation.slug).toMatch(/^[a-z0-9-]+$/);
-      expect(creation.links.detail).toBe(`/creations/${creation.slug}`);
+      expect(creation.links.detail).toMatch(/^\/[a-z0-9/-]+$/);
+      expect(creation.links.detail).toContain(creation.slug);
     });
   });
 

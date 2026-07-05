@@ -1,4 +1,5 @@
 import type { Creation, CreationCategory } from "./types";
+import { chirenguanShengBook } from "./chirenguanSheng";
 
 export const creationCategories: CreationCategory[] = [
   {
@@ -46,7 +47,7 @@ export const creationCategories: CreationCategory[] = [
           "我最初只是想弄懂一个人，后来才发现，我想弄懂的是人。这本书从孩子、少年、青年、中年写到老去，记录人一生里那些说不出口的锋利、沉默、选择和遗憾。",
         coverImage:
           "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200&auto=format&fit=crop&q=80",
-        socialImage: "/creations/chirenguan-sheng/opengraph-image",
+        socialImage: `${chirenguanShengBook.detailPath}/opengraph-image`,
         documentUrl: "/media/creations/books/chirenguan-sheng.md",
         publishedAt: "2026",
         tags: ["人性观察", "长篇书稿", "七卷"],
@@ -54,7 +55,7 @@ export const creationCategories: CreationCategory[] = [
         bookDetails: {
           quote:
             "这不是一本让人爽的书。它写的是一个人从孩子、少年、青年、中年，到老去以后，身上那些欲望、亏欠、沉默、责任和遗憾。",
-          readUrl: "/creations/chirenguan-sheng/read",
+          readUrl: chirenguanShengBook.readPath,
           stats: [
             { label: "结构", value: "七卷" },
             { label: "正文", value: "210篇" },
@@ -96,7 +97,7 @@ export const creationCategories: CreationCategory[] = [
           ],
         },
         links: {
-          detail: "/creations/chirenguan-sheng",
+          detail: chirenguanShengBook.detailPath,
         },
       },
     ],

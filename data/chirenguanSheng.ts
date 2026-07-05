@@ -1,7 +1,8 @@
 export const chirenguanShengBook = {
   slug: "chirenguan-sheng",
   title: "持刃观生",
-  readPath: "/creations/chirenguan-sheng/read",
+  detailPath: "/books/chirenguan-sheng",
+  readPath: "/books/chirenguan-sheng/read",
 } as const;
 
 export interface ChirenguanShengChapter {

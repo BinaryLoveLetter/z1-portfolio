@@ -12,7 +12,7 @@ import { siteConfig } from "@/data/site";
 import { getChirenguanShengChapterContent } from "@/lib/chirenguanShengContent";
 import BackToTop from "@/components/BackToTop";
 
-const shareImage = "/creations/chirenguan-sheng/opengraph-image";
+const shareImage = `${chirenguanShengBook.detailPath}/opengraph-image`;
 
 type ReadChapterParams = {
   chapter: string;
@@ -102,7 +102,7 @@ export default async function ChirenguanShengReadChapterPage({
               阅读目录
             </Link>
             <Link
-              href="/creations/chirenguan-sheng"
+              href={chirenguanShengBook.detailPath}
               className="hidden min-h-10 items-center rounded-full border border-white/[0.07] bg-white/[0.035] px-4 py-2 text-sm font-medium text-stone-300/80 transition-all duration-300 hover:bg-white/[0.055] hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background sm:inline-flex"
             >
               返回书页
