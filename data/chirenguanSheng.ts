@@ -3,6 +3,9 @@ export const chirenguanShengBook = {
   title: "持刃观生",
   detailPath: "/books/chirenguan-sheng",
   readPath: "/books/chirenguan-sheng/read",
+  coverImage: "/media/creations/books/chirenguan-sheng-cover.webp",
+  heroImage: "/media/creations/books/chirenguan-sheng-banner.webp",
+  socialImage: "/media/creations/books/chirenguan-sheng-social.webp",
 } as const;
 
 export interface ChirenguanShengChapter {

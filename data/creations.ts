@@ -45,9 +45,9 @@ export const creationCategories: CreationCategory[] = [
         subtitle: "七卷人性观察，写欲望、责任、亏欠、遗憾与归处",
         description:
           "我最初只是想弄懂一个人，后来才发现，我想弄懂的是人。这本书从孩子、少年、青年、中年写到老去，记录人一生里那些说不出口的锋利、沉默、选择和遗憾。",
-        coverImage:
-          "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200&auto=format&fit=crop&q=80",
-        socialImage: `${chirenguanShengBook.detailPath}/opengraph-image`,
+        coverImage: chirenguanShengBook.coverImage,
+        heroImage: chirenguanShengBook.heroImage,
+        socialImage: chirenguanShengBook.socialImage,
         documentUrl: "/media/creations/books/chirenguan-sheng.md",
         publishedAt: "2026",
         tags: ["人性观察", "长篇书稿", "七卷"],

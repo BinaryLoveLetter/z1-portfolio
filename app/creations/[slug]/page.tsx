@@ -357,7 +357,7 @@ export default async function CreationDetailPage({
   }
 
   const t = zhCN;
-  const heroImage = creation.coverImage || creation.gallery?.[0];
+  const heroImage = creation.heroImage || creation.coverImage || creation.gallery?.[0];
 
   return (
     <>

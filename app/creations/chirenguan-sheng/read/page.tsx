@@ -13,7 +13,8 @@ import SmartLink from "@/components/SmartLink";
 import BackToTop from "@/components/BackToTop";
 
 const creation = getCreationBySlug(chirenguanShengBook.slug);
-const shareImage = `${chirenguanShengBook.detailPath}/opengraph-image`;
+const shareImage =
+  creation?.socialImage ?? chirenguanShengBook.socialImage;
 
 export const metadata: Metadata = {
   title: `在线阅读 - ${chirenguanShengBook.title} - ${siteConfig.name}`,

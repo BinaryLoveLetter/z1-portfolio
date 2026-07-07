@@ -12,7 +12,7 @@ import { siteConfig } from "@/data/site";
 import { getChirenguanShengChapterContent } from "@/lib/chirenguanShengContent";
 import BackToTop from "@/components/BackToTop";
 
-const shareImage = `${chirenguanShengBook.detailPath}/opengraph-image`;
+const shareImage = chirenguanShengBook.socialImage;
 
 type ReadChapterParams = {
   chapter: string;

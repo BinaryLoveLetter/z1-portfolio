@@ -72,6 +72,7 @@ export interface Creation {
   subtitle: string;
   description: string;
   coverImage?: string;
+  heroImage?: string;
   socialImage?: string;
   gallery?: string[];
   videoUrl?: string;
